@@ -1,13 +1,11 @@
-// 問題パック。各問題は [問題文, [選択肢4つ]]
-export type Question = readonly [string, readonly string[]];
+export type Question = readonly [text: string, options: readonly string[]];
 export type Lock = 'free' | 'ad' | 'paid';
 export interface Pack {
   id: string;
   name: string;
-  /** 短い説明 */
   d: string;
   lock: Lock;
-  /** 有料パックの表示価格（アプリでは Play の価格で上書きする） */
+  /** アプリでは Play の価格表示で上書きされる */
   price?: string;
   qs: readonly Question[];
 }
@@ -131,5 +129,5 @@ export const PACKS: Pack[] = [
   { id: 'moshi', name: 'もしもパック', d: 'ありえない妄想20問', lock: 'paid', price: '¥160', qs: MOSHI },
 ];
 
-/** Play Console で作る商品ID（アプリ内アイテム）。ここと Play Console を同じにする */
+/** Play Console の商品IDと一致させる */
 export const SKU: Record<string, string> = { honne: 'pack_honne', moshi: 'pack_moshi' };

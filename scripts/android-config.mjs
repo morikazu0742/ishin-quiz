@@ -1,12 +1,5 @@
-// AdMob のアプリIDとアプリアイコンを android/ に書き込む。npx cap add android のあと、npx cap sync android の前に実行する。
-//   - AndroidManifest.xml と strings.xml に AdMob アプリIDを入れる
-//   - resources/android/res/ のアプリアイコンを android/app/src/main/res/ に上書きコピーする
-// android/ をコミットしない運用のため、毎回のビルドでこのスクリプトが設定を入れ直す。
-//
-// ID は画面のビルドと同じ .env ファイルから読む（Vite の loadEnv）:
-//   node scripts/android-config.mjs            → .env（テスト用ID）
-//   node scripts/android-config.mjs --release  → .env + .env.release（本番ID）
-// --release のときは、本番IDになっていないとエラーで止める。
+// android/ はコミットせず毎回生成するので、AdMob アプリIDとアイコンをここで入れ直す。
+// cap add android の後、cap sync の前に実行する。--release で .env.release の本番IDを使う。
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv } from 'vite';
 
@@ -43,7 +36,7 @@ if (strings.includes('name="admob_app_id"')) {
 }
 writeFileSync(stringsPath, strings);
 
-// アプリアイコン（元絵は resources/icon.svg）。Capacitor の初期アイコンを置き換える
+// 元絵は resources/icon.svg
 cpSync('resources/android/res', 'android/app/src/main/res', { recursive: true });
 console.log('アプリアイコン: resources/android/res をコピーしました');
 

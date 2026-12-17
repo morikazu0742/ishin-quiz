@@ -51,18 +51,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # React（Vite）で画面をビルドして dist/ に出す。release モードなので .env.release の本番IDが入る
       - name: Build web app
         run: npm run build:release
 
-      # android/ はリポジトリに入れていないので毎回生成する（android.yml と同じ）
       - name: Add Android platform
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
-      # AdMob の本番アプリIDを AndroidManifest に書き込む（値は .env.release。画面と同じ設定から読む）
       - name: Configure AdMob IDs
         run: node scripts/android-config.mjs --release
 
@@ -90,7 +87,7 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
 
-      # android/ の build.gradle は書き換えず、署名情報はビルド時のパラメータで渡す
+      # 鍵の情報をファイルに残さないよう、build.gradle ではなくパラメータで渡す
       - name: Build signed AAB
         working-directory: android
         env:

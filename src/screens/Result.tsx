@@ -12,7 +12,6 @@ export function Result({ game, onAgain }: Props) {
   const pct = Math.round(((hits[0] + hits[1]) / n) * 100);
   const per = n / 2;
 
-  // 0% から数字が増えていく演出
   const [shown, setShown] = useState(0);
   useEffect(() => {
     let c = 0;
@@ -41,8 +40,8 @@ export function Result({ game, onAgain }: Props) {
       <ul className="log" id="log">
         {log.map((l, k) => (
           <li key={k}>
-            <b>{l.q}</b>
-            {`${names[l.p]}：${l.a} ／ ${names[l.gu]}の予想：${l.g} `}<span className={l.ok ? 'ok' : 'ng'}>{l.ok ? '○' : '×'}</span>
+            <b>{l.question}</b>
+            {`${names[l.answerer]}：${l.answer} ／ ${names[l.guesser]}の予想：${l.guess} `}<span className={l.ok ? 'ok' : 'ng'}>{l.ok ? '○' : '×'}</span>
           </li>
         ))}
       </ul>

@@ -43,7 +43,7 @@ export function Play({ game, onPick, onNext, onQuit }: Props) {
         <p className="hint" id="hint">
           {guessing ? `${names[p]}さんはどれを選んだ？` : `自分の答えをこっそり選んでね。${names[g]}さんは見ないで！`}
         </p>
-        {/* 問題が変わったら選択肢のボタンを作り直す（押した直後の見た目が次の問題に残らないように） */}
+        {/* key で作り直し、押した直後のフォーカスや見た目を次の問題に持ち越さない */}
         <div className="opts" id="opts" key={`${i}-${guessing}`}>
           {options.map((t, k) => (
             <button key={k} {...optStyle(k)} onClick={() => { if (!done) onPick(k); }}>{t}</button>

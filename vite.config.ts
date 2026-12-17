@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-// Capacitor は dist/ をアプリに同梱し、ファイルとして読み込むので相対パス（base: './'）にする
+// Capacitor はファイルとして読み込むので相対パスにする
 export default defineConfig({
   base: './',
   plugins: [react()],
@@ -13,7 +13,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    // フォント（約1MBずつ）を CSS に埋め込まず、別ファイルのまま出す
+    // 約1MBのフォントを CSS に埋め込ませない
     assetsInlineLimit: 0,
   },
 });

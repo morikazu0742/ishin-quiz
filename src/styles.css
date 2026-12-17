@@ -1,5 +1,4 @@
-/* 画面の見た目。旧 www/index.html の CSS をそのまま移したもの（id・class名も同じ） */
-/* フォントはアプリ内に同梱（src/assets/fonts/、SIL Open Font License 1.1）。オフラインでも表示される */
+/* フォントはオフラインでも出るよう同梱（SIL OFL 1.1） */
 @font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(./assets/fonts/MPLUSRounded1c-Medium.woff2) format("woff2")}
 @font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(./assets/fonts/MPLUSRounded1c-ExtraBold.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffd84d,#231a3d);--card:light-dark(#fff,#33295a);--ink:light-dark(#1f1a2e,#fff6e0);--mute:light-dark(#5b5470,#c8bfe0);--a:#1fb5a8;--b:#ff5c6c;--acc:light-dark(#1f1a2e,#ffd84d)}

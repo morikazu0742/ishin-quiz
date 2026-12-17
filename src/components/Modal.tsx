@@ -16,7 +16,6 @@ function Frame({ title, text, children }: { title: string; text: string; childre
   );
 }
 
-/** OK だけのお知らせ */
 export function MessageModal({ title, text, onClose }: { title: string; text: string; onClose: () => void }) {
   return (
     <Frame title={title} text={text}>
@@ -28,31 +27,28 @@ export function MessageModal({ title, text, onClose }: { title: string; text: st
 interface PackProps {
   pack: Pack;
   price: string;
-  /** 広告の読み込み中・購入処理中は true（戻るボタンで閉じないように） */
+  /** 戻るボタンで閉じさせないため、処理中であることを App に伝える */
   setBusy: (b: boolean) => void;
   onUnlock: () => void;
   onClose: () => void;
-  /** 購入が保留になったときのお知らせ */
   onPending: () => void;
 }
 
-/** 広告で解放（ad）・購入（paid）のポップアップ */
 export function PackModal({ pack, price, setBusy, onUnlock, onClose, onPending }: PackProps) {
   const ad = pack.lock === 'ad';
   const [text, setText] = useState(ad ? `短い広告を見ると無料で遊べます（${pack.d}）` : `${pack.d}。一度買えばずっと遊べます。`);
   const [disabled, setDisabled] = useState(false);
-  // ブラウザ版のデモ広告の残り秒数（null ならデモ広告は流していない）
-  const [count, setCount] = useState<number | null>(null);
+  const [demoCount, setCount] = useState<number | null>(null);
   const working = useRef(false);
   const unlockRef = useRef(onUnlock);
   useEffect(() => { unlockRef.current = onUnlock; });
 
   useEffect(() => {
-    if (count === null) return;
-    if (count <= 0) { unlockRef.current(); return; }
-    const t = setTimeout(() => { setCount(count - 1); SE.tick(); }, 1000);
+    if (demoCount === null) return;
+    if (demoCount <= 0) { unlockRef.current(); return; }
+    const t = setTimeout(() => { setCount(demoCount - 1); SE.tick(); }, 1000);
     return () => clearTimeout(t);
-  }, [count]);
+  }, [demoCount]);
 
   const run = async (job: () => Promise<void>) => {
     if (working.current) return;
@@ -95,7 +91,7 @@ export function PackModal({ pack, price, setBusy, onUnlock, onClose, onPending }
         if (r === 'ok') onUnlock();
         else onPending();
       } catch (e) {
-        // キャンセルもここに来る。何も買われていないので、そのまま閉じずに戻す
+        // キャンセルもここに来る。何も買われていないので閉じずに戻す
         console.warn('purchase', e);
         setText('購入は完了しませんでした。');
         setDisabled(false);
@@ -105,8 +101,8 @@ export function PackModal({ pack, price, setBusy, onUnlock, onClose, onPending }
 
   return (
     <Frame title={pack.name} text={text}>
-      {count !== null ? (
-        <div id="adbox">ここに動画広告が入ります<b id="adc">{count}</b></div>
+      {demoCount !== null ? (
+        <div id="adbox">ここに動画広告が入ります<b id="adc">{demoCount}</b></div>
       ) : (
         <>
           <button className="go" id="mGo" autoFocus disabled={disabled} onClick={ad ? watchAd : purchase}>

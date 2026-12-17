@@ -28,19 +28,16 @@ export function App() {
   const [screen, setScreen] = useState<Screen>('title');
   const [helpFrom, setHelpFrom] = useState<'title' | 'set'>('title');
 
-  // タイトル画面の入力
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? ['夫', '妻']);
   const [len, setLen] = useState(10);
   const [sel, setSel] = useState('base');
   const [got, setGot] = useState<Record<string, number>>(loadPacks);
   const [prices, setPrices] = useState<Record<string, string>>({});
 
-  // 設定
   const [muted, setMutedState] = useState(loadMute);
   const [theme, setThemeState] = useState<Theme>(loadTheme);
   const [version, setVersion] = useState(__APP_VERSION__);
 
-  // ゲームの進行
   const [game, setGame] = useState<Game | null>(null);
   const [passTo, setPassTo] = useState<{ p: 0 | 1; sub: string }>({ p: 0, sub: FIRST_TURN });
 
@@ -54,10 +51,8 @@ export function App() {
   );
   const updateGot = (next: Record<string, number>) => { setGot(next); savePacks(next); };
 
-  // 画面が変わったら一番上から表示
   useEffect(() => { window.scrollTo(0, 0); }, [screen, passTo]);
 
-  // テーマ（自動のときは端末の設定に従う）
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'auto') delete root.dataset.theme;
@@ -67,7 +62,6 @@ export function App() {
 
   useEffect(() => { setMuted(muted); saveMute(muted); }, [muted]);
 
-  // アプリ起動時：広告の準備、バージョン表示、（販売中なら）購入の同期
   useEffect(() => {
     if (!NATIVE) return;
     void adInit();
@@ -78,7 +72,6 @@ export function App() {
     }
   }, []);
 
-  // ---- 画面移動 ----
   const openSettings = () => { SE.tap(); setScreen('set'); };
   const openHelp = (from: 'title' | 'set') => { SE.tap(); setHelpFrom(from); setScreen('help'); };
   const closeSub = () => { SE.tap(); setScreen(screen === 'help' ? helpFrom : 'title'); };
@@ -86,7 +79,6 @@ export function App() {
 
   const pass = (p: 0 | 1, sub: string) => { setPassTo({ p, sub }); setScreen('pass'); SE.pass(); };
 
-  // ---- タイトル ----
   const pickPack = (p: Pack) => {
     SE.tap();
     if (own(p)) setSel(p.id);
@@ -133,25 +125,22 @@ export function App() {
     pass(0, FIRST_TURN);
   };
 
-  // ---- プレイ ----
   const pick = (k: number) => {
     if (!game) return;
     const { i, ans, qs } = game;
     const p = answererOf(i);
     if (ans === null) {
-      // 答える番：選んだら相手に渡す
       SE.tap();
       setGame({ ...game, ans: k });
       pass(other(p), game.names[p] + 'さんの答えを当てる番です');
       return;
     }
-    // 予想する番：答え合わせ
     const g = other(p);
     const ok = k === ans;
     if (ok) SE.ok(); else SE.ng();
     const hits: [number, number] = [...game.hits];
     if (ok) hits[g]++;
-    const log = [...game.log, { q: qs[i][0], a: qs[i][1][ans], g: qs[i][1][k], ok, p, gu: g }];
+    const log = [...game.log, { question: qs[i][0], answer: qs[i][1][ans], guess: qs[i][1][k], ok, answerer: p, guesser: g }];
     setGame({ ...game, guess: k, hits, log });
   };
   const next = () => {
@@ -168,7 +157,6 @@ export function App() {
     }
   };
 
-  // ---- Android の戻るボタン ----
   const toastTimer = useRef(0);
   const backAt = useRef(0);
   const showToast = (t: string) => {
@@ -177,22 +165,19 @@ export function App() {
     toastTimer.current = window.setTimeout(() => setToast(null), 2000);
   };
   const onBack = () => {
-    // 広告・購入のポップアップ：閉じる（広告の読み込み中や購入処理中は何もしない）
+    // 広告の読み込み中・購入処理中に閉じると結果を受け取れないので無視する
     if (modal) { if (!busy.current) { SE.tap(); setModal(null); } return; }
-    // プレイ中・受け渡し画面：誤操作で消えないよう、2秒以内にもう一度押したらやめる
+    // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
     if (screen === 'play' || screen === 'pass') {
       if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); toTitle(); }
       else { backAt.current = Date.now(); showToast('もう一度押すとゲームをやめます'); }
       return;
     }
-    // 設定・遊び方：開いた元の画面へ
     if (screen === 'set' || screen === 'help') { closeSub(); return; }
-    // 結果画面：タイトルへ
     if (screen === 'res') { SE.tap(); setScreen('title'); return; }
-    // タイトル画面：アプリを閉じる
     exitApp();
   };
-  // リスナーは1回だけ登録し、最新の状態で動く onBack を呼ぶ
+  // ネイティブのリスナーは1回だけ登録し、最新の state を見る onBack を ref 経由で呼ぶ
   const onBackRef = useRef(onBack);
   useEffect(() => { onBackRef.current = onBack; });
   useEffect(() => onBackButton(() => onBackRef.current()), []);
