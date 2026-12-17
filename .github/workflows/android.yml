@@ -31,15 +31,12 @@ jobs:
             npx cap add android
           fi
 
+      # debug 版は常にテスト用の AdMob ID（本物の広告を自分で見てしまわないように）
+      - name: Configure AdMob IDs (test)
+        run: node scripts/android-config.mjs
+
       - name: Sync web assets
         run: npx cap sync android
-
-      # AdMob のアプリIDを AndroidManifest / strings.xml に書き込む
-      # （リポジトリ変数 ADMOB_APP_ID が無ければテスト用IDになる）
-      - name: Configure AdMob app ID
-        env:
-          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
-        run: node scripts/android-config.mjs
 
       - name: Build debug APK
         working-directory: android

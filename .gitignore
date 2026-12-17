@@ -3,3 +3,4 @@ android/
 *.keystore
 *.jks
 .DS_Store
+www/ads-config.js

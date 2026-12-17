@@ -49,16 +49,21 @@ Android アプリとして動いているときだけ、本物の AdMob と Goog
 - コンビニ払いなどの「保留中」の購入は、支払い完了後に次に開いたとき解放し、承認（acknowledge）します。
 - 購入の検証はサーバーを使わず端末側だけで行っています（¥160 の買い切りなので初版はこれで十分という判断）。
 
-### 本番用 ID に差し替える場所
+### 本番用 ID を入れる場所
 
-| 何を | どこ |
+AdMob の本番IDは、GitHub のリポジトリ変数に登録します（Settings › Secrets and variables › Actions › **Variables** タブ）。
+
+| 変数名 | 中身 |
 | --- | --- |
-| AdMob アプリID（`ca-app-pub-…~…`） | GitHub のリポジトリ変数 `ADMOB_APP_ID`（Settings › Secrets and variables › Actions › Variables）。未設定ならテスト用 |
-| AdMob リワード広告ユニットID（`ca-app-pub-…/…`） | `www/index.html` の `AD_REWARD_ID` |
-| 課金の商品ID | `www/index.html` の `SKU`（Play Console の商品IDと同じにする） |
+| `ADMOB_APP_ID` | AdMob アプリID（`ca-app-pub-…~…`、`~` が入っている方） |
+| `ADMOB_REWARD_ID` | リワード広告ユニットID（`ca-app-pub-…/…`、`/` が入っている方） |
 
-`android/` はコミットせず、workflow の中で `scripts/android-config.mjs` が AdMob アプリIDを
-AndroidManifest に毎回書き込みます。手元でビルドするときは `npm run sync` で同じことが行われます。
+- 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。未登録ならリリース用ビルドはエラーで止まります。
+- debug APK は常にテスト用IDです。本物の広告を自分でタップするとアカウント停止の原因になるため、あえて分けています。
+- 課金の商品IDは `www/index.html` の `SKU` です（Play Console の商品IDと同じにする）。
+
+`android/` はコミットせず、workflow の中で `scripts/android-config.mjs` が AdMob のIDを
+AndroidManifest と `www/ads-config.js` に毎回書き込みます。手元でビルドするときは `npm run sync` で同じことが行われます。
 
 ### 課金を実機で試すには
 

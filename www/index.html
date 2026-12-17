@@ -171,6 +171,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 </div>
 
 </main>
+<script src="ads-config.js"></script>
 <script>
 {
 const BASE=[
@@ -315,8 +316,9 @@ let sel='base',got={};
 try{got=JSON.parse(localStorage.getItem('ishinPacks')||'{}')||{}}catch(e){}
 const own=p=>p.lock==='free'||got[p.id];
 // ---- 広告・課金（Android アプリのときだけ本物、ブラウザではデモ）----
-// テスト用ID（Google 公式）。リリース前に自分の AdMob の広告ユニットIDに差し替える
-const AD_REWARD_ID='ca-app-pub-3940256099942544/5224354917';
+// リワード広告ユニットID。ads-config.js（ビルド時に scripts/android-config.mjs が生成）から読む。
+// 無ければ Google 公式のテスト用ID。本番IDはリリース用 workflow だけが入れる
+const AD_REWARD_ID=(window.ISHIN_ADS&&window.ISHIN_ADS.reward)||'ca-app-pub-3940256099942544/5224354917';
 // Play Console で作る商品ID（アプリ内アイテム）。ここと Play Console を同じにする
 const SKU={honne:'pack_honne',moshi:'pack_moshi'};
 const CAP=window.Capacitor;

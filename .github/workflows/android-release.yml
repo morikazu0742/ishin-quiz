@@ -58,14 +58,15 @@ jobs:
             npx cap add android
           fi
 
-      - name: Sync web assets
-        run: npx cap sync android
-
-      # AdMob のアプリIDを書き込む（本番はリポジトリ変数 ADMOB_APP_ID を必ず設定する）
-      - name: Configure AdMob app ID
+      # AdMob の本番ID（リポジトリ変数 ADMOB_APP_ID / ADMOB_REWARD_ID）を書き込む。無ければここで止まる
+      - name: Configure AdMob IDs
         env:
           ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
-        run: node scripts/android-config.mjs
+          ADMOB_REWARD_ID: ${{ vars.ADMOB_REWARD_ID }}
+        run: node scripts/android-config.mjs --release
+
+      - name: Sync web assets
+        run: npx cap sync android
 
       # Play は提出ごとに versionCode を上げる必要があるので、ここで書き換える
       - name: Set version

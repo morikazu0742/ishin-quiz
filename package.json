@@ -1,10 +1,10 @@
 {
   "name": "ishin-quiz",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "夫婦の以心伝心クイズ（Capacitor版）",
   "scripts": {
-    "sync": "cap sync android && node scripts/android-config.mjs",
+    "sync": "node scripts/android-config.mjs && cap sync android",
     "android:config": "node scripts/android-config.mjs"
   },
   "dependencies": {

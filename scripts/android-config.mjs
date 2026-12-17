@@ -1,17 +1,32 @@
-// npx cap add android のあとに実行して、AdMob のアプリIDを Android 側に書き込む。
+// AdMob の ID をアプリに書き込む。npx cap add android のあと、npx cap sync android の前に実行する。
+//   - android/ の AndroidManifest.xml と strings.xml に AdMob アプリIDを入れる
+//   - www/ads-config.js にリワード広告ユニットIDを書き出す（index.html が読み込む）
 // android/ をコミットしない運用のため、毎回のビルドでこのスクリプトが設定を入れ直す。
 //
-// ADMOB_APP_ID が未設定なら Google 公式のテスト用アプリIDを使う。
-// 本番では GitHub の Settings > Secrets and variables > Actions > Variables に
-// ADMOB_APP_ID（ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy の形）を登録する。
+// 環境変数が無ければ Google 公式のテスト用IDを使う（debug 版は常にこちら）。
+// 本番IDは GitHub の Settings > Secrets and variables > Actions > Variables に登録し、
+// リリース用 workflow だけが渡す:
+//   ADMOB_APP_ID     ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy（~ が入っている方）
+//   ADMOB_REWARD_ID  ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz（/ が入っている方）
+// --release を付けると、本番IDが無いときにエラーで止める。
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const TEST_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
-const appId = (process.env.ADMOB_APP_ID || '').trim() || TEST_APP_ID;
-if (!/^ca-app-pub-\d+~\d+$/.test(appId)) {
-  console.error(`ADMOB_APP_ID の形が正しくありません: ${appId}`);
-  process.exit(1);
+const TEST_REWARD_ID = 'ca-app-pub-3940256099942544/5224354917';
+const release = process.argv.includes('--release');
+
+const appId = (process.env.ADMOB_APP_ID || '').trim();
+const rewardId = (process.env.ADMOB_REWARD_ID || '').trim();
+const fail = (m) => { console.error(m); process.exit(1); };
+
+if (release && (!appId || !rewardId)) {
+  fail('リリース用ビルドには、リポジトリ変数 ADMOB_APP_ID と ADMOB_REWARD_ID の両方が必要です');
 }
+if (appId && !/^ca-app-pub-\d+~\d+$/.test(appId)) fail(`ADMOB_APP_ID の形が正しくありません（~ が入っている方です）: ${appId}`);
+if (rewardId && !/^ca-app-pub-\d+\/\d+$/.test(rewardId)) fail(`ADMOB_REWARD_ID の形が正しくありません（/ が入っている方です）: ${rewardId}`);
+
+const useAppId = appId || TEST_APP_ID;
+const useRewardId = rewardId || TEST_REWARD_ID;
 
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 const stringsPath = 'android/app/src/main/res/values/strings.xml';
@@ -20,15 +35,12 @@ let manifest = readFileSync(manifestPath, 'utf8');
 const meta = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />';
 if (!manifest.includes('com.google.android.gms.ads.APPLICATION_ID')) {
   manifest = manifest.replace(/(<application\b[^>]*>)/, `$1\n        ${meta}`);
-  if (!manifest.includes(meta)) {
-    console.error('AndroidManifest.xml に <application> が見つかりません');
-    process.exit(1);
-  }
+  if (!manifest.includes(meta)) fail('AndroidManifest.xml に <application> が見つかりません');
   writeFileSync(manifestPath, manifest);
 }
 
 let strings = readFileSync(stringsPath, 'utf8');
-const line = `<string name="admob_app_id">${appId}</string>`;
+const line = `<string name="admob_app_id">${useAppId}</string>`;
 if (strings.includes('name="admob_app_id"')) {
   strings = strings.replace(/<string name="admob_app_id">[^<]*<\/string>/, line);
 } else {
@@ -36,4 +48,9 @@ if (strings.includes('name="admob_app_id"')) {
 }
 writeFileSync(stringsPath, strings);
 
-console.log(`AdMob アプリID を設定しました: ${appId}${appId === TEST_APP_ID ? '（テスト用）' : ''}`);
+writeFileSync('www/ads-config.js',
+  `// scripts/android-config.mjs が生成するファイル。手で編集しない\nwindow.ISHIN_ADS = ${JSON.stringify({ reward: useRewardId })};\n`);
+
+const tag = (v, t) => (v === t ? '（テスト用）' : '（本番）');
+console.log(`AdMob アプリID: ${useAppId}${tag(useAppId, TEST_APP_ID)}`);
+console.log(`リワード広告ユニットID: ${useRewardId}${tag(useRewardId, TEST_REWARD_ID)}`);
