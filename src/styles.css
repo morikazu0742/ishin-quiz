@@ -163,3 +163,18 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .bubble.side::before{left:-14px;top:auto;bottom:18px;border:9px solid transparent;border-right:14px solid;border-right-color:inherit;border-left:0}
 .bubble.side::after{left:-8px;top:auto;bottom:21px;border:6px solid transparent;border-right:9px solid var(--card);border-left:0}
 @keyframes hop{0%{transform:translateY(24px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:none}}
+
+/* トップの吹き出しが左右から寄って「一致！」する演出。初回だけ動き、その後はゆっくり揺れる */
+.hero{overflow:visible}
+.hero g,.hero path{transform-box:fill-box}
+.hero-l{animation:heroL .7s cubic-bezier(.3,1.5,.6,1) both,bobL 3.2s ease-in-out .9s infinite}
+.hero-r{animation:heroR .7s cubic-bezier(.3,1.5,.6,1) .08s both,bobR 3.2s ease-in-out .9s infinite}
+.hero-heart{transform-origin:center;animation:heart .5s cubic-bezier(.3,1.8,.5,1) .65s both,beat 3.2s ease-in-out 2s infinite}
+.hero-burst{transform-origin:center;animation:burst .6s ease-out .75s both}
+@keyframes heroL{from{transform:translateX(-190px) rotate(-12deg)}}
+@keyframes heroR{from{transform:translateX(190px) rotate(12deg)}}
+@keyframes bobL{50%{transform:translate(4px,-4px) rotate(1.5deg)}}
+@keyframes bobR{50%{transform:translate(-4px,-4px) rotate(-1.5deg)}}
+@keyframes heart{from{transform:scale(0)}}
+@keyframes beat{0%,20%,40%,100%{transform:scale(1)}10%,30%{transform:scale(1.15)}}
+@keyframes burst{0%{transform:scale(.5);opacity:0}30%{opacity:1}100%{transform:scale(1.25);opacity:0}}
