@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next';
 import { renderSVG } from 'uqr';
 import { COLORS } from '../lib/game';
+import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import {
   MAX_PLAYERS, bestPair, joinUrl, majority, nextQuestion, reveal, scored, standings, startGame, submitPick, useRoom,
@@ -61,6 +62,7 @@ function Lobby({ code, room, host, uid, players, onExit }: LobbyProps) {
   const qr = useMemo(() => `data:image/svg+xml;utf8,${encodeURIComponent(renderSVG(url, { border: 1 }))}`, [url]);
   const [copied, setCopied] = useState(false);
   const [starting, setStarting] = useState(false);
+  const [adError, setAdError] = useState('');
   const known = useRef(players.length);
 
   useEffect(() => {
@@ -78,9 +80,25 @@ function Lobby({ code, room, host, uid, players, onExit }: LobbyProps) {
     setCopied(true);
   };
 
+  // アプリの幹事だけ、毎回のゲーム開始前にリワード広告。ブラウザと参加者には出さない
   const start = async () => {
-    SE.start();
+    SE.tap();
     setStarting(true);
+    setAdError('');
+    if (NATIVE) {
+      try {
+        await showAd();
+      } catch (e) {
+        // 読み込み失敗（在庫なし・オフライン）でゲームを止めないよう、途中で閉じたときだけ止める
+        if ((e as Error)?.message === 'dismissed') {
+          setAdError(t('online.adDismissed'));
+          setStarting(false);
+          return;
+        }
+        console.warn('ad', e);
+      }
+    }
+    SE.start();
     await startGame(code, players).catch(() => setStarting(false));
   };
 
@@ -99,8 +117,11 @@ function Lobby({ code, room, host, uid, players, onExit }: LobbyProps) {
         <PlayerList players={players} uid={uid} />
         {host ? (
           <>
-            <button className="go" disabled={players.length < 2 || starting} onClick={() => void start()}>{t('online.start')}</button>
-            {players.length < 2 && <p className="wait">{t('online.needTwo')}</p>}
+            {adError && <p className="err" role="alert">{adError}</p>}
+            <button className="go" disabled={players.length < 2 || starting} onClick={() => void start()}>
+              {starting && NATIVE ? t('modal.adLoading') : t('online.start')}
+            </button>
+            {(players.length < 2 || NATIVE) && <p className="wait">{t(players.length < 2 ? 'online.needTwo' : 'online.adNote')}</p>}
           </>
         ) : <p className="wait">{t('online.waitHost')}</p>}
       </div>

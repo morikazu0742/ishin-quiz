@@ -172,6 +172,8 @@
     "you": "You",
     "host": "Host",
     "start": "Start the game",
+    "adNote": "A short ad plays before the game starts (players won't see ads)",
+    "adDismissed": "Watch the ad to the end to start the game",
     "needTwo": "You need at least 2 players",
     "waitHost": "Waiting for the host to start",
     "star": "Star: {{name}}",
