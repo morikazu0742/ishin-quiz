@@ -1,6 +1,6 @@
 {
   "name": "ishin-quiz",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "description": "夫婦の以心伝心クイズ（Capacitor版）",
   "scripts": {
