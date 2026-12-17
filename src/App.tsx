@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageModal, PackModal, Toast } from './components/Modal';
-import { PACKS, type Pack } from './data/packs';
+import { PACKS, type Pack, type Question } from './data/packs';
 import { answererOf, other, shuffle, type Game } from './lib/game';
 import {
   IAP_ENABLED, NATIVE, adInit, appVersionLabel, exitApp, loadPrices, onBackButton, restorePurchases, syncPurchases,
@@ -22,13 +23,12 @@ type Modal =
   | { type: 'pack'; pack: Pack }
   | null;
 
-const FIRST_TURN = '自分の答えを選ぶ番です';
-
 export function App() {
+  const { t } = useTranslation();
   const [screen, setScreen] = useState<Screen>('title');
   const [helpFrom, setHelpFrom] = useState<'title' | 'set'>('title');
 
-  const [names, setNames] = useState<[string, string]>(() => loadNames() ?? ['夫', '妻']);
+  const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
   const [len, setLen] = useState(10);
   const [sel, setSel] = useState('base');
   const [got, setGot] = useState<Record<string, number>>(loadPacks);
@@ -39,7 +39,7 @@ export function App() {
   const [version, setVersion] = useState(__APP_VERSION__);
 
   const [game, setGame] = useState<Game | null>(null);
-  const [passTo, setPassTo] = useState<{ p: 0 | 1; sub: string }>({ p: 0, sub: FIRST_TURN });
+  const [passTo, setPassTo] = useState<{ p: 0 | 1; sub: string }>({ p: 0, sub: '' });
 
   const [modal, setModal] = useState<Modal>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -86,7 +86,7 @@ export function App() {
   };
   const openPack = (p: Pack) => {
     if (p.lock === 'paid' && !IAP_ENABLED) {
-      setModal({ type: 'msg', title: p.name, text: p.d + '。ただいま準備中です。もうしばらくお待ちください。' });
+      setModal({ type: 'msg', title: t(`packs.${p.id}.name`), text: t('modal.soon', { desc: t(`packs.${p.id}.desc`) }) });
     } else {
       setModal({ type: 'pack', pack: p });
     }
@@ -109,20 +109,20 @@ export function App() {
     const after = next ? PACKS.filter((p) => p.lock === 'free' || (!!next[p.id] && (p.lock !== 'paid' || IAP_ENABLED))).length : before;
     setModal({
       type: 'msg',
-      title: '購入の復元',
-      text: !next ? 'Google Play に接続できませんでした。通信を確認して、もう一度お試しください。'
-        : after - before > 0 ? '購入済みのパックを復元しました。' : '復元できる購入は見つかりませんでした。',
+      title: t('modal.restoreTitle'),
+      text: t(!next ? 'modal.restoreFailed' : after - before > 0 ? 'modal.restored' : 'modal.restoreNone'),
     });
   };
   const start = () => {
-    const n: [string, string] = [names[0].trim() || 'プレイヤー1', names[1].trim() || 'プレイヤー2'];
+    const n: [string, string] = [names[0].trim() || t('title.player1'), names[1].trim() || t('title.player2')];
     saveNames(n[0], n[1]);
     const pk = PACKS.find((p) => p.id === sel)!;
     if (!own(pk)) { openPack(pk); return; }
-    const qs = shuffle(pk.qs).slice(0, Math.min(len, pk.qs.length));
+    const all = t(pk.id, { ns: 'questions', returnObjects: true }) as Question[];
+    const qs = shuffle(all).slice(0, Math.min(len, all.length));
     SE.start();
     setGame({ names: n, qs, i: 0, ans: null, guess: null, hits: [0, 0], log: [] });
-    pass(0, FIRST_TURN);
+    pass(0, t('pass.answerTurn'));
   };
 
   const pick = (k: number) => {
@@ -132,7 +132,7 @@ export function App() {
     if (ans === null) {
       SE.tap();
       setGame({ ...game, ans: k });
-      pass(other(p), game.names[p] + 'さんの答えを当てる番です');
+      pass(other(p), t('pass.guessTurn', { name: game.names[p] }));
       return;
     }
     const g = other(p);
@@ -148,7 +148,7 @@ export function App() {
     const i = game.i + 1;
     if (i < game.qs.length) {
       setGame({ ...game, i, ans: null, guess: null });
-      pass(answererOf(i), FIRST_TURN);
+      pass(answererOf(i), t('pass.answerTurn'));
     } else {
       setGame({ ...game, ans: null, guess: null });
       setScreen('res');
@@ -170,7 +170,7 @@ export function App() {
     // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
     if (screen === 'play' || screen === 'pass') {
       if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); toTitle(); }
-      else { backAt.current = Date.now(); showToast('もう一度押すとゲームをやめます'); }
+      else { backAt.current = Date.now(); showToast(t('play.backToast')); }
       return;
     }
     if (screen === 'set' || screen === 'help') { closeSub(); return; }
@@ -228,7 +228,7 @@ export function App() {
           setBusy={(b) => { busy.current = b; }}
           onUnlock={() => unlock(modal.pack)}
           onClose={() => setModal(null)}
-          onPending={() => setModal({ type: 'msg', title: modal.pack.name, text: 'お支払いの完了を待っています。完了すると、次にアプリを開いたときに解放されます。' })}
+          onPending={() => setModal({ type: 'msg', title: t(`packs.${modal.pack.id}.name`), text: t('modal.buyPending') })}
         />
       )}
     </main>

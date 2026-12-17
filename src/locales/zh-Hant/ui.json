@@ -1,0 +1,124 @@
+{
+  "meta": { "title": "夫妻默契問答" },
+  "packs": {
+    "base": { "name": "基本包", "desc": "輕鬆的40題" },
+    "memo": { "name": "回憶包", "desc": "回顧兩人歷史的20題" },
+    "honne": { "name": "真心話包", "desc": "平時說不出口的20題" },
+    "moshi": { "name": "如果包", "desc": "天馬行空的20題" }
+  },
+  "title": {
+    "help": "玩法",
+    "settings": "設定",
+    "heading": "默契問答",
+    "sub": "對方的答案，你真的知道嗎？",
+    "heroAlt": "面對面的兩個對話框和一顆心",
+    "player1": "玩家1",
+    "player2": "玩家2",
+    "defaultName1": "老公",
+    "defaultName2": "老婆",
+    "packLabel": "選擇題包",
+    "restore": "恢復購買",
+    "lengthLabel": "題數",
+    "length": "{{n}}題",
+    "start": "開始",
+    "how": [
+      "被提問的人偷偷選出自己的答案",
+      "把手機交給對方，讓對方猜答案",
+      "輪流進行，最後公布默契度"
+    ],
+    "tagUnlocked": "已解鎖",
+    "tagAd": "看廣告解鎖",
+    "tagSoon": "即將推出"
+  },
+  "pass": {
+    "title": "請把手機交給{{name}}",
+    "answerTurn": "輪到你選自己的答案了",
+    "guessTurn": "輪到你猜{{name}}的答案了",
+    "got": "拿到了！"
+  },
+  "play": {
+    "quit": "退出",
+    "qno": "Q{{n}} / {{total}}",
+    "whoAnswer": "輪到{{name}}",
+    "whoGuess": "{{name}}來猜",
+    "hintAnswer": "偷偷選出你的答案。{{other}}不准看！",
+    "hintGuess": "{{name}}選的是哪個？",
+    "hit": "完全正確！",
+    "miss": "可惜…",
+    "theirAnswer": "{{name}}的答案：",
+    "theirGuess": "{{name}}的猜測：{{guess}}",
+    "next": "下一題",
+    "seeResult": "查看結果",
+    "backToast": "再按一次退出遊戲"
+  },
+  "result": {
+    "label": "兩人的默契度",
+    "msg90": "根本是心電感應。最強夫妻！",
+    "msg70": "非常有默契",
+    "msg50": "還不錯，還有進步空間！",
+    "msg30": "發現對方意外的一面了嗎？",
+    "msg0": "從今天起多觀察對方吧",
+    "hits": "{{name}}猜中",
+    "log": "{{answerer}}：{{answer}} ／ {{guesser}}的猜測：{{guess}} ",
+    "again": "再玩一次"
+  },
+  "settings": {
+    "title": "設定",
+    "back": "返回",
+    "sound": "音效",
+    "soundDesc": "答對、答錯等聲音",
+    "theme": "主題",
+    "themeAuto": "自動",
+    "themeLight": "淺色",
+    "themeDark": "深色",
+    "help": "玩法",
+    "privacy": "隱私權政策",
+    "contact": "聯絡我們",
+    "mailSubject": "關於默契問答",
+    "version": "版本 {{v}}"
+  },
+  "help": {
+    "title": "玩法",
+    "flowTitle": "基本流程",
+    "flow": [
+      "輸入兩人的名字，選擇題包和題數，點選「開始」",
+      "被提問的人不讓對方看到，偷偷選出自己的答案",
+      "把手機交給對方，點選「拿到了！」",
+      "對方猜剛才的人選了哪個",
+      "輪流回答，最後公布「默契度」"
+    ],
+    "packsTitle": "題包",
+    "packs": [
+      ["基本包", "：一開始就能玩的輕鬆40題"],
+      ["回憶包", "：看一段短廣告即可解鎖"],
+      ["真心話包・如果包", "：即將推出"]
+    ],
+    "tipsTitle": "小技巧",
+    "tips": [
+      "選答案時稍微離遠一點，別讓對方看到螢幕",
+      "猜錯時聊聊「為什麼選這個？」才是最有趣的部分",
+      "中途退出時，點右上角的「退出」或按兩次返回鍵"
+    ]
+  },
+  "modal": {
+    "demo": "※ 瀏覽器版為示範，不會產生真實的廣告或付款",
+    "ok": "好",
+    "cancel": "取消",
+    "adText": "看一段短廣告即可免費玩（{{desc}}）",
+    "adWatch": "看廣告解鎖",
+    "adLoading": "廣告載入中…",
+    "adPlaying": "廣告播放中…",
+    "adPlaceholder": "這裡會播放影片廣告",
+    "adDismissed": "看完才能解鎖，請再試一次。",
+    "adFailed": "廣告載入失敗。請檢查網路，稍後再試。",
+    "buyText": "{{desc}}。買一次永久可玩。",
+    "buy": "以{{price}}購買",
+    "buyFailed": "購買未完成。",
+    "buyPending": "正在等待付款完成。完成後，下次開啟 App 時會解鎖。",
+    "soon": "{{desc}}。正在準備中，敬請期待。",
+    "restoreTitle": "恢復購買",
+    "restoreFailed": "無法連線至 Google Play。請檢查網路後重試。",
+    "restored": "已恢復購買的題包。",
+    "restoreNone": "找不到可恢復的購買。"
+  }
+}

@@ -18,8 +18,8 @@ export const BackIcon = () => (
   </svg>
 );
 
-export const Hero = () => (
-  <svg className="hero" viewBox="0 0 340 170" role="img" aria-label="向かい合う2つの吹き出しとハート">
+export const Hero = ({ label }: { label: string }) => (
+  <svg className="hero" viewBox="0 0 340 170" role="img" aria-label={label}>
     <rect x="10" y="20" width="150" height="100" rx="34" fill="#1fb5a8" />
     <path d="M60 118 L48 150 L92 118Z" fill="#1fb5a8" />
     <rect x="180" y="20" width="150" height="100" rx="34" fill="#ff5c6c" />

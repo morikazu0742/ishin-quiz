@@ -34,10 +34,11 @@ export function shuffle<T>(a: readonly T[]): T[] {
 export const answererOf = (i: number) => (i % 2) as 0 | 1;
 export const other = (p: 0 | 1) => (1 - p) as 0 | 1;
 
+/** 翻訳キーを返す */
 export function resultMessage(pct: number) {
-  return pct >= 90 ? 'もはやテレパシー。最強の夫婦！'
-    : pct >= 70 ? 'かなり通じ合ってます'
-    : pct >= 50 ? 'まあまあ。伸びしろあり！'
-    : pct >= 30 ? '意外な一面、発見できた？'
-    : '今日から相手をもっと観察しよう';
+  return pct >= 90 ? 'result.msg90'
+    : pct >= 70 ? 'result.msg70'
+    : pct >= 50 ? 'result.msg50'
+    : pct >= 30 ? 'result.msg30'
+    : 'result.msg0';
 }

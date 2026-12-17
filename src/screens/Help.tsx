@@ -1,37 +1,30 @@
+import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 
 export function Help({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation();
+  const list = (key: string) => t(key, { returnObjects: true }) as string[];
   return (
     <section id="help">
       <div className="ph">
-        <button className="ib" id="helpBack" aria-label="戻る" onClick={onBack}><BackIcon /></button>
-        <h2>遊び方</h2>
+        <button className="ib" id="helpBack" aria-label={t('settings.back')} onClick={onBack}><BackIcon /></button>
+        <h2>{t('help.title')}</h2>
       </div>
       <div className="card">
-        <h3>基本の流れ</h3>
-        <ol>
-          <li>2人の名前を入れて、パックと問題数を選んで「はじめる」</li>
-          <li>出題された人は、自分の答えを相手に見せずにこっそり選ぶ</li>
-          <li>スマホを相手に渡して「受け取った！」を押す</li>
-          <li>相手は、さっきの人がどれを選んだか予想する</li>
-          <li>答えを交代しながら進めて、最後に「以心伝心度」を発表</li>
-        </ol>
+        <h3>{t('help.flowTitle')}</h3>
+        <ol>{list('help.flow').map((s) => <li key={s}>{s}</li>)}</ol>
       </div>
       <div className="card">
-        <h3>パック</h3>
+        <h3>{t('help.packsTitle')}</h3>
         <ul>
-          <li><b>基本パック</b>：最初から遊べる気軽な40問</li>
-          <li><b>思い出パック</b>：短い広告を見ると解放されます</li>
-          <li><b>本音・もしもパック</b>：近日公開予定です</li>
+          {(t('help.packs', { returnObjects: true }) as [string, string][]).map(([name, text]) => (
+            <li key={name}><b>{name}</b>{text}</li>
+          ))}
         </ul>
       </div>
       <div className="card">
-        <h3>ちょっとしたコツ</h3>
-        <ul>
-          <li>答えを選ぶときは、画面が見えないように少し離れて</li>
-          <li>はずれたら「なんでそれ？」と話すのがいちばん楽しいところ</li>
-          <li>途中でやめるときは、画面右上の「やめる」か戻るボタンを2回</li>
-        </ul>
+        <h3>{t('help.tipsTitle')}</h3>
+        <ul>{list('help.tips').map((s) => <li key={s}>{s}</li>)}</ul>
       </div>
     </section>
   );
