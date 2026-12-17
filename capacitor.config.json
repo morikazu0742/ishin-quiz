@@ -1,5 +1,5 @@
 {
   "appId": "com.kazumamori.ishinquiz",
   "appName": "以心伝心クイズ",
-  "webDir": "www"
+  "webDir": "dist"
 }

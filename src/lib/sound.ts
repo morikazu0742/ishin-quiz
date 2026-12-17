@@ -1,0 +1,65 @@
+// 効果音。音声ファイルは使わず、Web Audio で毎回合成する
+import { loadMute } from './storage';
+
+let ctx: AudioContext | null = null;
+let muted = loadMute();
+
+export const setMuted = (m: boolean) => {
+  muted = m;
+};
+
+function ac(): AudioContext | null {
+  if (!ctx) {
+    try {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      ctx = new AC();
+    } catch {
+      return null;
+    }
+  }
+  if (ctx.state === 'suspended') void ctx.resume();
+  return ctx;
+}
+
+function tone(f: number, t0: number, d: number, type: OscillatorType = 'sine', v = 0.18, f2?: number) {
+  if (muted) return;
+  const c = ac();
+  if (!c) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  const t = c.currentTime + t0;
+  o.type = type;
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g);
+  g.connect(c.destination);
+  o.start(t);
+  o.stop(t + d + 0.05);
+}
+
+export const SE = {
+  tap: () => tone(700, 0, 0.07, 'triangle', 0.14),
+  start: () => {
+    tone(523, 0, 0.12, 'triangle');
+    tone(784, 0.1, 0.22, 'triangle');
+  },
+  pass: () => tone(320, 0, 0.28, 'sine', 0.14, 980),
+  ok: () => {
+    tone(784, 0, 0.14, 'triangle', 0.22);
+    tone(1047, 0.12, 0.4, 'triangle', 0.22);
+    tone(1568, 0.24, 0.35, 'sine', 0.08);
+  },
+  ng: () => {
+    tone(233, 0, 0.2, 'square', 0.07, 200);
+    tone(175, 0.18, 0.38, 'square', 0.07, 120);
+  },
+  tick: () => tone(1200, 0, 0.05, 'sine', 0.08),
+  unlock: () => [1047, 1319, 1568, 2093].forEach((f, k) => tone(f, k * 0.07, 0.3, 'sine', 0.13)),
+  fan: (p: number) => {
+    const n = p >= 70 ? [523, 659, 784, 1047, 1319] : p >= 40 ? [523, 659, 784, 1047] : [392, 349, 330, 262];
+    n.forEach((f, k) => tone(f, k * 0.13, k === n.length - 1 ? 0.7 : 0.18, 'triangle', 0.18));
+  },
+};

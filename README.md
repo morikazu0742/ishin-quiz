@@ -43,21 +43,23 @@
 
 | 役割 | 使っているもの |
 | --- | --- |
-| ゲーム本体 | 素の HTML / CSS / JavaScript（`www/index.html` 1ファイル、バンドラなし） |
+| ゲーム本体 | [React 19](https://react.dev/) + TypeScript、[Vite](https://vite.dev/) でビルド（`src/`） |
 | アプリ化 | [Capacitor 8](https://capacitorjs.com/)（Android） |
 | 広告 | Google AdMob（`@capacitor-community/admob`、リワード広告） |
 | ビルド | GitHub Actions（`android/` はコミットせず毎回生成） |
 
 ## 開発
 
-ローカルに Android Studio や Java は不要です。`www/index.html` を直して `main` に push すれば、Actions が debug APK を作ります。
+ローカルに Android Studio や Java は不要です。`src/` を直して `main` に push すれば、Actions が debug APK を作ります。
 
 ```bash
+npm install
+
 # ブラウザで確認（広告はデモ表示になります）
-open www/index.html
+npm run dev
 
 # 手元で Android プロジェクトを作る場合
-npm install
+npm run build
 npx cap add android
 npm run sync
 ```
@@ -79,4 +81,4 @@ npm run sync
 
 <br>
 
-<p align="center"><sub>フォント「M PLUS Rounded 1c」は <a href="www/fonts/OFL.txt">SIL Open Font License 1.1</a> で配布されています。</sub></p>
+<p align="center"><sub>フォント「M PLUS Rounded 1c」は <a href="src/assets/fonts/OFL.txt">SIL Open Font License 1.1</a> で配布されています。</sub></p>

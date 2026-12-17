@@ -7,6 +7,7 @@ README から移した、実装と運用の詳しいメモです。署名付き 
 - [ローカル環境なしで始める](#ローカル環境なしで始める)
 - [広告と課金](#広告と課金v020)
 - [戻るボタンとフォント](#戻るボタンとフォントv031)
+- [コードの構成](#コードの構成v050)
 - [このあと](#このあと)
 
 ## ローカル環境なしで始める
@@ -22,11 +23,11 @@ Android Studio や Java は不要です。`main` に push すると GitHub Actio
 ## 広告と課金（v0.2.0〜）
 
 Android アプリとして動いているときだけ、本物の AdMob と Google Play 課金を使います。
-ブラウザで `www/index.html` を開いたときは、これまでどおりのデモ（5秒カウント・ボタンで解放）です。
+ブラウザ（`npm run dev`）で開いたときは、これまでどおりのデモ（5秒カウント・ボタンで解放）です。
 
 > **いまは有料パックの販売を止めています（v0.3.0〜）。** 本音・もしもパックは「近日公開」と表示され、
 > 課金プラグインも外してあるので、アプリに課金の権限は入りません（個人アカウントで課金すると住所が公開されるため、まず広告だけで公開する方針）。
-> 販売を始めるときは、`www/index.html` の `IAP_ENABLED` を `true` にし、`npm install @capgo/native-purchases@~8.11.2` で課金プラグインを戻す。
+> 販売を始めるときは、`src/lib/native.ts` の `IAP_ENABLED` を `true` にし、`npm install @capgo/native-purchases@~8.11.2` で課金プラグインを戻す。
 
 | パック | 解放方法 | 使うもの |
 | --- | --- | --- |
@@ -54,10 +55,10 @@ GitHub のリポジトリ変数 `ADMOB_APP_ID` / `ADMOB_REWARD_ID`（Settings �
 
 - 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。IDの形が正しくないとリリース用ビルドはエラーで止まります。
 - debug APK は常にテスト用IDです。本物の広告を自分でタップするとアカウント停止の原因になるため、あえて分けています。
-- 課金の商品IDは `www/index.html` の `SKU` です（Play Console の商品IDと同じにする）。
+- 課金の商品IDは `src/data/packs.ts` の `SKU` です（Play Console の商品IDと同じにする）。
 
 `android/` はコミットせず、workflow の中で `scripts/android-config.mjs` が AdMob のIDを
-AndroidManifest と `www/ads-config.js` に毎回書き込みます。手元でビルドするときは `npm run sync` で同じことが行われます。
+AndroidManifest と `dist/ads-config.js` に毎回書き込みます（先に `npm run build` で `dist/` を作っておく）。手元でビルドするときは `npm run sync` で同じことが行われます。
 
 ### 課金を実機で試すには
 
@@ -71,13 +72,31 @@ Google Play の課金は、**Play Console に一度アップロードしたア�
 
 ## 戻るボタンとフォント（v0.3.1〜）
 
-- Android の戻るボタンは `@capacitor/app` で受け取り、画面ごとに動きを決めています（`www/index.html` の末尾 `onBack`）。
+- Android の戻るボタンは `@capacitor/app` で受け取り、画面ごとに動きを決めています（`src/App.tsx` の `onBack`）。
   - 広告・購入のポップアップ：閉じる（広告の読み込み中・購入処理中は何もしない）
   - プレイ中・受け渡し画面：「もう一度押すとゲームをやめます」と表示し、2秒以内にもう一度押すとタイトルへ
   - 結果画面：タイトルへ
   - タイトル画面：アプリを閉じる
-- フォント「M PLUS Rounded 1c」（太さ 500 / 800）は `www/fonts/` に同梱しているので、オフラインでも表示されます。
-  ライセンスは SIL Open Font License 1.1（`www/fonts/OFL.txt`）。アプリと一緒に配布してかまいません。
+- フォント「M PLUS Rounded 1c」（太さ 500 / 800）は `src/assets/fonts/` に同梱しているので、オフラインでも表示されます。
+  ライセンスは SIL Open Font License 1.1（`src/assets/fonts/OFL.txt`）。アプリと一緒に配布してかまいません。
+
+## コードの構成（v0.5.0〜）
+
+v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite）に移しました。見た目と動き、端末に保存するデータは変えていません。
+
+| 場所 | 中身 |
+| --- | --- |
+| `index.html` | 入口。テーマの先読みと `ads-config.js` の読み込みだけ |
+| `src/App.tsx` | 画面の切り替え、ゲームの進行、戻るボタン |
+| `src/screens/` | 画面ごとの部品（タイトル・受け渡し・プレイ・結果・設定・遊び方） |
+| `src/components/` | ポップアップ、トースト、アイコン |
+| `src/data/packs.ts` | 問題パックと課金の商品ID |
+| `src/lib/` | 効果音・保存データ・ネイティブ機能（広告・課金・戻るボタン） |
+| `src/styles.css` | 見た目（旧 index.html の CSS をそのまま移したもの） |
+
+- `npm run build` で `dist/` に出力し、Capacitor は `dist/` をアプリに入れます（`capacitor.config.json` の `webDir`）。
+- 保存データのキーは旧版と同じ（`ishin` / `ishinPacks` / `ishinMute` / `ishinTheme`）。アップデートしても名前・解放済みパック・設定は引き継がれます。
+- 表示用のバージョンは `package.json` の `version` から入ります（アプリでは実際のバージョン情報で上書き）。
 
 ## このあと
 
