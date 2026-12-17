@@ -100,6 +100,12 @@
       "Two game types. “Guess the star”: everyone guesses one star’s answer. “Group sync”: everyone answers and scores by matching the majority",
       "Once everyone answers, it's revealed. Rankings are shown at the end"
     ],
+    "soloTitle": "Read Their Mind (solo)",
+    "solo": [
+      "Four characters each secretly pick an answer",
+      "Use their one-line hint in the speech bubble to guess it",
+      "After 10 questions, see how many minds you read"
+    ],
     "tipsTitle": "Tips",
     "tips": [
       "Step away a little when picking so the other player can't see the screen",
@@ -129,6 +135,9 @@
     "restoreNone": "No purchases to restore were found."
   },
   "mode": {
+    "solo": "Play solo",
+    "soloDesc": "Guess what the characters are thinking",
+    "new": "NEW",
     "local": "Play on one phone",
     "localDesc": "Pass the phone between two",
     "online": "Online room",

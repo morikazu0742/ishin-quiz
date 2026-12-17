@@ -20,16 +20,24 @@ export const BackIcon = () => (
 
 export const Hero = ({ label }: { label: string }) => (
   <svg className="hero" viewBox="0 0 340 170" role="img" aria-label={label}>
-    <rect x="10" y="20" width="150" height="100" rx="34" fill="#1fb5a8" />
-    <path d="M60 118 L48 150 L92 118Z" fill="#1fb5a8" />
-    <rect x="180" y="20" width="150" height="100" rx="34" fill="#ff5c6c" />
-    <path d="M280 118 L292 150 L248 118Z" fill="#ff5c6c" />
-    <circle cx="62" cy="62" r="7" fill="#fff" />
-    <circle cx="108" cy="62" r="7" fill="#fff" />
-    <path d="M66 84 Q85 100 104 84" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" />
-    <circle cx="232" cy="62" r="7" fill="#fff" />
-    <circle cx="278" cy="62" r="7" fill="#fff" />
-    <path d="M236 84 Q255 100 274 84" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" />
-    <path d="M170 70 C170 52 146 52 146 70 C146 86 170 98 170 106 C170 98 194 86 194 70 C194 52 170 52 170 70Z" fill="#fff" stroke="#1f1a2e" strokeWidth="4" />
+    <g className="hero-l">
+      <rect x="10" y="20" width="150" height="100" rx="34" fill="#1fb5a8" />
+      <path d="M60 118 L48 150 L92 118Z" fill="#1fb5a8" />
+      <circle cx="62" cy="62" r="7" fill="#fff" />
+      <circle cx="108" cy="62" r="7" fill="#fff" />
+      <path d="M66 84 Q85 100 104 84" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" />
+    </g>
+    <g className="hero-r">
+      <rect x="180" y="20" width="150" height="100" rx="34" fill="#ff5c6c" />
+      <path d="M280 118 L292 150 L248 118Z" fill="#ff5c6c" />
+      <circle cx="232" cy="62" r="7" fill="#fff" />
+      <circle cx="278" cy="62" r="7" fill="#fff" />
+      <path d="M236 84 Q255 100 274 84" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" />
+    </g>
+    <g className="hero-burst" stroke="#1f1a2e" strokeWidth="5" strokeLinecap="round">
+      <path d="M170 34 V22" /><path d="M146 44 L138 36" /><path d="M194 44 L202 36" />
+      <path d="M140 108 L131 116" /><path d="M200 108 L209 116" />
+    </g>
+    <path className="hero-heart" d="M170 70 C170 52 146 52 146 70 C146 86 170 98 170 106 C170 98 194 86 194 70 C194 52 170 52 170 70Z" fill="#fff" stroke="#1f1a2e" strokeWidth="4" />
   </svg>
 );

@@ -20,10 +20,11 @@ import { Settings } from './screens/Settings';
 import { Title } from './screens/Title';
 
 const Online = lazy(() => import('./online/Online'));
+const Solo = lazy(() => import('./solo/Solo'));
 // ブラウザで招待リンク（?room=XXXXXX）から開いたら、そのまま参加画面へ
 const inviteCode = new URLSearchParams(location.search).get('room') ?? '';
 
-type Screen = 'mode' | 'online' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
+type Screen = 'mode' | 'online' | 'solo' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
 type Modal =
   | { type: 'msg'; title: string; text: string }
   | { type: 'pack'; pack: Pack }
@@ -178,8 +179,8 @@ export function App() {
     // 広告の読み込み中・購入処理中に閉じると結果を受け取れないので無視する
     if (modal) { if (!busy.current) { SE.tap(); setModal(null); } return; }
     // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
-    if (screen === 'play' || screen === 'pass' || screen === 'online') {
-      if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); if (screen === 'online') toMode(); else toTitle(); }
+    if (screen === 'play' || screen === 'pass' || screen === 'online' || screen === 'solo') {
+      if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); if (screen === 'online' || screen === 'solo') toMode(); else toTitle(); }
       else { backAt.current = Date.now(); showToast(t('play.backToast')); }
       return;
     }
@@ -199,6 +200,7 @@ export function App() {
         <Mode
           onLocal={() => { SE.tap(); setScreen('title'); }}
           onOnline={() => { SE.tap(); setScreen('online'); }}
+          onSolo={() => { SE.tap(); setScreen('solo'); }}
           onHelp={() => openHelp('mode')}
           onSettings={openSettings}
         />
@@ -206,6 +208,11 @@ export function App() {
       {screen === 'online' && (
         <Suspense>
           <Online initialCode={inviteCode} packs={packs.filter(own)} onExit={() => setScreen('mode')} />
+        </Suspense>
+      )}
+      {screen === 'solo' && (
+        <Suspense>
+          <Solo onExit={() => setScreen('mode')} />
         </Suspense>
       )}
       {screen === 'title' && (

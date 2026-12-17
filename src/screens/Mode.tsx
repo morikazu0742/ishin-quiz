@@ -4,6 +4,7 @@ import { GearIcon, HelpIcon, Hero } from '../components/icons';
 interface Props {
   onLocal: () => void;
   onOnline: () => void;
+  onSolo: () => void;
   onHelp: () => void;
   onSettings: () => void;
 }
@@ -23,6 +24,10 @@ export function Mode(p: Props) {
         <button className="mode" onClick={p.onLocal}>
           <b>{t('mode.local')}</b>
           <small>{t('mode.localDesc')}</small>
+        </button>
+        <button className="mode solo" onClick={p.onSolo}>
+          <b>{t('mode.solo')}<span className="tag">{t('mode.new')}</span></b>
+          <small>{t('mode.soloDesc')}</small>
         </button>
         <button className="mode on" onClick={p.onOnline}>
           <b>{t('mode.online')}<span className="tag">{t('mode.demo')}</span></b>
