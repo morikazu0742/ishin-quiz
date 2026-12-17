@@ -138,3 +138,19 @@ button.row{background:transparent;border-radius:0;width:100%;text-align:left;fon
 .store b{font-size:18px;font-weight:800}
 .store .desc{color:var(--mute);font-size:14px;margin:0 0 8px}
 a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-weight:800;text-decoration:none}
+
+#solo .card{margin-bottom:14px}
+#solo .desc{color:var(--mute);font-size:15px;margin:0 0 14px}
+.avatar{flex:none;display:block}
+.cast{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cast li{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border-radius:18px;padding:12px 6px}
+.cast b{font-weight:800;margin-top:4px}.cast small{color:var(--mute);font-size:13px}
+.speaker{display:flex;align-items:center;gap:12px}
+.speaker b{display:block;font-size:18px;font-weight:800}.speaker small{color:var(--mute);font-size:13px}
+.bubble{position:relative;margin:14px 0 16px;padding:14px 16px;border:3px solid;border-radius:20px;font-weight:800;font-size:17px;line-height:1.5;animation:pop .25s ease-out}
+.bubble::before{content:"";position:absolute;left:24px;top:-14px;border:11px solid transparent;border-bottom:14px solid;border-bottom-color:inherit;border-top:0}
+.bubble::after{content:"";position:absolute;left:28px;top:-8px;border:7px solid transparent;border-bottom:9px solid var(--card);border-top:0}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+#solo .q{margin-top:0}
+.mode.solo .tag{background:var(--a)}
+.rank li .avatar{margin:-4px 0}

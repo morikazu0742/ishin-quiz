@@ -19,6 +19,10 @@ export function Help({ onBack }: { onBack: () => void }) {
         <ol>{list('help.online').map((s) => <li key={s}>{s}</li>)}</ol>
       </div>
       <div className="card">
+        <h3>{t('help.soloTitle')}</h3>
+        <ol>{list('help.solo').map((s) => <li key={s}>{s}</li>)}</ol>
+      </div>
+      <div className="card">
         <h3>{t('help.packsTitle')}</h3>
         <ul>
           {(t('help.packs', { returnObjects: true }) as [string, string][]).map(([name, text]) => (
