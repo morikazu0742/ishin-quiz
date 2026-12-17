@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:release": "tsc -b && vite build --mode release",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "sync": "npm run build && node scripts/android-config.mjs && cap sync android",
+    "sync:release": "npm run build:release && node scripts/android-config.mjs --release && cap sync android",
     "android:config": "node scripts/android-config.mjs"
   },
   "dependencies": {

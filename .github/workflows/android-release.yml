@@ -51,9 +51,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # React（Vite）で画面をビルドして dist/ に出す。Capacitor はこの dist/ をアプリに入れる
+      # React（Vite）で画面をビルドして dist/ に出す。release モードなので .env.release の本番IDが入る
       - name: Build web app
-        run: npm run build
+        run: npm run build:release
 
       # android/ はリポジトリに入れていないので毎回生成する（android.yml と同じ）
       - name: Add Android platform
@@ -62,12 +62,8 @@ jobs:
             npx cap add android
           fi
 
-      # AdMob の本番IDを書き込む（公開されても困らない値なのでここに直接書いている）。
-      # リポジトリ変数 ADMOB_APP_ID / ADMOB_REWARD_ID を登録すると、そちらが優先される
+      # AdMob の本番アプリIDを AndroidManifest に書き込む（値は .env.release。画面と同じ設定から読む）
       - name: Configure AdMob IDs
-        env:
-          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID || 'ca-app-pub-3330132203750978~6207611159' }}
-          ADMOB_REWARD_ID: ${{ vars.ADMOB_REWARD_ID || 'ca-app-pub-3330132203750978/1993033977' }}
         run: node scripts/android-config.mjs --release
 
       - name: Sync web assets

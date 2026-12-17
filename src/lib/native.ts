@@ -11,14 +11,8 @@ export const NATIVE = Capacitor.isNativePlatform();
 // false の間は有料パックを「近日公開」と表示し、課金の処理は一切呼ばない
 export const IAP_ENABLED = false;
 
-// リワード広告ユニットID。ads-config.js（ビルド時に scripts/android-config.mjs が生成）から読む。
-// 無ければ Google 公式のテスト用ID。本番IDはリリース用 workflow だけが入れる
-declare global {
-  interface Window {
-    ISHIN_ADS?: { reward?: string };
-  }
-}
-const AD_REWARD_ID = window.ISHIN_ADS?.reward || 'ca-app-pub-3940256099942544/5224354917';
+// リワード広告ユニットID。.env（テスト用）/ .env.release（本番）からビルド時に入る
+const AD_REWARD_ID = import.meta.env.VITE_ADMOB_REWARD_ID;
 
 export async function adInit() {
   if (!NATIVE) return;

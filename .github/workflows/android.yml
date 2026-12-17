@@ -35,7 +35,7 @@ jobs:
             npx cap add android
           fi
 
-      # debug 版は常にテスト用の AdMob ID（本物の広告を自分で見てしまわないように）
+      # debug 版は常にテスト用の AdMob ID（.env の値。本物の広告を自分で見てしまわないように）
       - name: Configure AdMob IDs (test)
         run: node scripts/android-config.mjs
 
