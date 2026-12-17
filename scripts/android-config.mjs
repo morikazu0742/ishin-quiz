@@ -5,8 +5,7 @@ import { loadEnv } from 'vite';
 
 const TEST_PUBLISHER = 'ca-app-pub-3940256099942544';
 const release = process.argv.includes('--release');
-const mode = release ? 'release' : 'production';
-const env = loadEnv(mode, process.cwd(), 'VITE_ADMOB_');
+const env = loadEnv(release ? 'release' : 'production', process.cwd(), 'VITE_ADMOB_');
 const appId = (env.VITE_ADMOB_APP_ID || '').trim();
 const rewardId = (env.VITE_ADMOB_REWARD_ID || '').trim();
 const fail = (m) => { console.error(m); process.exit(1); };
@@ -38,9 +37,3 @@ writeFileSync(stringsPath, strings);
 
 // 元絵は resources/icon.svg
 cpSync('resources/android/res', 'android/app/src/main/res', { recursive: true });
-console.log('アプリアイコン: resources/android/res をコピーしました');
-
-const tag = (id) => (isTest(id) ? '（テスト用）' : '（本番）');
-console.log(`モード: ${mode}`);
-console.log(`AdMob アプリID: ${appId}${tag(appId)}`);
-console.log(`リワード広告ユニットID: ${rewardId}${tag(rewardId)}`);

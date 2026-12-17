@@ -34,7 +34,7 @@ jobs:
           fi
 
       # 自分で本物の広告を見ないよう、debug は常にテスト用ID
-      - name: Configure AdMob IDs (test)
+      - name: Configure AdMob IDs
         run: node scripts/android-config.mjs
 
       - name: Sync web assets
