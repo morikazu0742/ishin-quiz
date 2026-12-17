@@ -13,8 +13,6 @@
 ![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white)
 ![Google Play](https://img.shields.io/badge/Google%20Play-近日公開-FF5A6E?logo=googleplay&logoColor=white)
 
-<img src="docs/images/banner.png" width="720" alt="以心伝心クイズ">
-
 </div>
 
 <br>
@@ -43,7 +41,7 @@
 
 ## 技術スタック
 
-| | |
+| 役割 | 使っているもの |
 | --- | --- |
 | ゲーム本体 | 素の HTML / CSS / JavaScript（`www/index.html` 1ファイル、バンドラなし） |
 | アプリ化 | [Capacitor 8](https://capacitorjs.com/)（Android） |
