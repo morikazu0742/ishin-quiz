@@ -1,6 +1,7 @@
-// AdMob の ID をアプリに書き込む。npx cap add android のあと、npx cap sync android の前に実行する。
+// AdMob の ID とアプリアイコンをアプリに書き込む。npx cap add android のあと、npx cap sync android の前に実行する。
 //   - android/ の AndroidManifest.xml と strings.xml に AdMob アプリIDを入れる
 //   - www/ads-config.js にリワード広告ユニットIDを書き出す（index.html が読み込む）
+//   - resources/android/res/ のアプリアイコンを android/app/src/main/res/ に上書きコピーする
 // android/ をコミットしない運用のため、毎回のビルドでこのスクリプトが設定を入れ直す。
 //
 // 環境変数が無ければ Google 公式のテスト用IDを使う（debug 版は常にこちら）。
@@ -9,7 +10,7 @@
 //   ADMOB_APP_ID     ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy（~ が入っている方）
 //   ADMOB_REWARD_ID  ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz（/ が入っている方）
 // --release を付けると、本番IDが無いときにエラーで止める。
-import { readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 
 const TEST_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 const TEST_REWARD_ID = 'ca-app-pub-3940256099942544/5224354917';
@@ -50,6 +51,10 @@ writeFileSync(stringsPath, strings);
 
 writeFileSync('www/ads-config.js',
   `// scripts/android-config.mjs が生成するファイル。手で編集しない\nwindow.ISHIN_ADS = ${JSON.stringify({ reward: useRewardId })};\n`);
+
+// アプリアイコン（元絵は resources/icon.svg）。Capacitor の初期アイコンを置き換える
+cpSync('resources/android/res', 'android/app/src/main/res', { recursive: true });
+console.log('アプリアイコン: resources/android/res をコピーしました');
 
 const tag = (v, t) => (v === t ? '（テスト用）' : '（本番）');
 console.log(`AdMob アプリID: ${useAppId}${tag(useAppId, TEST_APP_ID)}`);
