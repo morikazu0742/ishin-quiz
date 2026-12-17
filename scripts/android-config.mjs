@@ -33,6 +33,9 @@ if (strings.includes('name="admob_app_id"')) {
 } else {
   strings = strings.replace('</resources>', `    ${line}\n</resources>`);
 }
+// 端末の言語に合うものが無いときは英語名。各言語の名前は resources/android/res/values-*/strings.xml
+const DEFAULT_APP_NAME = 'In Sync Quiz';
+strings = strings.replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${DEFAULT_APP_NAME}$2`);
 writeFileSync(stringsPath, strings);
 
 // 元絵は resources/icon.svg

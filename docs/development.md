@@ -111,7 +111,7 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
 - 文言は `src/locales/<言語>/ui.json`、問題文は同じフォルダの `questions.json` にあります（i18next / react-i18next）。
 - 言語を足すときは、`ja` のフォルダをコピーして訳し、`src/i18n.ts` の `resources` と `detectLanguage` に追加します。
 - 中国語では同梱フォントに無い字があるため、端末のフォントで表示しています（`src/styles.css` の `:lang(zh)`）。
-- アプリ名（ホーム画面の表示）とプライバシーポリシー、ストア掲載文はまだ日本語だけです。
+- ホーム画面のアプリ名は `resources/android/res/values-*/strings.xml`（ja / b+zh+Hans / b+zh+Hant）。どれにも合わない言語は英語名 `In Sync Quiz`（`scripts/android-config.mjs`）。
 
 ## このあと
 
