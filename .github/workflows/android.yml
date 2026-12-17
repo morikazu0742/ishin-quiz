@@ -1,0 +1,55 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install
+
+      # android/ はまだリポジトリに入れていないので、毎回ここで生成する
+      # （AdMob などで android/ を手で編集し始めたら、android/ をコミットしてこの手順を外す）
+      - name: Add Android platform
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Sync web assets
+        run: npx cap sync android
+
+      # AdMob のアプリIDを AndroidManifest / strings.xml に書き込む
+      # （リポジトリ変数 ADMOB_APP_ID が無ければテスト用IDになる）
+      - name: Configure AdMob app ID
+        env:
+          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+        run: node scripts/android-config.mjs
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ishin-quiz-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
