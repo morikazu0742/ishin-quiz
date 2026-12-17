@@ -5,5 +5,46 @@ service cloud.firestore {
     match /packs/{pack} {
       allow read: if true;
     }
+
+    // オンライン部屋。参加者は匿名ログイン。各ドキュメントの expireAt で TTL 削除する
+    match /rooms/{code} {
+      function signedIn() { return request.auth != null; }
+      function room() { return get(/databases/$(database)/documents/rooms/$(code)).data; }
+      function expires() { return request.resource.data.expireAt is timestamp && request.resource.data.expireAt < request.time + duration.value(25, 'h'); }
+
+      allow read: if signedIn();
+      allow create: if signedIn() && code.matches('^[A-Z0-9]{6}$') && expires()
+        && request.resource.data.host == request.auth.uid && request.resource.data.phase == 'lobby'
+        && request.resource.data.rule in ['star', 'sync']
+        && request.resource.data.qs is list && request.resource.data.qs.size() <= 40;
+      allow update: if signedIn() && resource.data.host == request.auth.uid
+        && request.resource.data.diff(resource.data).unchangedKeys().hasAll(['host', 'rule', 'qs', 'createdAt', 'expireAt'])
+        && request.resource.data.phase in ['lobby', 'play', 'reveal', 'done'];
+
+      match /players/{uid} {
+        allow read: if signedIn();
+        allow create, update: if request.auth.uid == uid && room().phase == 'lobby' && expires()
+          && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 10;
+      }
+
+      // 各自の答え。答え合わせになるまで本人以外は読めない
+      match /votes/{id} {
+        allow create: if signedIn() && room().phase == 'play' && expires()
+          && id == string(room().i) + '_' + request.auth.uid
+          && request.resource.data.uid == request.auth.uid && request.resource.data.i == room().i
+          && request.resource.data.k is int && request.resource.data.k >= 0 && request.resource.data.k < 4;
+        allow get: if signedIn() && (resource.data.uid == request.auth.uid
+          || (room().phase in ['reveal', 'done'] && resource.data.i <= room().i));
+      }
+
+      // 回答済みの印（答えは入れない）
+      match /picks/{id} {
+        allow read: if signedIn();
+        allow create: if signedIn() && room().phase == 'play' && expires()
+          && id == string(room().i) + '_' + request.auth.uid
+          && request.resource.data.keys().hasOnly(['i', 'uid', 'expireAt'])
+          && request.resource.data.uid == request.auth.uid && request.resource.data.i == room().i;
+      }
+    }
   }
 }

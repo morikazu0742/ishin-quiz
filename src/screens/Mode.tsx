@@ -1,0 +1,34 @@
+import { useTranslation } from 'react-i18next';
+import { GearIcon, HelpIcon, Hero } from '../components/icons';
+
+interface Props {
+  onLocal: () => void;
+  onOnline: () => void;
+  onHelp: () => void;
+  onSettings: () => void;
+}
+
+export function Mode(p: Props) {
+  const { t } = useTranslation();
+  return (
+    <section id="title">
+      <div className="tbar">
+        <button className="ib" aria-label={t('title.help')} onClick={p.onHelp}><HelpIcon /></button>
+        <button className="ib" aria-label={t('title.settings')} onClick={p.onSettings}><GearIcon /></button>
+      </div>
+      <Hero label={t('title.heroAlt')} />
+      <h1>{t('title.heading')}</h1>
+      <p className="sub">{t('title.sub')}</p>
+      <div className="modes">
+        <button className="mode" onClick={p.onLocal}>
+          <b>{t('mode.local')}</b>
+          <small>{t('mode.localDesc')}</small>
+        </button>
+        <button className="mode on" onClick={p.onOnline}>
+          <b>{t('mode.online')}<span className="tag">{t('mode.demo')}</span></b>
+          <small>{t('mode.onlineDesc')}</small>
+        </button>
+      </div>
+    </section>
+  );
+}

@@ -1,6 +1,6 @@
 {
   "name": "ishin-quiz",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "description": "夫婦の以心伝心クイズ（React + Capacitor版）",
@@ -13,7 +13,8 @@
     "sync": "npm run build && node scripts/android-config.mjs && cap sync android",
     "sync:release": "npm run build:release && node scripts/android-config.mjs --release && cap sync android",
     "android:config": "node scripts/android-config.mjs",
-    "publish:questions": "node scripts/publish-questions.mjs"
+    "publish:questions": "node scripts/publish-questions.mjs",
+    "dev:online": "VITE_FIREBASE_EMULATOR=127.0.0.1 vite"
   },
   "dependencies": {
     "@capacitor-community/admob": "~8.5.1",
@@ -24,7 +25,8 @@
     "i18next": "^27.2.13",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-i18next": "^18.0.3"
+    "react-i18next": "^18.0.3",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",
