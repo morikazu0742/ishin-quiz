@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>夫婦の以心伝心クイズ</title>
 <meta name="claude:search" content="2人で1台のスマホを回して遊ぶ以心伝心クイズ。片方が自分の答えをこっそり選び、もう片方がそれを当てる。交代しながら進め、最後に2人の以心伝心度をパーセントで表示する。基本・思い出・本音・もしもの問題パックを選べ、広告視聴や購入で解放するデモ付き。正解・不正解などの効果音と消音ボタンがある。カップルや夫婦向けのパーティーゲーム風の画面。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
+/* フォントはアプリ内に同梱（www/fonts/、SIL Open Font License 1.1）。オフラインでも表示される */
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/MPLUSRounded1c-Medium.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(fonts/MPLUSRounded1c-ExtraBold.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffd84d,#231a3d);--card:light-dark(#fff,#33295a);--ink:light-dark(#1f1a2e,#fff6e0);--mute:light-dark(#5b5470,#c8bfe0);--a:#1fb5a8;--b:#ff5c6c;--acc:light-dark(#1f1a2e,#ffd84d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -160,7 +161,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 #adbox{border-radius:20px;background:#1f1a2e;color:#fff;padding:28px 12px;margin-bottom:14px;font-size:15px}
 #adbox b{display:block;font-size:40px}
 .sub2{background:transparent;width:100%;min-height:46px;margin-top:8px;color:var(--mute);font-size:15px}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1f1a2e;color:#fff;border-radius:999px;padding:10px 20px;font-size:15px;z-index:10;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 </style>
+<div id="toast" class="hide" role="status" aria-live="polite"></div>
 <div id="modal" class="hide" role="dialog" aria-modal="true" aria-labelledby="mT">
   <div class="card">
     <h2 id="mT"></h2>
@@ -502,6 +505,27 @@ function result(){
 }
 $('again').onclick=()=>{SE.tap();show('title')};
 $('quit').onclick=()=>{SE.tap();ans=null;show('title')};
+// ---- Android の戻るボタン（@capacitor/app）----
+// リスナーを登録すると、WebView の「前のページへ戻る／アプリ終了」の標準動作は止まり、ここで決めた動きだけになる
+let toastT=0,backAt=0;
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.add('hide'),2000)}
+const screen=()=>['title','play','pass','res'].find(s=>!$(s).classList.contains('hide'));
+function onBack(){
+  // 広告・購入のポップアップ：閉じる（広告の読み込み中や購入処理中は何もしない）
+  if(!$('modal').classList.contains('hide')){if(!busy){SE.tap();closeM()}return}
+  const s=screen();
+  // プレイ中・受け渡し画面：誤操作で消えないよう、2秒以内にもう一度押したらやめる
+  if(s==='play'||s==='pass'){
+    if(Date.now()-backAt<2000){backAt=0;$('toast').classList.add('hide');SE.tap();ans=null;show('title')}
+    else{backAt=Date.now();toast('もう一度押すとゲームをやめます')}
+    return;
+  }
+  // 結果画面：タイトルへ
+  if(s==='res'){SE.tap();show('title');return}
+  // タイトル画面：アプリを閉じる
+  nat('App','exitApp');
+}
+if(NATIVE)CAP.addListener('App','backButton',onBack);
 }
 </script>
 </body>
