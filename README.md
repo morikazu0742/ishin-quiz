@@ -1,97 +1,82 @@
-# 夫婦の以心伝心クイズ（Android版）
+<div align="center">
 
-`www/index.html` のゲームを Capacitor で Android アプリに包み、GitHub Actions でビルドします。
-ローカルに Android Studio や Java は不要です。
+<img src="resources/playstore-icon-512.png" width="112" alt="以心伝心クイズのアイコン">
 
-## 最初の1回だけ
+# 以心伝心クイズ
 
-1. `capacitor.config.json` の `appId` は `com.kazumamori.ishinquiz` に設定済み。
-   ストアに出したあとは変えられないので、変えるならこの段階で。
-2. GitHub に新しいリポジトリを作り、このフォルダの中身をそのまま push する。
+**相手の答え、ちゃんと分かってる？**<br>
+1台のスマホを回して遊ぶ、ふたりのための答え合わせゲーム。
+
+[![Android build](https://github.com/morikazu0742/ishin-quiz/actions/workflows/android.yml/badge.svg)](https://github.com/morikazu0742/ishin-quiz/actions/workflows/android.yml)
+![version](https://img.shields.io/github/package-json/v/morikazu0742/ishin-quiz?label=version&color=1FB5A8)
+![platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![Capacitor](https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white)
+![Google Play](https://img.shields.io/badge/Google%20Play-近日公開-FF5A6E?logo=googleplay&logoColor=white)
+
+</div>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/screen-1-title.png" width="19%" alt="タイトル画面">
+  <img src="docs/images/screen-2-pass.png" width="19%" alt="スマホを渡す画面">
+  <img src="docs/images/screen-3-answer.png" width="19%" alt="答えを選ぶ画面">
+  <img src="docs/images/screen-4-hit.png" width="19%" alt="正解の画面">
+  <img src="docs/images/screen-5-result.png" width="19%" alt="結果の画面">
+</p>
+
+## 遊び方
+
+| 1. こっそり選ぶ | 2. スマホを渡す | 3. 当てる | 4. 結果発表 |
+| :---: | :---: | :---: | :---: |
+| 片方が自分の答えを<br>相手に見せずに選ぶ | 画面が切り替わったら<br>相手にバトンタッチ | 相手の答えを予想。<br>その場で答え合わせ | 交代しながら進めて<br>最後に以心伝心度を％で |
+
+## 特長
+
+- 💑 **夫婦・カップル向け**　ふだんの会話では聞かないことまで、ゲーム感覚で分かり合える
+- 📱 **スマホ1台でOK**　アカウント登録なし。基本パックはオフラインでも遊べる
+- 🎁 **4つの問題パック**　基本（40問・無料）／思い出（20問・広告で解放）／本音・もしも（近日公開）
+- 🌙 **テーマと効果音**　ライト・ダーク・自動の切り替えと、音のオン・オフ
+- 🔤 **丸くてやさしい文字**　M PLUS Rounded 1c を同梱しているので、オフラインでも同じ見た目
+
+## 技術スタック
+
+| 役割 | 使っているもの |
+| --- | --- |
+| ゲーム本体 | 素の HTML / CSS / JavaScript（`www/index.html` 1ファイル、バンドラなし） |
+| アプリ化 | [Capacitor 8](https://capacitorjs.com/)（Android） |
+| 広告 | Google AdMob（`@capacitor-community/admob`、リワード広告） |
+| ビルド | GitHub Actions（`android/` はコミットせず毎回生成） |
+
+## 開発
+
+ローカルに Android Studio や Java は不要です。`www/index.html` を直して `main` に push すれば、Actions が debug APK を作ります。
 
 ```bash
-git init
-git add .
-git commit -m "first commit"
-git branch -M main
-git remote add origin git@github.com:<アカウント>/ishin-quiz.git
-git push -u origin main
+# ブラウザで確認（広告はデモ表示になります）
+open www/index.html
+
+# 手元で Android プロジェクトを作る場合
+npm install
+npx cap add android
+npm run sync
 ```
 
-## ビルドして手元のスマホで確認する
-
-1. `main` に push すると、自動で「Android build」が動く（Actions タブから手動実行も可）。
-2. 終わったら、その実行結果ページ下の Artifacts から `ishin-quiz-debug-apk` をダウンロードする。
-3. zip を展開した `app-debug.apk` をスマホに送り（Google ドライブなど）、スマホで開いてインストールする。
-   初回は「提供元不明のアプリ」のインストール許可を求められるので許可する。
-
-ゲームを直したら `www/index.html` を書き換えて push するだけです。
-
-## ストアに出す
-
-ストア提出用の署名付き AAB は、Actions の「Android release (signed AAB)」を手動実行して作ります。
-鍵の作成と GitHub Secrets の登録は最初に1回だけ必要です。手順は [docs/release-signing.md](docs/release-signing.md) にまとめています。
-
-## 広告と課金（v0.2.0〜）
-
-Android アプリとして動いているときだけ、本物の AdMob と Google Play 課金を使います。
-ブラウザで `www/index.html` を開いたときは、これまでどおりのデモ（5秒カウント・ボタンで解放）です。
-
-> **いまは有料パックの販売を止めています（v0.3.0〜）。** 本音・もしもパックは「近日公開」と表示され、
-> 課金プラグインも外してあるので、アプリに課金の権限は入りません（個人アカウントで課金すると住所が公開されるため、まず広告だけで公開する方針）。
-> 販売を始めるときは、`www/index.html` の `IAP_ENABLED` を `true` にし、`npm install @capgo/native-purchases@~8.11.2` で課金プラグインを戻す。
-
-| パック | 解放方法 | 使うもの |
+| ワークフロー | いつ動く | できるもの |
 | --- | --- | --- |
-| 思い出パック | リワード広告を最後まで見る | `@capacitor-community/admob` |
-| 本音パック | ¥160 の買い切り（商品ID `pack_honne`） | `@capgo/native-purchases` |
-| もしもパック | ¥160 の買い切り（商品ID `pack_moshi`） | `@capgo/native-purchases` |
+| [Android build](.github/workflows/android.yml) | `main` に push / 手動 | debug APK（テスト広告） |
+| [Android release](.github/workflows/android-release.yml) | 手動 | 署名付き AAB（Play 提出用） |
 
-- いまは **Google 公式のテスト用ID** が入っているので、debug APK では「Test Ad」と書かれた広告が出ます。
-- 起動時に Google Play の購入履歴を確認し、有料パックの解放状態を作り直します（入れ直し・機種変更でも戻る）。
-  トップ画面の「購入を復元」でも手動で確認できます。
-- コンビニ払いなどの「保留中」の購入は、支払い完了後に次に開いたとき解放し、承認（acknowledge）します。
-- 購入の検証はサーバーを使わず端末側だけで行っています（¥160 の買い切りなので初版はこれで十分という判断）。
+詳しい手順は docs にまとめています。
 
-### 本番用 ID を入れる場所
+- 📘 [開発メモ](docs/development.md)：APK の入れ方、広告と課金の仕組み、戻るボタンの動き
+- 🔐 [リリース署名](docs/release-signing.md)：鍵の作り方と GitHub Secrets の登録
 
-AdMob の本番IDは `.github/workflows/android-release.yml` の「Configure AdMob IDs」に書いてあります。
+## プライバシーとお問い合わせ
 
-| 何を | 値 |
-| --- | --- |
-| AdMob アプリID（`~` が入っている方） | `ca-app-pub-3330132203750978~6207611159` |
-| リワード広告ユニットID（`/` が入っている方） | `ca-app-pub-3330132203750978/1993033977` |
+- [プライバシーポリシー](https://morikazu0742.github.io/ishin-quiz/privacy.html)
+- お問い合わせ：[morifantasy.lab@gmail.com](mailto:morifantasy.lab@gmail.com)
 
-GitHub のリポジトリ変数 `ADMOB_APP_ID` / `ADMOB_REWARD_ID`（Settings › Secrets and variables › Actions › Variables）を
-登録すると、workflow に書いた値よりそちらが優先されます。
+<br>
 
-- 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。IDの形が正しくないとリリース用ビルドはエラーで止まります。
-- debug APK は常にテスト用IDです。本物の広告を自分でタップするとアカウント停止の原因になるため、あえて分けています。
-- 課金の商品IDは `www/index.html` の `SKU` です（Play Console の商品IDと同じにする）。
-
-`android/` はコミットせず、workflow の中で `scripts/android-config.mjs` が AdMob のIDを
-AndroidManifest と `www/ads-config.js` に毎回書き込みます。手元でビルドするときは `npm run sync` で同じことが行われます。
-
-### 課金を実機で試すには
-
-Google Play の課金は、**Play Console に一度アップロードしたアプリ**でないと動きません（debug APK を直接入れただけでは
-「購入できません」になります）。
-
-1. Play Console でアプリを作り、`appId` と同じパッケージ名で、署名付き AAB を「内部テスト」トラックにアップロードする。
-2. 「収益化 › 商品 › アプリ内アイテム」で `pack_honne` と `pack_moshi` を作り、価格を ¥160 にして有効にする。
-3. 「設定 › ライセンステスト」に自分の Gmail を追加する（テスト購入なので実際には請求されない）。
-4. 内部テストのリンクから自分のスマホにインストールして購入を試す。
-
-## 戻るボタンとフォント（v0.3.1〜）
-
-- Android の戻るボタンは `@capacitor/app` で受け取り、画面ごとに動きを決めています（`www/index.html` の末尾 `onBack`）。
-  - 広告・購入のポップアップ：閉じる（広告の読み込み中・購入処理中は何もしない）
-  - プレイ中・受け渡し画面：「もう一度押すとゲームをやめます」と表示し、2秒以内にもう一度押すとタイトルへ
-  - 結果画面：タイトルへ
-  - タイトル画面：アプリを閉じる
-- フォント「M PLUS Rounded 1c」（太さ 500 / 800）は `www/fonts/` に同梱しているので、オフラインでも表示されます。
-  ライセンスは SIL Open Font License 1.1（`www/fonts/OFL.txt`）。アプリと一緒に配布してかまいません。
-
-## このあと
-
-- EU 圏のユーザーにも配信するなら、AdMob の同意ダイアログ（UMP）を追加する。
+<p align="center"><sub>フォント「M PLUS Rounded 1c」は <a href="www/fonts/OFL.txt">SIL Open Font License 1.1</a> で配布されています。</sub></p>
