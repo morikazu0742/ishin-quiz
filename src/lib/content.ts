@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import i18n, { LANGUAGES } from '../i18n';
 import { BUNDLED_PACKS, type Lock, type Pack } from '../data/packs';
+import { FIREBASE_CONFIGURED } from './firebaseConfig';
 
 /** Firestore の packs/{id} の形。scripts/publish-questions.mjs が書き込む */
 interface RemotePack extends Pack {
@@ -11,12 +12,6 @@ interface RemotePack extends Pack {
 
 const CACHE_KEY = 'ishinContent';
 const REFRESH_MS = 6 * 60 * 60 * 1000;
-
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-};
 
 const LOCKS: readonly string[] = ['free', 'ad', 'paid'] satisfies Lock[];
 
@@ -78,13 +73,13 @@ export function usePacks() {
 
 /** オフラインや未設定のときは何もしない（同梱か前回取得した問題のまま） */
 export async function refreshContent() {
-  if (!firebaseConfig.projectId || (cached && Date.now() - cached.at < REFRESH_MS)) return;
+  if (!FIREBASE_CONFIGURED || (cached && Date.now() - cached.at < REFRESH_MS)) return;
   try {
-    const [{ initializeApp }, { getFirestore, getDocs, collection }] = await Promise.all([
-      import('firebase/app'),
+    const [{ firebaseApp }, { getFirestore, getDocs, collection }] = await Promise.all([
+      import('./firebase'),
       import('firebase/firestore/lite'),
     ]);
-    const snap = await getDocs(collection(getFirestore(initializeApp(firebaseConfig)), 'packs'));
+    const snap = await getDocs(collection(getFirestore(firebaseApp()), 'packs'));
     const remote = snap.docs.map((d) => parse(d.id, d.data())).filter((p) => p !== null);
     const next = apply(remote);
     if (!next.length) return;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MessageModal, PackModal, Toast } from './components/Modal';
 import type { Pack, Question } from './data/packs';
@@ -12,13 +12,18 @@ import {
   loadMute, loadNames, loadPacks, loadTheme, saveMute, saveNames, savePacks, saveTheme, type Theme,
 } from './lib/storage';
 import { Help } from './screens/Help';
+import { Mode } from './screens/Mode';
 import { Pass } from './screens/Pass';
 import { Play } from './screens/Play';
 import { Result } from './screens/Result';
 import { Settings } from './screens/Settings';
 import { Title } from './screens/Title';
 
-type Screen = 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
+const Online = lazy(() => import('./online/Online'));
+// ブラウザで招待リンク（?room=XXXXXX）から開いたら、そのまま参加画面へ
+const inviteCode = new URLSearchParams(location.search).get('room') ?? '';
+
+type Screen = 'mode' | 'online' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
 type Modal =
   | { type: 'msg'; title: string; text: string }
   | { type: 'pack'; pack: Pack }
@@ -26,8 +31,8 @@ type Modal =
 
 export function App() {
   const { t } = useTranslation();
-  const [screen, setScreen] = useState<Screen>('title');
-  const [helpFrom, setHelpFrom] = useState<'title' | 'set'>('title');
+  const [screen, setScreen] = useState<Screen>(inviteCode ? 'online' : 'mode');
+  const [helpFrom, setHelpFrom] = useState<'mode' | 'set'>('mode');
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
   const [len, setLen] = useState(10);
@@ -77,8 +82,9 @@ export function App() {
   }, []);
 
   const openSettings = () => { SE.tap(); setScreen('set'); };
-  const openHelp = (from: 'title' | 'set') => { SE.tap(); setHelpFrom(from); setScreen('help'); };
-  const closeSub = () => { SE.tap(); setScreen(screen === 'help' ? helpFrom : 'title'); };
+  const openHelp = (from: 'mode' | 'set') => { SE.tap(); setHelpFrom(from); setScreen('help'); };
+  const closeSub = () => { SE.tap(); setScreen(screen === 'help' ? helpFrom : 'mode'); };
+  const toMode = () => { SE.tap(); setScreen('mode'); };
   const toTitle = () => { SE.tap(); setGame((g) => g && { ...g, ans: null, guess: null }); setScreen('title'); };
 
   const pass = (p: 0 | 1, sub: string) => { setPassTo({ p, sub }); setScreen('pass'); SE.pass(); };
@@ -172,13 +178,14 @@ export function App() {
     // 広告の読み込み中・購入処理中に閉じると結果を受け取れないので無視する
     if (modal) { if (!busy.current) { SE.tap(); setModal(null); } return; }
     // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
-    if (screen === 'play' || screen === 'pass') {
-      if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); toTitle(); }
+    if (screen === 'play' || screen === 'pass' || screen === 'online') {
+      if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); if (screen === 'online') toMode(); else toTitle(); }
       else { backAt.current = Date.now(); showToast(t('play.backToast')); }
       return;
     }
     if (screen === 'set' || screen === 'help') { closeSub(); return; }
     if (screen === 'res') { SE.tap(); setScreen('title'); return; }
+    if (screen === 'title') { toMode(); return; }
     exitApp();
   };
   // ネイティブのリスナーは1回だけ登録し、最新の state を見る onBack を ref 経由で呼ぶ
@@ -188,6 +195,19 @@ export function App() {
 
   return (
     <main>
+      {screen === 'mode' && (
+        <Mode
+          onLocal={() => { SE.tap(); setScreen('title'); }}
+          onOnline={() => { SE.tap(); setScreen('online'); }}
+          onHelp={() => openHelp('mode')}
+          onSettings={openSettings}
+        />
+      )}
+      {screen === 'online' && (
+        <Suspense>
+          <Online initialCode={inviteCode} packs={packs.filter(own)} onExit={() => setScreen('mode')} />
+        </Suspense>
+      )}
       {screen === 'title' && (
         <Title
           names={names}
@@ -202,8 +222,7 @@ export function App() {
           len={len}
           onLen={(n) => { SE.tap(); setLen(n); }}
           onStart={start}
-          onHelp={() => openHelp('title')}
-          onSettings={openSettings}
+          onBack={toMode}
         />
       )}
       {screen === 'pass' && game && (

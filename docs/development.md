@@ -10,6 +10,7 @@ README から移した、実装と運用の詳しいメモです。署名付き 
 - [コードの構成](#コードの構成v050)
 - [多言語対応](#多言語対応)
 - [問題の配信（Firestore）](#問題の配信firestore)
+- [オンライン部屋](#オンライン部屋v060)
 - [このあと](#このあと)
 
 ## ローカル環境なしで始める
@@ -127,7 +128,7 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
   ただし同梱分は次のアプリ更新まで古いままなので、オフラインでは出ません。
 - Firestore ドキュメント `packs/{id}` の形: `{ order, lock, price?, sku?, hidden?, locales: { ja: { name, desc, questions: [{ q, o: [4つ] }] }, ... } }`
   （Firestore は配列の中に配列を入れられないので、問題は `{ q, o }` にしている）。
-- 読み取りルールは `firestore.rules`。Firebase コンソールの「Firestore Database › ルール」に貼り付けて公開する。
+- ルールは `firestore.rules`。`main` へのマージで Actions の「Deploy web」が公開する（手で貼るならコンソールの「Firestore Database › ルール」）。
 
 ### 設定
 
@@ -137,6 +138,32 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
 | GitHub Secrets の `FIREBASE_SERVICE_ACCOUNT` | サービスアカウントの秘密鍵 JSON（書き込み用。**リポジトリに入れない**）。無ければ Publish questions は確認だけして終わる |
 
 無料プラン（Spark）の Firestore は1日5万回の読み取りまで無料です。アプリは1回の取得で4件（パック数）読むので、1人1日数回の読み取りで済みます。
+
+## オンライン部屋（v0.6.0）
+
+幹事が部屋を作り、参加者はブラウザ（`https://ishin-quiz.web.app/?room=部屋コード`）から入るお試し版です。課金はまだありません。
+
+- 遊び方は部屋ごとに2つ: `star`（毎問の主役の答えを全員で当てる。主役は参加順をシャッフルして交代）と `sync`（全員が答え、2人以上が選んだ最多の答えと同じなら1点）。最大10人。
+- コードは `src/online/`。`room.ts` が Firestore の読み書きと得点計算、`Online.tsx` が作成・参加画面、`RoomView.tsx` が待合室・プレイ・結果。モード選択は `src/screens/Mode.tsx`。
+- 参加者は匿名ログイン。Firestore の形:
+  - `rooms/{コード}`: `{ host, rule, phase: lobby|play|reveal|done, qs: [{ q, o }], i, star, order, reveals: { 問題番号: { uid: 答え } } }`
+  - `rooms/{コード}/players/{uid}`: `{ name, at }`（ロビーの間だけ参加できる）
+  - `rooms/{コード}/votes/{問題番号_uid}`: `{ i, uid, k }` 答え。答え合わせまで本人しか読めない
+  - `rooms/{コード}/picks/{問題番号_uid}`: `{ i, uid }` 回答済みの印（全員が読める）
+- 答え合わせは幹事の端末が行う: `phase` を `reveal` にしてから votes を読み、`reveals` に書き出す。全員が答えたら自動、幹事がボタンで早めることもできる。
+- アプリの幹事は「ゲームをはじめる」のたびにリワード広告を1回見る（debug はテストID）。途中で閉じたら始まらず、読み込み失敗なら広告なしで始まる。ブラウザは参加専用（部屋を作れるのはアプリだけ。`npm run dev` のときだけブラウザでも作れる）で、広告は出さない。ルールではアプリとブラウザを区別できないので、厳密にするなら App Check が要る。
+- 問題文は部屋を作った人の言語で `qs` に入る（参加者の画面の言語とは別）。
+- どのドキュメントにも `expireAt`（作成から24時間）を入れている。Firestore の TTL ポリシーを `rooms` `players` `votes` `picks` の `expireAt` に設定すると自動で消える。
+- 参加者用ページは Firebase Hosting。`main` に push すると Actions の「Deploy web」が `dist` とルールを公開する（Secret `FIREBASE_SERVICE_ACCOUNT` を使う）。
+
+### 手元で試す
+
+```sh
+npx firebase-tools@15 emulators:start --only auth,firestore   # Java 21 以上
+npm run dev:online                                          # エミュレーターにつなぐ
+```
+
+ブラウザのウィンドウを複数開けば1台で複数人プレイを試せます。
 
 ## このあと
 

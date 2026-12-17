@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { GearIcon, HelpIcon, Hero } from '../components/icons';
+import { BackIcon, Hero } from '../components/icons';
 import type { Pack } from '../data/packs';
 import { IAP_ENABLED } from '../lib/native';
 
@@ -18,8 +18,7 @@ interface Props {
   len: number;
   onLen: (n: number) => void;
   onStart: () => void;
-  onHelp: () => void;
-  onSettings: () => void;
+  onBack: () => void;
 }
 
 function PackTag({ p, owned, price }: { p: Pack; owned: boolean; price?: string }) {
@@ -34,9 +33,8 @@ export function Title(p: Props) {
   const { t } = useTranslation();
   return (
     <section id="title">
-      <div className="tbar">
-        <button className="ib" id="toHelp" aria-label={t('title.help')} onClick={p.onHelp}><HelpIcon /></button>
-        <button className="ib" id="toSet" aria-label={t('title.settings')} onClick={p.onSettings}><GearIcon /></button>
+      <div className="tbar" style={{ justifyContent: 'flex-start' }}>
+        <button className="ib" aria-label={t('settings.back')} onClick={p.onBack}><BackIcon /></button>
       </div>
       <Hero label={t('title.heroAlt')} />
       <h1>{t('title.heading')}</h1>
