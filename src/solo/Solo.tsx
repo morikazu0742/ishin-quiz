@@ -1,12 +1,51 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import { shuffle } from '../lib/game';
+import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
 import { ANSWERS, CHARS, CHAR_COLORS, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloBest';
+// 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
+const ASK_AD = NATIVE || import.meta.env.DEV;
+
+function AdAsk({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
+  const { t } = useTranslation('solo');
+  const [text, setText] = useState(t('adText'));
+  const [busy, setBusy] = useState(false);
+
+  const play = async () => {
+    SE.tap();
+    setBusy(true);
+    setText(t('adLoading'));
+    try {
+      if (NATIVE) await showAd();
+      else await new Promise((r) => setTimeout(r, 1500));
+    } catch (e) {
+      // 読み込めないとき（在庫なし・オフライン）は遊べなくしない。途中で閉じたときだけ止める
+      if ((e as Error)?.message === 'dismissed') {
+        setText(t('adDismissed'));
+        setBusy(false);
+        return;
+      }
+      console.warn('ad', e);
+    }
+    onDone();
+  };
+
+  return (
+    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="adT">
+      <div className="card">
+        <h2 id="adT">{t('adTitle')}</h2>
+        <p>{text}</p>
+        <button className="go" autoFocus disabled={busy} onClick={() => void play()}>{t('adPlay')}</button>
+        {!busy && <button className="sub2" onClick={() => { SE.tap(); onCancel(); }}>{t('adCancel')}</button>}
+      </div>
+    </div>
+  );
+}
 
 interface Round {
   q: number;
@@ -35,8 +74,16 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
   const [best, setBest] = useState(loadBest);
+  const [asking, setAsking] = useState(false);
+  const played = useRef(0);
 
-  const start = () => { SE.start(); setRounds(newRounds()); setI(0); setDone(false); };
+  const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); };
+  // 1回目は無料。2回目以降は始める前に広告をお願いする
+  const start = () => {
+    if (ASK_AD && played.current > 0) { SE.tap(); setAsking(true); }
+    else begin();
+  };
+  const adAsk = asking && <AdAsk onDone={begin} onCancel={() => setAsking(false)} />;
   const quit = () => { SE.tap(); setRounds(null); };
 
   if (!rounds) {
@@ -60,6 +107,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           <button className="go" onClick={start}>{t('start', { n: ANSWERS.length })}</button>
           {best > 0 && <p className="wait">{t('best', { n: best, total: ANSWERS.length })}</p>}
         </div>
+        {adAsk}
       </section>
     );
   }
@@ -100,6 +148,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         </ul>
         <button className="go" onClick={start}>{t('again')}</button>
         <button className="sub2" onClick={quit}>{t('toCast')}</button>
+        {adAsk}
       </section>
     );
   }
@@ -119,6 +168,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     SE.tap();
     if (i + 1 < rounds.length) { setI(i + 1); return; }
     setDone(true);
+    played.current++;
     SE.fan((hits / rounds.length) * 100);
     if (hits > best) { localStorage.setItem(BEST_KEY, String(hits)); setBest(hits); }
   };

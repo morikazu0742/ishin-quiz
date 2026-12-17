@@ -22,6 +22,12 @@
   "log": "{{name}} picked: {{answer}} ",
   "again": "Play again",
   "toCast": "Back to the cast",
+  "adTitle": "Play again",
+  "adText": "To help keep this app running, please watch a short ad.",
+  "adLoading": "Loading the ad…",
+  "adDismissed": "Watch the ad to the end to start the next game.",
+  "adPlay": "Watch ad and play",
+  "adCancel": "Not now",
   "chars": {
     "oji": {
       "name": "Mr. Tanaka",
