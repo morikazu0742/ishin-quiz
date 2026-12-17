@@ -2,7 +2,8 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { AdMob, RewardAdPluginEvents } from '@capacitor-community/admob';
-import { PACKS, SKU, type Pack } from '../data/packs';
+import type { Pack } from '../data/packs';
+import { getPacks } from './content';
 
 export const NATIVE = Capacitor.isNativePlatform();
 
@@ -90,9 +91,9 @@ export async function syncPurchases(got: Record<string, number>): Promise<Record
     }
     const owned = new Set(done.map((t) => t.productIdentifier));
     const next = { ...got };
-    for (const p of PACKS) {
-      if (p.lock !== 'paid') continue;
-      if (owned.has(SKU[p.id])) next[p.id] = 1;
+    for (const p of getPacks()) {
+      if (p.lock !== 'paid' || !p.sku) continue;
+      if (owned.has(p.sku)) next[p.id] = 1;
       else delete next[p.id];
     }
     return next;
@@ -105,10 +106,12 @@ export async function syncPurchases(got: Record<string, number>): Promise<Record
 export async function loadPrices(): Promise<Record<string, string>> {
   if (!NATIVE) return {};
   try {
-    const r = await NativePurchases.getProducts({ productIdentifiers: Object.values(SKU), productType: 'inapp' });
+    const skus = getPacks().flatMap((p) => p.sku ?? []);
+    if (!skus.length) return {};
+    const r = await NativePurchases.getProducts({ productIdentifiers: skus, productType: 'inapp' });
     const out: Record<string, string> = {};
     for (const pr of r.products || []) {
-      const p = PACKS.find((x) => SKU[x.id] === pr.identifier);
+      const p = getPacks().find((x) => x.sku === pr.identifier);
       if (p && pr.priceString) out[p.id] = pr.priceString;
     }
     return out;
@@ -119,7 +122,8 @@ export async function loadPrices(): Promise<Record<string, string>> {
 }
 
 export async function buy(p: Pack): Promise<'ok' | 'pending'> {
-  const t = await NativePurchases.purchaseProduct({ productIdentifier: SKU[p.id], productType: 'inapp', quantity: 1 });
+  if (!p.sku) throw new Error(`no sku: ${p.id}`);
+  const t = await NativePurchases.purchaseProduct({ productIdentifier: p.sku, productType: 'inapp', quantity: 1 });
   // purchaseState: '1'=購入済み, '2'=保留中（コンビニ払いなど）
   if (t && t.purchaseState && t.purchaseState !== '1') return 'pending';
   return 'ok';

@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 問題はだれでも読めて、書き込みは publish-questions（管理者権限）だけ
+    match /packs/{pack} {
+      allow read: if true;
+    }
+  }
+}

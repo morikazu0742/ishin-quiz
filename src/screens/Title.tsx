@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { GearIcon, HelpIcon, Hero } from '../components/icons';
-import { PACKS, type Pack } from '../data/packs';
+import type { Pack } from '../data/packs';
 import { IAP_ENABLED } from '../lib/native';
 
 const LENGTHS = [6, 10, 16];
@@ -8,6 +8,7 @@ const LENGTHS = [6, 10, 16];
 interface Props {
   names: [string, string];
   onNames: (n: [string, string]) => void;
+  packs: Pack[];
   sel: string;
   own: (p: Pack) => boolean;
   prices: Record<string, string>;
@@ -47,7 +48,7 @@ export function Title(p: Props) {
         </div>
         <p className="lab">{t('title.packLabel')}</p>
         <div className="packs" id="packs">
-          {PACKS.map((pk) => (
+          {p.packs.map((pk) => (
             <button key={pk.id} className="pk" aria-pressed={pk.id === p.sel} onClick={() => p.onPack(pk)}>
               <b>{t(`packs.${pk.id}.name`)}</b>
               <small>{t(`packs.${pk.id}.desc`)}</small>

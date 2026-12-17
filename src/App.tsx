@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MessageModal, PackModal, Toast } from './components/Modal';
-import { PACKS, type Pack, type Question } from './data/packs';
+import type { Pack, Question } from './data/packs';
+import { refreshContent, usePacks } from './lib/content';
 import { answererOf, other, shuffle, type Game } from './lib/game';
 import {
   IAP_ENABLED, NATIVE, adInit, appVersionLabel, exitApp, loadPrices, onBackButton, restorePurchases, syncPurchases,
@@ -30,6 +31,7 @@ export function App() {
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
   const [len, setLen] = useState(10);
+  const packs = usePacks();
   const [sel, setSel] = useState('base');
   const [got, setGot] = useState<Record<string, number>>(loadPacks);
   const [prices, setPrices] = useState<Record<string, string>>({});
@@ -50,6 +52,8 @@ export function App() {
     [got],
   );
   const updateGot = (next: Record<string, number>) => { setGot(next); savePacks(next); };
+
+  useEffect(() => { void refreshContent(); }, []);
 
   useEffect(() => { window.scrollTo(0, 0); }, [screen, passTo]);
 
@@ -101,12 +105,12 @@ export function App() {
     if (!NATIVE || busy.current) return;
     busy.current = true;
     SE.tap();
-    const before = PACKS.filter(own).length;
+    const before = packs.filter(own).length;
     await restorePurchases();
     const next = await syncPurchases(got);
     busy.current = false;
     if (next) updateGot(next);
-    const after = next ? PACKS.filter((p) => p.lock === 'free' || (!!next[p.id] && (p.lock !== 'paid' || IAP_ENABLED))).length : before;
+    const after = next ? packs.filter((p) => p.lock === 'free' || (!!next[p.id] && (p.lock !== 'paid' || IAP_ENABLED))).length : before;
     setModal({
       type: 'msg',
       title: t('modal.restoreTitle'),
@@ -116,7 +120,7 @@ export function App() {
   const start = () => {
     const n: [string, string] = [names[0].trim() || t('title.player1'), names[1].trim() || t('title.player2')];
     saveNames(n[0], n[1]);
-    const pk = PACKS.find((p) => p.id === sel)!;
+    const pk = packs.find((p) => p.id === sel) ?? packs[0];
     if (!own(pk)) { openPack(pk); return; }
     const all = t(pk.id, { ns: 'questions', returnObjects: true }) as Question[];
     const qs = shuffle(all).slice(0, Math.min(len, all.length));
@@ -187,6 +191,7 @@ export function App() {
       {screen === 'title' && (
         <Title
           names={names}
+          packs={packs}
           onNames={setNames}
           sel={sel}
           own={own}
