@@ -1,6 +1,6 @@
 {
   "name": "ishin-quiz",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "夫婦の以心伝心クイズ（Capacitor版）",
   "scripts": {
@@ -10,8 +10,7 @@
   "dependencies": {
     "@capacitor-community/admob": "~8.5.1",
     "@capacitor/android": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
-    "@capgo/native-purchases": "~8.11.2"
+    "@capacitor/core": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0"

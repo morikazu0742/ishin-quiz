@@ -314,13 +314,16 @@ setMute(mute);
 $('snd').onclick=()=>{setMute(!mute);SE.tap()};
 let sel='base',got={};
 try{got=JSON.parse(localStorage.getItem('ishinPacks')||'{}')||{}}catch(e){}
-const own=p=>p.lock==='free'||got[p.id];
+const own=p=>p.lock==='free'||(got[p.id]&&(p.lock!=='paid'||IAP_ENABLED));
 // ---- 広告・課金（Android アプリのときだけ本物、ブラウザではデモ）----
 // リワード広告ユニットID。ads-config.js（ビルド時に scripts/android-config.mjs が生成）から読む。
 // 無ければ Google 公式のテスト用ID。本番IDはリリース用 workflow だけが入れる
 const AD_REWARD_ID=(window.ISHIN_ADS&&window.ISHIN_ADS.reward)||'ca-app-pub-3940256099942544/5224354917';
 // Play Console で作る商品ID（アプリ内アイテム）。ここと Play Console を同じにする
 const SKU={honne:'pack_honne',moshi:'pack_moshi'};
+// 有料パックの販売を始めるときに true にする（package.json に @capgo/native-purchases を戻すことも必要）。
+// false の間は有料パックを「近日公開」と表示し、課金の処理は一切呼ばない
+const IAP_ENABLED=false;
 const CAP=window.Capacitor;
 const NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 const nat=(plugin,method,opts)=>CAP.nativePromise(plugin,method,opts||{});
@@ -387,7 +390,7 @@ function msg(t,s){
 }
 function packs(){
   $('packs').innerHTML=PACKS.map(p=>'<button class="pk" data-id="'+p.id+'" aria-pressed="'+(p.id===sel)+'"><b>'+p.name+'</b><small>'+p.d+'</small>'+
-   (own(p)?(p.lock==='free'?'':'<span class="tag">解放済み</span>'):p.lock==='ad'?'<span class="tag ad">広告を見て解放</span>':'<span class="tag paid">'+p.price+'</span>')+'</button>').join('');
+   (own(p)?(p.lock==='free'?'':'<span class="tag">解放済み</span>'):p.lock==='ad'?'<span class="tag ad">広告を見て解放</span>':IAP_ENABLED?'<span class="tag paid">'+p.price+'</span>':'<span class="tag">近日公開</span>')+'</button>').join('');
 }
 $('packs').addEventListener('click',e=>{const b=e.target.closest('.pk');if(!b)return;const p=PACKS.find(x=>x.id===b.dataset.id);if(own(p)){SE.tap();sel=p.id;packs()}else{SE.tap();openPack(p)}});
 function unlock(p){SE.unlock();got[p.id]=1;save();sel=p.id;packs();closeM()}
@@ -411,6 +414,8 @@ function openPack(p){
       $('mB').innerHTML='<div id="adbox">ここに動画広告が入ります<b id="adc">5</b></div>';
       adT=setInterval(()=>{t--;$('adc').textContent=t;SE.tick();if(t<=0){clearInterval(adT);unlock(p)}},1000);
     };
+  }else if(!IAP_ENABLED){
+    msg(p.name,p.d+'。ただいま準備中です。もうしばらくお待ちください。');return;
   }else{
     $('mS').textContent=p.d+'。一度買えばずっと遊べます。';
     $('mB').innerHTML='<button class="go" id="mGo">'+p.price+'で購入する</button><button class="sub2" id="mNo">やめる</button>';
@@ -432,8 +437,8 @@ function openPack(p){
 }
 packs();
 if(NATIVE){
-  $('demo').hidden=true;$('restore').hidden=false;$('restore').onclick=restore;
-  adInit();loadPrices();syncPurchases();
+  $('demo').hidden=true;adInit();
+  if(IAP_ENABLED){$('restore').hidden=false;$('restore').onclick=restore;loadPrices();syncPurchases();}
 }
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 $('start').onclick=()=>{
