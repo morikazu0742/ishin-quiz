@@ -134,3 +134,7 @@ button.row{background:transparent;border-radius:0;width:100%;text-align:left;fon
 .rank li.me{outline:3px solid var(--a)}
 .opts button{position:relative}
 .opts .cnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:14px}
+.store{margin:0 0 14px;display:grid;gap:4px}
+.store b{font-size:18px;font-weight:800}
+.store .desc{color:var(--mute);font-size:14px;margin:0 0 8px}
+a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-weight:800;text-decoration:none}

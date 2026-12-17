@@ -9,6 +9,8 @@ import {
   type Pick, type Player, type Room,
 } from './room';
 
+const STORE_URL = 'https://play.google.com/store/apps/details?id=com.kazumamori.ishinquiz';
+
 interface Props {
   code: string;
   onExit: () => void;
@@ -34,6 +36,13 @@ function Notice({ text, onExit }: { text: string; onExit: () => void }) {
   return (
     <section className="center" style={{ paddingTop: '10vh' }}>
       <p className="msg">{text}</p>
+      {!NATIVE && (
+        <div className="card store">
+          <b>{t('online.storeTitle')}</b>
+          <p className="desc">{t('online.storeDesc')}</p>
+          <a className="go" href={STORE_URL} target="_blank" rel="noopener">{t('online.storeLink')}</a>
+        </div>
+      )}
       <button className="go" onClick={onExit}>{t('online.exit')}</button>
     </section>
   );
@@ -298,6 +307,13 @@ function Final({ room, uid, players, onExit }: { room: Room; uid: string; player
             ))}
           </ul>
         </>
+      )}
+      {!NATIVE && (
+        <div className="card store">
+          <b>{t('online.storeTitle')}</b>
+          <p className="desc">{t('online.storeDesc')}</p>
+          <a className="go" href={STORE_URL} target="_blank" rel="noopener">{t('online.storeLink')}</a>
+        </div>
       )}
       <button className="go" onClick={onExit}>{t('online.exit')}</button>
     </section>
