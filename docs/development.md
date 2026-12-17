@@ -9,6 +9,7 @@ README から移した、実装と運用の詳しいメモです。署名付き 
 - [戻るボタンとフォント](#戻るボタンとフォントv031)
 - [コードの構成](#コードの構成v050)
 - [多言語対応](#多言語対応)
+- [問題の配信（Firestore）](#問題の配信firestore)
 - [このあと](#このあと)
 
 ## ローカル環境なしで始める
@@ -60,7 +61,7 @@ AdMob のIDは、Vite の環境変数ファイルにまとめています。ID�
 - 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。リリース用なのにテスト用IDだったり、IDの形が正しくなかったりすると、ビルドはエラーで止まります。
 - debug APK は常にテスト用IDです。本物の広告を自分でタップするとアカウント停止の原因になるため、あえて分けています。
 - 一時的に別のIDで試したいときは、同じ名前の環境変数を付けてビルドすると `.env` より優先されます。
-- 課金の商品IDは `src/data/packs.ts` の `SKU` です（Play Console の商品IDと同じにする）。
+- 課金の商品IDは `src/data/packs.json` の `sku` です（Play Console の商品IDと同じにする）。
 
 `android/` はコミットせず、workflow の中で毎回 `npx cap add android` → `scripts/android-config.mjs` で作り直します。
 手元でビルドするときは `npm run sync`（テスト用ID）または `npm run sync:release`（本番ID）で同じことが行われます。
@@ -96,7 +97,7 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
 | `src/App.tsx` | 画面の切り替え、ゲームの進行、戻るボタン |
 | `src/screens/` | 画面ごとの部品（タイトル・受け渡し・プレイ・結果・設定・遊び方） |
 | `src/components/` | ポップアップ、トースト、アイコン |
-| `src/data/packs.ts` | 問題パックと課金の商品ID |
+| `src/data/packs.json` | 問題パックの並び・解放方法・課金の商品ID |
 | `src/lib/` | 効果音・保存データ・ネイティブ機能（広告・課金・戻るボタン） |
 | `src/styles.css` | 見た目（旧 index.html の CSS をそのまま移したもの） |
 
@@ -112,6 +113,30 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
 - 言語を足すときは、`ja` のフォルダをコピーして訳し、`src/i18n.ts` の `resources` と `detectLanguage` に追加します。
 - 中国語では同梱フォントに無い字があるため、端末のフォントで表示しています（`src/styles.css` の `:lang(zh)`）。
 - ホーム画面のアプリ名は `resources/android/res/values-*/strings.xml`（ja / b+zh+Hans / b+zh+Hant）。どれにも合わない言語は英語名 `In Sync Quiz`（`scripts/android-config.mjs`）。
+
+## 問題の配信（Firestore）
+
+問題は Firestore からも取得するので、問題の追加・修正にアプリの更新は要りません。同梱の問題は予備として残っています。
+
+- 原本はこれまでどおり `src/data/packs.json` と `src/locales/<言語>/`（パック名・説明は `ui.json` の `packs`、問題は `questions.json`）。
+- これらを変えて `main` にマージすると、Actions の「Publish questions」が Firestore の `packs` コレクションへ書き込みます（`scripts/publish-questions.mjs`）。
+  手元で確認だけするなら `npm run publish:questions -- --dry-run`。
+- アプリは前回取得した問題（なければ同梱分）ですぐ表示し、裏で最新を取りに行きます。取得は6時間に1回まで（`src/lib/content.ts`）。
+  オフライン・取得失敗・形の崩れたデータのときは、手元の問題のままです。
+- パックを一時的に隠すときは `packs.json` で `"hidden": true`。新しいパックは `packs.json` に足し、各言語の `ui.json` の `packs` と `questions.json` に書けば、アプリ更新なしで並びます。
+  ただし同梱分は次のアプリ更新まで古いままなので、オフラインでは出ません。
+- Firestore ドキュメント `packs/{id}` の形: `{ order, lock, price?, sku?, hidden?, locales: { ja: { name, desc, questions: [{ q, o: [4つ] }] }, ... } }`
+  （Firestore は配列の中に配列を入れられないので、問題は `{ q, o }` にしている）。
+- 読み取りルールは `firestore.rules`。Firebase コンソールの「Firestore Database › ルール」に貼り付けて公開する。
+
+### 設定
+
+| 置き場所 | 値 |
+| --- | --- |
+| `.env` の `VITE_FIREBASE_API_KEY` / `VITE_FIREBASE_PROJECT_ID` / `VITE_FIREBASE_APP_ID` | Firebase コンソールのウェブアプリの設定値（公開されても困らない値）。空なら同梱の問題だけで動く |
+| GitHub Secrets の `FIREBASE_SERVICE_ACCOUNT` | サービスアカウントの秘密鍵 JSON（書き込み用。**リポジトリに入れない**）。無ければ Publish questions は確認だけして終わる |
+
+無料プラン（Spark）の Firestore は1日5万回の読み取りまで無料です。アプリは1回の取得で4件（パック数）読むので、1人1日数回の読み取りで済みます。
 
 ## このあと
 
