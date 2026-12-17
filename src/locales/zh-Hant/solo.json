@@ -22,6 +22,12 @@
   "log": "{{name}}的答案：{{answer}} ",
   "again": "再玩一次",
   "toCast": "返回角色介紹",
+  "adTitle": "再玩一次",
+  "adText": "為了維持服務營運，請觀看一段短廣告。",
+  "adLoading": "正在載入廣告…",
+  "adDismissed": "看完廣告就能開始下一局。",
+  "adPlay": "看廣告並開始",
+  "adCancel": "取消",
   "chars": {
     "oji": {
       "name": "田中部長",
