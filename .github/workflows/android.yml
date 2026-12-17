@@ -23,20 +23,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # React（Vite）で画面をビルドして dist/ に出す。Capacitor はこの dist/ をアプリに入れる
       - name: Build web app
         run: npm run build
 
-      # android/ はまだリポジトリに入れていないので、毎回ここで生成する
-      # （AdMob などで android/ を手で編集し始めたら、android/ をコミットしてこの手順を外す）
+      # android/ を手で編集し始めたら、コミットしてこの手順を外す
       - name: Add Android platform
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
-      # debug 版は常にテスト用の AdMob ID（本物の広告を自分で見てしまわないように）
-      - name: Configure AdMob IDs (test)
+      # 自分で本物の広告を見ないよう、debug は常にテスト用ID
+      - name: Configure AdMob IDs
         run: node scripts/android-config.mjs
 
       - name: Sync web assets

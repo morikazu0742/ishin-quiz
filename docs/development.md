@@ -8,6 +8,7 @@ README から移した、実装と運用の詳しいメモです。署名付き 
 - [広告と課金](#広告と課金v020)
 - [戻るボタンとフォント](#戻るボタンとフォントv031)
 - [コードの構成](#コードの構成v050)
+- [多言語対応](#多言語対応)
 - [このあと](#このあと)
 
 ## ローカル環境なしで始める
@@ -41,24 +42,28 @@ Android アプリとして動いているときだけ、本物の AdMob と Goog
 - コンビニ払いなどの「保留中」の購入は、支払い完了後に次に開いたとき解放し、承認（acknowledge）します。
 - 購入の検証はサーバーを使わず端末側だけで行っています（¥160 の買い切りなので初版はこれで十分という判断）。
 
-### 本番用 ID を入れる場所
+### 広告IDの設定（.env ファイル）
 
-AdMob の本番IDは `.github/workflows/android-release.yml` の「Configure AdMob IDs」に書いてあります。
+AdMob のIDは、Vite の環境変数ファイルにまとめています。IDは公開されても困らない値なので、リポジトリに入れています（Secrets にする必要はありません）。
 
-| 何を | 値 |
-| --- | --- |
-| AdMob アプリID（`~` が入っている方） | `ca-app-pub-3330132203750978~6207611159` |
-| リワード広告ユニットID（`/` が入っている方） | `ca-app-pub-3330132203750978/1993033977` |
+| ファイル | 使われるとき | 中身 |
+| --- | --- | --- |
+| `.env` | `npm run dev` / `npm run build`（debug APK） | Google 公式のテスト用ID |
+| `.env.release` | `npm run build:release`（署名付き AAB） | 本番ID（`.env` を上書き） |
 
-GitHub のリポジトリ変数 `ADMOB_APP_ID` / `ADMOB_REWARD_ID`（Settings › Secrets and variables › Actions › Variables）を
-登録すると、workflow に書いた値よりそちらが優先されます。
+| 変数 | 何を | 使う場所 |
+| --- | --- | --- |
+| `VITE_ADMOB_APP_ID` | AdMob アプリID（`~` が入っている方） | `scripts/android-config.mjs` が AndroidManifest に入れる |
+| `VITE_ADMOB_REWARD_ID` | リワード広告ユニットID（`/` が入っている方） | `src/lib/native.ts`（`import.meta.env`、型は `src/vite-env.d.ts`） |
 
-- 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。IDの形が正しくないとリリース用ビルドはエラーで止まります。
+- 画面のビルド（Vite）と AndroidManifest への書き込み（`scripts/android-config.mjs`、Vite の `loadEnv` を使用）は同じファイルから読むので、IDを変えるときは `.env` / `.env.release` だけ直せば済みます。
+- 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。リリース用なのにテスト用IDだったり、IDの形が正しくなかったりすると、ビルドはエラーで止まります。
 - debug APK は常にテスト用IDです。本物の広告を自分でタップするとアカウント停止の原因になるため、あえて分けています。
+- 一時的に別のIDで試したいときは、同じ名前の環境変数を付けてビルドすると `.env` より優先されます。
 - 課金の商品IDは `src/data/packs.ts` の `SKU` です（Play Console の商品IDと同じにする）。
 
-`android/` はコミットせず、workflow の中で `scripts/android-config.mjs` が AdMob のIDを
-AndroidManifest と `dist/ads-config.js` に毎回書き込みます（先に `npm run build` で `dist/` を作っておく）。手元でビルドするときは `npm run sync` で同じことが行われます。
+`android/` はコミットせず、workflow の中で毎回 `npx cap add android` → `scripts/android-config.mjs` で作り直します。
+手元でビルドするときは `npm run sync`（テスト用ID）または `npm run sync:release`（本番ID）で同じことが行われます。
 
 ### 課金を実機で試すには
 
@@ -86,7 +91,8 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
 
 | 場所 | 中身 |
 | --- | --- |
-| `index.html` | 入口。テーマの先読みと `ads-config.js` の読み込みだけ |
+| `index.html` | 入口。テーマの先読みだけ |
+| `.env` / `.env.release` | AdMob のID（テスト用 / 本番） |
 | `src/App.tsx` | 画面の切り替え、ゲームの進行、戻るボタン |
 | `src/screens/` | 画面ごとの部品（タイトル・受け渡し・プレイ・結果・設定・遊び方） |
 | `src/components/` | ポップアップ、トースト、アイコン |
@@ -97,6 +103,15 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
 - `npm run build` で `dist/` に出力し、Capacitor は `dist/` をアプリに入れます（`capacitor.config.json` の `webDir`）。
 - 保存データのキーは旧版と同じ（`ishin` / `ishinPacks` / `ishinMute` / `ishinTheme`）。アップデートしても名前・解放済みパック・設定は引き継がれます。
 - 表示用のバージョンは `package.json` の `version` から入ります（アプリでは実際のバージョン情報で上書き）。
+
+## 多言語対応
+
+日本語・英語・中国語（簡体字・繁体字）に対応しています。端末の言語で自動的に切り替わり、どれにも当てはまらなければ英語になります。
+
+- 文言は `src/locales/<言語>/ui.json`、問題文は同じフォルダの `questions.json` にあります（i18next / react-i18next）。
+- 言語を足すときは、`ja` のフォルダをコピーして訳し、`src/i18n.ts` の `resources` と `detectLanguage` に追加します。
+- 中国語では同梱フォントに無い字があるため、端末のフォントで表示しています（`src/styles.css` の `:lang(zh)`）。
+- ホーム画面のアプリ名は `resources/android/res/values-*/strings.xml`（ja / b+zh+Hans / b+zh+Hant）。どれにも合わない言語は英語名 `In Sync Quiz`（`scripts/android-config.mjs`）。
 
 ## このあと
 

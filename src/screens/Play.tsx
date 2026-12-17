@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import { COLORS, answererOf, other, type Game } from '../lib/game';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function Play({ game, onPick, onNext, onQuit }: Props) {
+  const { t } = useTranslation();
   const { names, qs, i, ans, guess } = game;
   const n = qs.length;
   const [q, options] = qs[i];
@@ -29,21 +31,21 @@ export function Play({ game, onPick, onNext, onQuit }: Props) {
   return (
     <section id="play">
       <div className="bar">
-        <span id="qno">{`Q${i + 1} / ${n}`}</span>
+        <span id="qno">{t('play.qno', { n: i + 1, total: n })}</span>
         <div className="dots" id="dots">
           {qs.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}
         </div>
-        <button className="quit" id="quit" onClick={onQuit}>やめる</button>
+        <button className="quit" id="quit" onClick={onQuit}>{t('play.quit')}</button>
       </div>
       <div className="card">
         <span className="who" id="who" style={{ background: COLORS[who] }}>
-          {`${names[who]}さん${guessing ? 'が予想' : 'の番'}`}
+          {t(guessing ? 'play.whoGuess' : 'play.whoAnswer', { name: names[who] })}
         </span>
         <h2 className="q" id="q">{q}</h2>
         <p className="hint" id="hint">
-          {guessing ? `${names[p]}さんはどれを選んだ？` : `自分の答えをこっそり選んでね。${names[g]}さんは見ないで！`}
+          {guessing ? t('play.hintGuess', { name: names[p] }) : t('play.hintAnswer', { other: names[g] })}
         </p>
-        {/* 問題が変わったら選択肢のボタンを作り直す（押した直後の見た目が次の問題に残らないように） */}
+        {/* key で作り直し、押した直後のフォーカスや見た目を次の問題に持ち越さない */}
         <div className="opts" id="opts" key={`${i}-${guessing}`}>
           {options.map((t, k) => (
             <button key={k} {...optStyle(k)} onClick={() => { if (!done) onPick(k); }}>{t}</button>
@@ -52,13 +54,13 @@ export function Play({ game, onPick, onNext, onQuit }: Props) {
         {done && ans !== null && guess !== null && (
           <div id="after" style={{ marginTop: 16 }}>
             <p style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px', color: ok ? COLORS[0] : COLORS[1] }}>
-              {ok ? 'ぴったり！' : 'ざんねん…'}
+              {t(ok ? 'play.hit' : 'play.miss')}
             </p>
             <p className="hint">
-              {`${names[p]}さんの答え：`}<b>{options[ans]}</b>
-              {!ok && <><br />{`${names[g]}さんの予想：${options[guess]}`}</>}
+              {t('play.theirAnswer', { name: names[p] })}<b>{options[ans]}</b>
+              {!ok && <><br />{t('play.theirGuess', { name: names[g], guess: options[guess] })}</>}
             </p>
-            <button className="go" id="nx" onClick={onNext}>{i + 1 < n ? '次の問題へ' : '結果を見る'}</button>
+            <button className="go" id="nx" onClick={onNext}>{t(i + 1 < n ? 'play.next' : 'play.seeResult')}</button>
           </div>
         )}
       </div>

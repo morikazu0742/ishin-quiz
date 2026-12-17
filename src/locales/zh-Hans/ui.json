@@ -1,0 +1,124 @@
+{
+  "meta": { "title": "夫妻默契问答" },
+  "packs": {
+    "base": { "name": "基础包", "desc": "轻松的40题" },
+    "memo": { "name": "回忆包", "desc": "回顾两人历史的20题" },
+    "honne": { "name": "真心话包", "desc": "平时说不出口的20题" },
+    "moshi": { "name": "如果包", "desc": "天马行空的20题" }
+  },
+  "title": {
+    "help": "玩法",
+    "settings": "设置",
+    "heading": "默契问答",
+    "sub": "对方的答案，你真的知道吗？",
+    "heroAlt": "面对面的两个对话气泡和一颗心",
+    "player1": "玩家1",
+    "player2": "玩家2",
+    "defaultName1": "老公",
+    "defaultName2": "老婆",
+    "packLabel": "选择题包",
+    "restore": "恢复购买",
+    "lengthLabel": "题数",
+    "length": "{{n}}题",
+    "start": "开始",
+    "how": [
+      "被提问的人偷偷选出自己的答案",
+      "把手机交给对方，让对方猜答案",
+      "轮流进行，最后公布默契度"
+    ],
+    "tagUnlocked": "已解锁",
+    "tagAd": "看广告解锁",
+    "tagSoon": "即将推出"
+  },
+  "pass": {
+    "title": "请把手机交给{{name}}",
+    "answerTurn": "轮到你选自己的答案了",
+    "guessTurn": "轮到你猜{{name}}的答案了",
+    "got": "拿到了！"
+  },
+  "play": {
+    "quit": "退出",
+    "qno": "Q{{n}} / {{total}}",
+    "whoAnswer": "轮到{{name}}",
+    "whoGuess": "{{name}}来猜",
+    "hintAnswer": "偷偷选出你的答案。{{other}}不许看！",
+    "hintGuess": "{{name}}选的是哪个？",
+    "hit": "完全正确！",
+    "miss": "可惜…",
+    "theirAnswer": "{{name}}的答案：",
+    "theirGuess": "{{name}}的猜测：{{guess}}",
+    "next": "下一题",
+    "seeResult": "查看结果",
+    "backToast": "再按一次退出游戏"
+  },
+  "result": {
+    "label": "两人的默契度",
+    "msg90": "简直是心灵感应。最强夫妻！",
+    "msg70": "非常有默契",
+    "msg50": "还不错，还有进步空间！",
+    "msg30": "发现对方意外的一面了吗？",
+    "msg0": "从今天起多观察对方吧",
+    "hits": "{{name}}猜中",
+    "log": "{{answerer}}：{{answer}} ／ {{guesser}}的猜测：{{guess}} ",
+    "again": "再玩一次"
+  },
+  "settings": {
+    "title": "设置",
+    "back": "返回",
+    "sound": "音效",
+    "soundDesc": "答对、答错等声音",
+    "theme": "主题",
+    "themeAuto": "自动",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "help": "玩法",
+    "privacy": "隐私政策",
+    "contact": "联系我们",
+    "mailSubject": "关于默契问答",
+    "version": "版本 {{v}}"
+  },
+  "help": {
+    "title": "玩法",
+    "flowTitle": "基本流程",
+    "flow": [
+      "输入两人的名字，选择题包和题数，点击「开始」",
+      "被提问的人不让对方看到，偷偷选出自己的答案",
+      "把手机交给对方，点击「拿到了！」",
+      "对方猜刚才的人选了哪个",
+      "轮流回答，最后公布「默契度」"
+    ],
+    "packsTitle": "题包",
+    "packs": [
+      ["基础包", "：一开始就能玩的轻松40题"],
+      ["回忆包", "：看一段短广告即可解锁"],
+      ["真心话包・如果包", "：即将推出"]
+    ],
+    "tipsTitle": "小技巧",
+    "tips": [
+      "选答案时稍微离远一点，别让对方看到屏幕",
+      "猜错时聊聊「为什么选这个？」才是最有趣的部分",
+      "中途退出时，点右上角的「退出」或按两次返回键"
+    ]
+  },
+  "modal": {
+    "demo": "※ 浏览器版为演示，不会产生真实的广告或付款",
+    "ok": "好",
+    "cancel": "取消",
+    "adText": "看一段短广告即可免费玩（{{desc}}）",
+    "adWatch": "看广告解锁",
+    "adLoading": "广告加载中…",
+    "adPlaying": "广告播放中…",
+    "adPlaceholder": "这里会播放视频广告",
+    "adDismissed": "看完才能解锁，请再试一次。",
+    "adFailed": "广告加载失败。请检查网络，稍后再试。",
+    "buyText": "{{desc}}。买一次永久可玩。",
+    "buy": "以{{price}}购买",
+    "buyFailed": "购买未完成。",
+    "buyPending": "正在等待付款完成。完成后，下次打开应用时会解锁。",
+    "soon": "{{desc}}。正在准备中，敬请期待。",
+    "restoreTitle": "恢复购买",
+    "restoreFailed": "无法连接 Google Play。请检查网络后重试。",
+    "restored": "已恢复购买的题包。",
+    "restoreNone": "没有找到可恢复的购买。"
+  }
+}

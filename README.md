@@ -44,6 +44,7 @@
 | 役割 | 使っているもの |
 | --- | --- |
 | ゲーム本体 | [React 19](https://react.dev/) + TypeScript、[Vite](https://vite.dev/) でビルド（`src/`） |
+| 多言語 | i18next（日本語・英語・中国語 簡体字/繁体字、`src/locales/`） |
 | アプリ化 | [Capacitor 8](https://capacitorjs.com/)（Android） |
 | 広告 | Google AdMob（`@capacitor-community/admob`、リワード広告） |
 | ビルド | GitHub Actions（`android/` はコミットせず毎回生成） |

@@ -1,0 +1,124 @@
+{
+  "meta": { "title": "In Sync Quiz for Couples" },
+  "packs": {
+    "base": { "name": "Basic Pack", "desc": "40 easy questions" },
+    "memo": { "name": "Memories Pack", "desc": "20 questions about your story" },
+    "honne": { "name": "Honest Pack", "desc": "20 things you rarely say" },
+    "moshi": { "name": "What-If Pack", "desc": "20 wild what-ifs" }
+  },
+  "title": {
+    "help": "How to play",
+    "settings": "Settings",
+    "heading": "In Sync Quiz",
+    "sub": "Do you really know their answer?",
+    "heroAlt": "Two speech bubbles facing each other with a heart",
+    "player1": "Player 1",
+    "player2": "Player 2",
+    "defaultName1": "Alex",
+    "defaultName2": "Sam",
+    "packLabel": "Choose a pack",
+    "restore": "Restore purchases",
+    "lengthLabel": "Questions",
+    "length": "{{n}}",
+    "start": "Start",
+    "how": [
+      "The asked player secretly picks their own answer",
+      "Pass the phone, and the other player guesses it",
+      "Take turns, then see how in sync you are"
+    ],
+    "tagUnlocked": "Unlocked",
+    "tagAd": "Watch an ad",
+    "tagSoon": "Coming soon"
+  },
+  "pass": {
+    "title": "Pass the phone to {{name}}",
+    "answerTurn": "Your turn to pick your answer",
+    "guessTurn": "Your turn to guess {{name}}'s answer",
+    "got": "Got it!"
+  },
+  "play": {
+    "quit": "Quit",
+    "qno": "Q{{n}} / {{total}}",
+    "whoAnswer": "{{name}}'s turn",
+    "whoGuess": "{{name}} guesses",
+    "hintAnswer": "Secretly pick your own answer. No peeking, {{other}}!",
+    "hintGuess": "Which one did {{name}} pick?",
+    "hit": "Spot on!",
+    "miss": "So close…",
+    "theirAnswer": "{{name}}'s answer: ",
+    "theirGuess": "{{name}}'s guess: {{guess}}",
+    "next": "Next question",
+    "seeResult": "See results",
+    "backToast": "Press again to quit the game"
+  },
+  "result": {
+    "label": "How in sync you are",
+    "msg90": "Basically telepathic. Unbeatable couple!",
+    "msg70": "You're really in sync",
+    "msg50": "Not bad. Room to grow!",
+    "msg30": "Found a side you didn't know?",
+    "msg0": "Time to pay more attention to each other",
+    "hits": "{{name}}'s hits",
+    "log": "{{answerer}}: {{answer}} / {{guesser}} guessed: {{guess}} ",
+    "again": "Play again"
+  },
+  "settings": {
+    "title": "Settings",
+    "back": "Back",
+    "sound": "Sound effects",
+    "soundDesc": "Sounds for hits, misses and more",
+    "theme": "Theme",
+    "themeAuto": "Auto",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "help": "How to play",
+    "privacy": "Privacy policy",
+    "contact": "Contact",
+    "mailSubject": "About In Sync Quiz",
+    "version": "Version {{v}}"
+  },
+  "help": {
+    "title": "How to play",
+    "flowTitle": "Basics",
+    "flow": [
+      "Enter both names, choose a pack and the number of questions, then tap Start",
+      "The asked player secretly picks their own answer without showing it",
+      "Pass the phone and tap \"Got it!\"",
+      "The other player guesses which answer was picked",
+      "Take turns answering, and see how in sync you are at the end"
+    ],
+    "packsTitle": "Packs",
+    "packs": [
+      ["Basic Pack", ": 40 easy questions, free from the start"],
+      ["Memories Pack", ": unlock it by watching a short ad"],
+      ["Honest and What-If Packs", ": coming soon"]
+    ],
+    "tipsTitle": "Tips",
+    "tips": [
+      "Step away a little when picking so the other player can't see the screen",
+      "When you miss, asking \"why that one?\" is the best part",
+      "To quit midway, tap Quit at the top right or press Back twice"
+    ]
+  },
+  "modal": {
+    "demo": "* This browser version is a demo. No real ads or payments.",
+    "ok": "OK",
+    "cancel": "Cancel",
+    "adText": "Watch a short ad to play for free ({{desc}})",
+    "adWatch": "Watch an ad to unlock",
+    "adLoading": "Loading the ad…",
+    "adPlaying": "Playing the ad…",
+    "adPlaceholder": "A video ad plays here",
+    "adDismissed": "Watch to the end to unlock it. Please try again.",
+    "adFailed": "Couldn't load the ad. Check your connection and try again in a moment.",
+    "buyText": "{{desc}}. Buy once, play forever.",
+    "buy": "Buy for {{price}}",
+    "buyFailed": "The purchase wasn't completed.",
+    "buyPending": "Waiting for your payment. The pack unlocks the next time you open the app after it completes.",
+    "soon": "{{desc}}. Coming soon. Please stay tuned.",
+    "restoreTitle": "Restore purchases",
+    "restoreFailed": "Couldn't connect to Google Play. Check your connection and try again.",
+    "restored": "Your purchased packs have been restored.",
+    "restoreNone": "No purchases to restore were found."
+  }
+}

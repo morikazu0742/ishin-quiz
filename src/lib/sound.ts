@@ -1,4 +1,3 @@
-// 効果音。音声ファイルは使わず、Web Audio で毎回合成する
 import { loadMute } from './storage';
 
 let ctx: AudioContext | null = null;

@@ -1,8 +1,4 @@
-// 端末に保存する設定。キー名と形式は旧版（www/index.html）と同じなので、アップデートしてもデータが引き継がれる
-//   ishin       {"a":"夫","b":"妻"}  プレイヤー名
-//   ishinPacks  {"memo":1}           解放済みパック
-//   ishinMute   "1" | "0"            効果音オフ
-//   ishinTheme  "auto"|"light"|"dark"
+// キー名と形式は旧版と同じ。変えるとアップデート時に保存データが消える
 export type Theme = 'auto' | 'light' | 'dark';
 
 function get(key: string): string | null {
@@ -16,7 +12,6 @@ function set(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    /* 保存できない環境では何もしない */
   }
 }
 function getJson<T>(key: string): T | null {

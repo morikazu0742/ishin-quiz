@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { GearIcon, HelpIcon, Hero } from '../components/icons';
 import { PACKS, type Pack } from '../data/packs';
 import { IAP_ENABLED } from '../lib/native';
@@ -21,49 +22,49 @@ interface Props {
 }
 
 function PackTag({ p, owned, price }: { p: Pack; owned: boolean; price?: string }) {
-  if (owned) return p.lock === 'free' ? null : <span className="tag">解放済み</span>;
-  if (p.lock === 'ad') return <span className="tag ad">広告を見て解放</span>;
+  const { t } = useTranslation();
+  if (owned) return p.lock === 'free' ? null : <span className="tag">{t('title.tagUnlocked')}</span>;
+  if (p.lock === 'ad') return <span className="tag ad">{t('title.tagAd')}</span>;
   if (IAP_ENABLED) return <span className="tag paid">{price}</span>;
-  return <span className="tag">近日公開</span>;
+  return <span className="tag">{t('title.tagSoon')}</span>;
 }
 
 export function Title(p: Props) {
+  const { t } = useTranslation();
   return (
     <section id="title">
       <div className="tbar">
-        <button className="ib" id="toHelp" aria-label="遊び方" onClick={p.onHelp}><HelpIcon /></button>
-        <button className="ib" id="toSet" aria-label="設定" onClick={p.onSettings}><GearIcon /></button>
+        <button className="ib" id="toHelp" aria-label={t('title.help')} onClick={p.onHelp}><HelpIcon /></button>
+        <button className="ib" id="toSet" aria-label={t('title.settings')} onClick={p.onSettings}><GearIcon /></button>
       </div>
-      <Hero />
-      <h1>以心伝心クイズ</h1>
-      <p className="sub">相手の答え、ちゃんと分かってる？</p>
+      <Hero label={t('title.heroAlt')} />
+      <h1>{t('title.heading')}</h1>
+      <p className="sub">{t('title.sub')}</p>
       <div className="card">
         <div className="names">
-          <label>プレイヤー1<input id="na" value={p.names[0]} maxLength={8} onChange={(e) => p.onNames([e.target.value, p.names[1]])} /></label>
-          <label>プレイヤー2<input id="nb" value={p.names[1]} maxLength={8} onChange={(e) => p.onNames([p.names[0], e.target.value])} /></label>
+          <label>{t('title.player1')}<input id="na" value={p.names[0]} maxLength={8} onChange={(e) => p.onNames([e.target.value, p.names[1]])} /></label>
+          <label>{t('title.player2')}<input id="nb" value={p.names[1]} maxLength={8} onChange={(e) => p.onNames([p.names[0], e.target.value])} /></label>
         </div>
-        <p className="lab">パックを選ぶ</p>
+        <p className="lab">{t('title.packLabel')}</p>
         <div className="packs" id="packs">
           {PACKS.map((pk) => (
             <button key={pk.id} className="pk" aria-pressed={pk.id === p.sel} onClick={() => p.onPack(pk)}>
-              <b>{pk.name}</b>
-              <small>{pk.d}</small>
+              <b>{t(`packs.${pk.id}.name`)}</b>
+              <small>{t(`packs.${pk.id}.desc`)}</small>
               <PackTag p={pk} owned={p.own(pk)} price={p.prices[pk.id] ?? pk.price} />
             </button>
           ))}
         </div>
-        <button className="sub2" id="restore" hidden={!p.showRestore} onClick={p.onRestore} style={{ margin: '-8px 0 8px', minHeight: 40, fontSize: 13 }}>購入を復元</button>
-        <p className="lab">問題数</p>
+        <button className="sub2" id="restore" hidden={!p.showRestore} onClick={p.onRestore} style={{ margin: '-8px 0 8px', minHeight: 40, fontSize: 13 }}>{t('title.restore')}</button>
+        <p className="lab">{t('title.lengthLabel')}</p>
         <div className="seg" id="len">
           {LENGTHS.map((n) => (
-            <button key={n} aria-pressed={n === p.len} onClick={() => p.onLen(n)}>{`${n}問`}</button>
+            <button key={n} aria-pressed={n === p.len} onClick={() => p.onLen(n)}>{t('title.length', { n })}</button>
           ))}
         </div>
-        <button className="go" id="start" onClick={p.onStart}>はじめる</button>
+        <button className="go" id="start" onClick={p.onStart}>{t('title.start')}</button>
         <ol className="how">
-          <li>出題された人は、自分の答えをこっそり選ぶ</li>
-          <li>スマホを渡して、相手がその答えを予想</li>
-          <li>交代しながら進めて、最後に以心伝心度を発表</li>
+          {(t('title.how', { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}
         </ol>
       </div>
     </section>

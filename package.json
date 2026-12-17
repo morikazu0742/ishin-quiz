@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:release": "tsc -b && vite build --mode release",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "sync": "npm run build && node scripts/android-config.mjs && cap sync android",
+    "sync:release": "npm run build:release && node scripts/android-config.mjs --release && cap sync android",
     "android:config": "node scripts/android-config.mjs"
   },
   "dependencies": {
@@ -17,8 +19,10 @@
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.1.0",
     "@capacitor/core": "^8.0.0",
+    "i18next": "^27.2.13",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-i18next": "^18.0.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",
