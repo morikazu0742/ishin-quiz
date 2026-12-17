@@ -157,3 +157,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .verdict{font-size:24px;font-weight:800;margin:0 0 4px}
 .verdict.ok{color:var(--a)}.verdict.ng{color:var(--b)}
 .answer{font-size:17px;margin:0 0 8px}.answer b{font-weight:800}
+.reveal{display:flex;align-items:flex-end;gap:10px;margin:4px 0 16px}
+.chibi{flex:none;width:84px;height:126px;animation:hop .5s ease-out}
+.bubble.side{flex:1;margin:0 0 40px;font-size:16px}
+.bubble.side::before{left:-14px;top:auto;bottom:18px;border:9px solid transparent;border-right:14px solid;border-right-color:inherit;border-left:0}
+.bubble.side::after{left:-8px;top:auto;bottom:21px;border:6px solid transparent;border-right:9px solid var(--card);border-left:0}
+@keyframes hop{0%{transform:translateY(24px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:none}}

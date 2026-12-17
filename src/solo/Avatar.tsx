@@ -44,15 +44,77 @@ const smiles: Record<CharId, string> = {
   kid: 'M39 68 Q50 82 61 68Z',
 };
 
-export function Avatar({ id, label, size = 72 }: { id: CharId; label?: string; size?: number }) {
+function Head({ id }: { id: CharId }) {
   return (
-    <svg className="avatar" width={size} height={size} viewBox="0 0 100 100" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
-      <circle cx="50" cy="50" r="50" fill={CHAR_COLORS[id]} />
+    <>
       <circle cx="50" cy="56" r="28" fill={SKIN} />
       <circle cx="39" cy="53" r="3.5" fill={INK} />
       <circle cx="61" cy="53" r="3.5" fill={INK} />
       <path d={smiles[id]} stroke={INK} strokeWidth="3.5" fill={id === 'kid' ? '#fff' : 'none'} strokeLinecap="round" strokeLinejoin="round" />
       {features[id]}
+    </>
+  );
+}
+
+export function Avatar({ id, label, size = 72 }: { id: CharId; label?: string; size?: number }) {
+  return (
+    <svg className="avatar" width={size} height={size} viewBox="0 0 100 100" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
+      <circle cx="50" cy="50" r="50" fill={CHAR_COLORS[id]} />
+      <Head id={id} />
+    </svg>
+  );
+}
+
+const bodies: Record<CharId, ReactElement> = {
+  oji: (
+    <>
+      <rect x="40" y="124" width="8" height="20" rx="3" fill="#2c3e5c" />
+      <rect x="52" y="124" width="8" height="20" rx="3" fill="#2c3e5c" />
+      <rect x="30" y="84" width="40" height="44" rx="12" fill="#3d5a88" />
+      <path d="M43 84 L50 100 L57 84Z" fill="#fff" />
+      <path d="M48 88 L52 88 L53 108 L50 112 L47 108Z" fill="#ff5c6c" />
+    </>
+  ),
+  jk: (
+    <>
+      <rect x="41" y="128" width="7" height="16" rx="3" fill={SKIN} />
+      <rect x="52" y="128" width="7" height="16" rx="3" fill={SKIN} />
+      <path d="M32 112 H68 L74 132 H26Z" fill="#2b3566" />
+      <rect x="32" y="84" width="36" height="32" rx="11" fill="#fff" stroke="#2b3566" strokeWidth="2" />
+      <path d="M34 86 L50 98 L66 86" fill="none" stroke="#2b3566" strokeWidth="5" />
+      <path d="M50 98 l-8 6 l2 -10z M50 98 l8 6 l-2 -10z" fill="#ff5c6c" />
+    </>
+  ),
+  baa: (
+    <>
+      <rect x="40" y="124" width="8" height="20" rx="3" fill="#6b5a8a" />
+      <rect x="52" y="124" width="8" height="20" rx="3" fill="#6b5a8a" />
+      <rect x="29" y="84" width="42" height="46" rx="14" fill="#8a6fd1" />
+      <rect x="45" y="86" width="10" height="42" fill="#b9a6ef" />
+      <circle cx="50" cy="96" r="2" fill="#fff" />
+      <circle cx="50" cy="108" r="2" fill="#fff" />
+    </>
+  ),
+  kid: (
+    <>
+      <rect x="40" y="126" width="8" height="18" rx="3" fill={SKIN} />
+      <rect x="52" y="126" width="8" height="18" rx="3" fill={SKIN} />
+      <rect x="35" y="112" width="30" height="18" rx="5" fill="#2b6cb0" />
+      <rect x="32" y="84" width="36" height="32" rx="11" fill="#f39c32" />
+      <text x="50" y="106" textAnchor="middle" fontSize="14" fontWeight="800" fill="#fff">1</text>
+    </>
+  ),
+};
+
+/** 2頭身の全身。答え合わせで理由を話すときに使う */
+export function Chibi({ id, label }: { id: CharId; label?: string }) {
+  return (
+    <svg className="chibi" viewBox="0 0 100 150" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
+      <ellipse cx="50" cy="146" rx="26" ry="4" fill="rgba(0,0,0,.15)" />
+      <circle cx="27" cy="104" r="7" fill={SKIN} />
+      <circle cx="73" cy="104" r="7" fill={SKIN} />
+      {bodies[id]}
+      <Head id={id} />
     </svg>
   );
 }

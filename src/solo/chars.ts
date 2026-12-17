@@ -26,4 +26,5 @@ export interface SoloQuestion {
   q: string;
   o: string[];
   hints: Record<CharId, string>;
+  reasons: Record<CharId, string>;
 }

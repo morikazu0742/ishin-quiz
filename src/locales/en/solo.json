@@ -10,7 +10,6 @@
   "hit": "Nailed it!",
   "miss": "So close…",
   "theirAnswer": "{{name}} picked: ",
-  "hintWas": "Hint: \"{{hint}}\"",
   "next": "Next question",
   "seeResult": "See results",
   "resultLabel": "Minds you read",
@@ -24,61 +23,241 @@
   "again": "Play again",
   "toCast": "Back to the cast",
   "chars": {
-    "oji": { "name": "Mr. Tanaka", "profile": "52, office manager", "hit": "Oh ho, you get me!", "miss": "Hmm, not quite, kid." },
-    "jk": { "name": "Misaki", "profile": "High school junior", "hit": "Wait, are you psychic?", "miss": "Totally not it~" },
-    "baa": { "name": "Granny Ume", "profile": "78", "hit": "My, my, you guessed it!", "miss": "Hehe, wrong one, dear." },
-    "kid": { "name": "Sota", "profile": "4th grader", "hit": "Whoa! Correct!", "miss": "Bzzzt! Nope!" }
+    "oji": {
+      "name": "Mr. Tanaka",
+      "profile": "52, office manager",
+      "hit": "Oh ho, you get me!",
+      "miss": "Hmm, not quite, kid."
+    },
+    "jk": {
+      "name": "Misaki",
+      "profile": "High school junior",
+      "hit": "Wait, are you psychic?",
+      "miss": "Totally not it~"
+    },
+    "baa": {
+      "name": "Granny Ume",
+      "profile": "78",
+      "hit": "My, my, you guessed it!",
+      "miss": "Hehe, wrong one, dear."
+    },
+    "kid": {
+      "name": "Sota",
+      "profile": "4th grader",
+      "hit": "Whoa! Correct!",
+      "miss": "Bzzzt! Nope!"
+    }
   },
   "questions": [
-    { "q": "Breakfast on a day off?", "o": ["Rice and miso soup", "Toast", "Cereal", "I skip it"], "hints": {
-      "oji": "The smell of dashi broth is what wakes me up. Non-negotiable.",
-      "jk": "On days off, isn't it already lunchtime when you wake up?",
-      "baa": "My day starts when the toaster goes \"ding!\"",
-      "kid": "You just pour milk on it, so I can make it myself!" } },
-    { "q": "One thing to take to a desert island?", "o": ["A knife", "My phone", "A book", "A pillow"], "hints": {
-      "oji": "I was a Boy Scout. With that one tool, I can even clean a fish.",
-      "jk": "Who cares about signal? I can still take photos.",
-      "baa": "If I don't have my own, I can't sleep a wink.",
-      "kid": "The one that tells you which mushrooms you can eat!" } },
-    { "q": "You win 100 million yen. Now what?", "o": ["Save it all", "Travel the world", "Pay off the loan", "Give it away"], "hints": {
-      "oji": "Twenty more years of house payments… I want to be free.",
-      "jk": "My list of countries to visit is already 50 long.",
-      "baa": "My grandkids' happy faces are the best treat there is.",
-      "kid": "I love watching the number in my bank book go up." } },
-    { "q": "Favorite season?", "o": ["Spring", "Summer", "Fall", "Winter"], "hints": {
-      "oji": "When the beer gardens open, I can't wait to get off work.",
-      "jk": "There's someone I want to see the Christmas lights with~",
-      "baa": "I love it when the cherry blossoms bloom and the birds start singing.",
-      "kid": "Roasted sweet potatoes, and I get to collect acorns!" } },
-    { "q": "What do you sing at karaoke?", "o": ["Oldies", "Latest hits", "Anime songs", "I just cheer"], "hints": {
-      "oji": "I still have all my old records at my parents' place.",
-      "jk": "If it's going viral in videos, I can probably sing it.",
-      "baa": "I'm on tambourine duty. That's the fun part.",
-      "kid": "Every Sunday morning I practice in front of the TV!" } },
-    { "q": "If you got a pet?", "o": ["A dog", "A cat", "A bird", "A lizard or snake"], "hints": {
-      "oji": "With a walk as an excuse, no one complains when I laze around on weekends.",
-      "jk": "People say I'm moody just like them.",
-      "baa": "It says \"good morning\" to me from its cage.",
-      "kid": "I want to watch one shed its skin!" } },
-    { "q": "You suddenly get a day off. What do you do?", "o": ["Sleep all day", "Play games", "Go out", "Tidy the house"], "hints": {
-      "oji": "A morning without an alarm. The ultimate luxury.",
-      "jk": "Did you know shops are empty on weekdays?",
-      "baa": "I really should do something about that closet…",
-      "kid": "Three more levels and I can beat the boss." } },
-    { "q": "Favorite rice ball filling?", "o": ["Salmon", "Pickled plum", "Tuna mayo", "Kelp"], "hints": {
-      "oji": "Dark and plain, but the more you chew, the better it gets. Like me.",
-      "jk": "Honestly, I'll eat anything if it has mayo on it.",
-      "baa": "Every June, I pickle them myself.",
-      "kid": "The orange fish one! I like that it has no bones." } },
-    { "q": "In your next life, you'd be…", "o": ["A bird", "A cat", "Super rich", "Me again"], "hints": {
-      "oji": "Something that gets called cute even if it sleeps all day.",
-      "jk": "I'd buy every single piece of my fave's merch.",
-      "baa": "I'd take the same life. I want to meet the same person again.",
-      "kid": "I want to see my school from up in the sky!" } },
-    { "q": "What are you into lately?", "o": ["Working out", "Supporting my fave", "Gardening", "Streaming videos"], "hints": {
-      "oji": "On weekends I talk to the little red ones on my balcony.",
-      "jk": "I'm saving all my part-time pay for the concert.",
-      "baa": "My grandson taught me. Now 300 people have subscribed!",
-      "kid": "50 push-ups a day. I'm gonna be a pro wrestler!" } }
+    {
+      "q": "Breakfast on a day off?",
+      "o": [
+        "Rice and miso soup",
+        "Toast",
+        "Cereal",
+        "I skip it"
+      ],
+      "hints": {
+        "oji": "The smell of dashi broth is what wakes me up. Non-negotiable.",
+        "jk": "On days off, isn't it already lunchtime when you wake up?",
+        "baa": "My day starts when the toaster goes \"ding!\"",
+        "kid": "You just pour milk on it, so I can make it myself!"
+      },
+      "reasons": {
+        "oji": "I love the smell of dashi. That's why it's rice and miso soup for me.",
+        "jk": "I love sleeping in on days off, so I skip breakfast~",
+        "baa": "I love the smell of toast. That's why I have bread, dear.",
+        "kid": "I like making stuff myself, so cereal! You just pour milk!"
+      }
+    },
+    {
+      "q": "One thing to take to a desert island?",
+      "o": [
+        "A knife",
+        "My phone",
+        "A book",
+        "A pillow"
+      ],
+      "hints": {
+        "oji": "I was a Boy Scout. With that one tool, I can even clean a fish.",
+        "jk": "Who cares about signal? I can still take photos.",
+        "baa": "If I don't have my own, I can't sleep a wink.",
+        "kid": "The one that tells you which mushrooms you can eat!"
+      },
+      "reasons": {
+        "oji": "I love the outdoors. With one knife, I can survive anything.",
+        "jk": "I love taking photos, so I'm never letting go of my phone.",
+        "baa": "I love sleeping more than anything, so my own pillow, dear.",
+        "kid": "I love field guides, so I'd bring a book!"
+      }
+    },
+    {
+      "q": "You win 100 million yen. Now what?",
+      "o": [
+        "Save it all",
+        "Travel the world",
+        "Pay off the loan",
+        "Give it away"
+      ],
+      "hints": {
+        "oji": "Twenty more years of house payments… I want to be free.",
+        "jk": "My list of countries to visit is already 50 long.",
+        "baa": "My grandkids' happy faces are the best treat there is.",
+        "kid": "I love watching the number in my bank book go up."
+      },
+      "reasons": {
+        "oji": "My dream is to be debt-free. So first, I pay off the loan.",
+        "jk": "I love going places I've never been. Travel the world!",
+        "baa": "I love my grandkids' smiles, so I'd give it all away.",
+        "kid": "I love watching money grow, so I'd save it all!"
+      }
+    },
+    {
+      "q": "Favorite season?",
+      "o": [
+        "Spring",
+        "Summer",
+        "Fall",
+        "Winter"
+      ],
+      "hints": {
+        "oji": "When the beer gardens open, I can't wait to get off work.",
+        "jk": "There's someone I want to see the Christmas lights with~",
+        "baa": "I love it when the cherry blossoms bloom and the birds start singing.",
+        "kid": "Roasted sweet potatoes, and I get to collect acorns!"
+      },
+      "reasons": {
+        "oji": "I love beer, so summer, of course.",
+        "jk": "I love Christmas, so it's winter~",
+        "baa": "I love cherry blossoms and birdsong. That's why it's spring.",
+        "kid": "I love sweet potatoes and acorns, so fall!"
+      }
+    },
+    {
+      "q": "What do you sing at karaoke?",
+      "o": [
+        "Oldies",
+        "Latest hits",
+        "Anime songs",
+        "I just cheer"
+      ],
+      "hints": {
+        "oji": "I still have all my old records at my parents' place.",
+        "jk": "If it's going viral in videos, I can probably sing it.",
+        "baa": "I'm on tambourine duty. That's the fun part.",
+        "kid": "Every Sunday morning I practice in front of the TV!"
+      },
+      "reasons": {
+        "oji": "I love the songs from my youth. That's why it's oldies.",
+        "jk": "I love whatever's trending, so the latest hits!",
+        "baa": "I love listening to everyone sing, so I just cheer.",
+        "kid": "I love Sunday-morning cartoons, so anime songs!"
+      }
+    },
+    {
+      "q": "If you got a pet?",
+      "o": [
+        "A dog",
+        "A cat",
+        "A bird",
+        "A lizard or snake"
+      ],
+      "hints": {
+        "oji": "With a walk as an excuse, no one complains when I laze around on weekends.",
+        "jk": "People say I'm moody just like them.",
+        "baa": "It says \"good morning\" to me from its cage.",
+        "kid": "I want to watch one shed its skin!"
+      },
+      "reasons": {
+        "oji": "I love long walks, so a dog to walk with.",
+        "jk": "I love moody little things, so a cat.",
+        "baa": "I love a good chat, so a bird that talks back.",
+        "kid": "I love cool creatures, so a lizard or snake!"
+      }
+    },
+    {
+      "q": "You suddenly get a day off. What do you do?",
+      "o": [
+        "Sleep all day",
+        "Play games",
+        "Go out",
+        "Tidy the house"
+      ],
+      "hints": {
+        "oji": "A morning without an alarm. The ultimate luxury.",
+        "jk": "Did you know shops are empty on weekdays?",
+        "baa": "I really should do something about that closet…",
+        "kid": "Three more levels and I can beat the boss."
+      },
+      "reasons": {
+        "oji": "I love sleep more than anything, so I sleep all day.",
+        "jk": "I love empty shops, so I'm going out.",
+        "baa": "I love a tidy house, so I tidy up.",
+        "kid": "I love games, so games, obviously!"
+      }
+    },
+    {
+      "q": "Favorite rice ball filling?",
+      "o": [
+        "Salmon",
+        "Pickled plum",
+        "Tuna mayo",
+        "Kelp"
+      ],
+      "hints": {
+        "oji": "Dark and plain, but the more you chew, the better it gets. Like me.",
+        "jk": "Honestly, I'll eat anything if it has mayo on it.",
+        "baa": "Every June, I pickle them myself.",
+        "kid": "The orange fish one! I like that it has no bones."
+      },
+      "reasons": {
+        "oji": "I like things that get better the more you chew. So kelp.",
+        "jk": "I love mayo, so tuna mayo, no question!",
+        "baa": "I love the plums I pickle myself, so pickled plum.",
+        "kid": "I like fish without bones, so salmon!"
+      }
+    },
+    {
+      "q": "In your next life, you'd be…",
+      "o": [
+        "A bird",
+        "A cat",
+        "Super rich",
+        "Me again"
+      ],
+      "hints": {
+        "oji": "Something that gets called cute even if it sleeps all day.",
+        "jk": "I'd buy every single piece of my fave's merch.",
+        "baa": "I'd take the same life. I want to meet the same person again.",
+        "kid": "I want to see my school from up in the sky!"
+      },
+      "reasons": {
+        "oji": "I love lazy naps, so I'd come back as a cat.",
+        "jk": "I love my fave, so I'd be super rich and buy all the merch.",
+        "baa": "I love my husband dearly, so I'd be me again.",
+        "kid": "I want to fly, so a bird!"
+      }
+    },
+    {
+      "q": "What are you into lately?",
+      "o": [
+        "Working out",
+        "Supporting my fave",
+        "Gardening",
+        "Streaming videos"
+      ],
+      "hints": {
+        "oji": "On weekends I talk to the little red ones on my balcony.",
+        "jk": "I'm saving all my part-time pay for the concert.",
+        "baa": "My grandson taught me. Now 300 people have subscribed!",
+        "kid": "50 push-ups a day. I'm gonna be a pro wrestler!"
+      },
+      "reasons": {
+        "oji": "I love growing tomatoes, so gardening.",
+        "jk": "I love my fave, so supporting them, of course!",
+        "baa": "I love trying new things, so streaming videos.",
+        "kid": "I love pro wrestling, so working out!"
+      }
+    }
   ]
 }

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import { shuffle } from '../lib/game';
 import { SE } from '../lib/sound';
-import { Avatar } from './Avatar';
+import { Avatar, Chibi } from './Avatar';
 import { ANSWERS, CHARS, CHAR_COLORS, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloBest';
@@ -165,7 +165,10 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           <div style={{ marginTop: 16 }}>
             <p className={`verdict ${ok ? 'ok' : 'ng'}`}>{t(ok ? 'hit' : 'miss')}</p>
             <p className="answer">{t('theirAnswer', { name: name(r.char) })}<b>{qd.o[answer]}</b></p>
-            <p className="hint">{t('hintWas', { hint: qd.hints[r.char] })}</p>
+            <div className="reveal">
+              <Chibi id={r.char} label={name(r.char)} />
+              <p className="bubble side" style={{ borderColor: CHAR_COLORS[r.char] }}>{qd.reasons[r.char]}</p>
+            </div>
             <button className="go" onClick={next}>{t(i + 1 < rounds.length ? 'next' : 'seeResult')}</button>
           </div>
         )}
