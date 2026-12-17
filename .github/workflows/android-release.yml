@@ -58,11 +58,12 @@ jobs:
             npx cap add android
           fi
 
-      # AdMob の本番ID（リポジトリ変数 ADMOB_APP_ID / ADMOB_REWARD_ID）を書き込む。無ければここで止まる
+      # AdMob の本番IDを書き込む（公開されても困らない値なのでここに直接書いている）。
+      # リポジトリ変数 ADMOB_APP_ID / ADMOB_REWARD_ID を登録すると、そちらが優先される
       - name: Configure AdMob IDs
         env:
-          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
-          ADMOB_REWARD_ID: ${{ vars.ADMOB_REWARD_ID }}
+          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID || 'ca-app-pub-3330132203750978~6207611159' }}
+          ADMOB_REWARD_ID: ${{ vars.ADMOB_REWARD_ID || 'ca-app-pub-3330132203750978/1993033977' }}
         run: node scripts/android-config.mjs --release
 
       - name: Sync web assets

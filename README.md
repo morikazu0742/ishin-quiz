@@ -51,14 +51,17 @@ Android アプリとして動いているときだけ、本物の AdMob と Goog
 
 ### 本番用 ID を入れる場所
 
-AdMob の本番IDは、GitHub のリポジトリ変数に登録します（Settings › Secrets and variables › Actions › **Variables** タブ）。
+AdMob の本番IDは `.github/workflows/android-release.yml` の「Configure AdMob IDs」に書いてあります。
 
-| 変数名 | 中身 |
+| 何を | 値 |
 | --- | --- |
-| `ADMOB_APP_ID` | AdMob アプリID（`ca-app-pub-…~…`、`~` が入っている方） |
-| `ADMOB_REWARD_ID` | リワード広告ユニットID（`ca-app-pub-…/…`、`/` が入っている方） |
+| AdMob アプリID（`~` が入っている方） | `ca-app-pub-3330132203750978~6207611159` |
+| リワード広告ユニットID（`/` が入っている方） | `ca-app-pub-3330132203750978/1993033977` |
 
-- 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。未登録ならリリース用ビルドはエラーで止まります。
+GitHub のリポジトリ変数 `ADMOB_APP_ID` / `ADMOB_REWARD_ID`（Settings › Secrets and variables › Actions › Variables）を
+登録すると、workflow に書いた値よりそちらが優先されます。
+
+- 本番IDが入るのは **リリース用（署名付き AAB）だけ** です。IDの形が正しくないとリリース用ビルドはエラーで止まります。
 - debug APK は常にテスト用IDです。本物の広告を自分でタップするとアカウント停止の原因になるため、あえて分けています。
 - 課金の商品IDは `www/index.html` の `SKU` です（Play Console の商品IDと同じにする）。
 
