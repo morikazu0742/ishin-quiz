@@ -16,7 +16,7 @@ interface Props {
 }
 
 export function Settings(p: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <section id="set">
       <div className="ph">
@@ -39,7 +39,7 @@ export function Settings(p: Props) {
         <button className="row" id="setHelp" onClick={p.onHelp}><div><b>{t('settings.help')}</b></div></button>
       </div>
       <div className="card rows" style={{ marginTop: 14 }}>
-        <a className="row" href="https://morikazu0742.github.io/ishin-quiz/privacy.html" target="_blank" rel="noopener"><div><b>{t('settings.privacy')}</b></div></a>
+        <a className="row" href={`https://morikazu0742.github.io/ishin-quiz/privacy.html#${i18n.language}`} target="_blank" rel="noopener"><div><b>{t('settings.privacy')}</b></div></a>
         <a className="row" href={`mailto:${MAIL}?subject=${encodeURIComponent(t('settings.mailSubject'))}`}><div><b>{t('settings.contact')}</b><small>{MAIL}</small></div></a>
       </div>
       <p className="ver" id="ver">{t('settings.version', { v: p.version })}</p>
