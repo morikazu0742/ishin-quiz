@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夫婦の以心伝心クイズ</title>
+<meta name="claude:search" content="2人で1台のスマホを回して遊ぶ以心伝心クイズ。片方が自分の答えをこっそり選び、もう片方がそれを当てる。交代しながら進め、最後に2人の以心伝心度をパーセントで表示する。基本・思い出・本音・もしもの問題パックを選べ、広告視聴や購入で解放するデモ付き。正解・不正解などの効果音があり、設定画面で音のオン・オフとテーマ（自動・ライト・ダーク）を切り替えられる。遊び方の画面もある。カップルや夫婦向けのパーティーゲーム風の画面。">
+<!-- テーマ（ライト/ダーク）を描画前に当てて、起動時のちらつきを防ぐ -->
+<script>try{var t=localStorage.getItem('ishinTheme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<!-- リワード広告ユニットID。Android ビルド時に scripts/android-config.mjs が dist/ads-config.js を書き出す。ブラウザでは無くてよい -->
+<script src="./ads-config.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

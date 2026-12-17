@@ -1,6 +1,6 @@
-// AdMob の ID とアプリアイコンをアプリに書き込む。npx cap add android のあと、npx cap sync android の前に実行する。
+// AdMob の ID とアプリアイコンをアプリに書き込む。npm run build と npx cap add android のあと、npx cap sync android の前に実行する。
 //   - android/ の AndroidManifest.xml と strings.xml に AdMob アプリIDを入れる
-//   - www/ads-config.js にリワード広告ユニットIDを書き出す（index.html が読み込む）
+//   - dist/ads-config.js（Capacitor の webDir）にリワード広告ユニットIDを書き出す（index.html が読み込む）
 //   - resources/android/res/ のアプリアイコンを android/app/src/main/res/ に上書きコピーする
 // android/ をコミットしない運用のため、毎回のビルドでこのスクリプトが設定を入れ直す。
 //
@@ -10,7 +10,7 @@
 //   ADMOB_APP_ID     ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy（~ が入っている方）
 //   ADMOB_REWARD_ID  ca-app-pub-xxxxxxxxxxxxxxxx/zzzzzzzzzz（/ が入っている方）
 // --release を付けると、本番IDが無いときにエラーで止める。
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const TEST_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 const TEST_REWARD_ID = 'ca-app-pub-3940256099942544/5224354917';
@@ -49,7 +49,10 @@ if (strings.includes('name="admob_app_id"')) {
 }
 writeFileSync(stringsPath, strings);
 
-writeFileSync('www/ads-config.js',
+// webDir（dist/）は npm run build で作られる。ビルド前に実行すると書き出し先が無いので止める
+const webDir = JSON.parse(readFileSync('capacitor.config.json', 'utf8')).webDir;
+if (!existsSync(webDir)) fail(`${webDir}/ が見つかりません。先に npm run build を実行してください`);
+writeFileSync(`${webDir}/ads-config.js`,
   `// scripts/android-config.mjs が生成するファイル。手で編集しない\nwindow.ISHIN_ADS = ${JSON.stringify({ reward: useRewardId })};\n`);
 
 // アプリアイコン（元絵は resources/icon.svg）。Capacitor の初期アイコンを置き換える

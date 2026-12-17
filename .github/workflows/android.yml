@@ -21,7 +21,11 @@ jobs:
           java-version: 21
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      # React（Vite）で画面をビルドして dist/ に出す。Capacitor はこの dist/ をアプリに入れる
+      - name: Build web app
+        run: npm run build
 
       # android/ はまだリポジトリに入れていないので、毎回ここで生成する
       # （AdMob などで android/ を手で編集し始めたら、android/ をコミットしてこの手順を外す）
