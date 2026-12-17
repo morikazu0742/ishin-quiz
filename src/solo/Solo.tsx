@@ -163,6 +163,8 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         </div>
         {answered && (
           <div style={{ marginTop: 16 }}>
+            <p className={`verdict ${ok ? 'ok' : 'ng'}`}>{t(ok ? 'hit' : 'miss')}</p>
+            <p className="answer">{t('theirAnswer', { name: name(r.char) })}<b>{qd.o[answer]}</b></p>
             <p className="hint">{t('hintWas', { hint: qd.hints[r.char] })}</p>
             <button className="go" onClick={next}>{t(i + 1 < rounds.length ? 'next' : 'seeResult')}</button>
           </div>

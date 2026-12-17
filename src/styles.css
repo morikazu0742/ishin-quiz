@@ -154,3 +154,6 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #solo .q{margin-top:0}
 .mode.solo .tag{background:var(--a)}
 .rank li .avatar{margin:-4px 0}
+.verdict{font-size:24px;font-weight:800;margin:0 0 4px}
+.verdict.ok{color:var(--a)}.verdict.ng{color:var(--b)}
+.answer{font-size:17px;margin:0 0 8px}.answer b{font-weight:800}
