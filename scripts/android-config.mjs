@@ -1,4 +1,4 @@
-// android/ はコミットせず毎回生成するので、AdMob アプリIDとアイコンをここで入れ直す。
+// android/ はコミットせず毎回生成するので、AdMob アプリID・アイコン・既定のアプリ名をここで入れ直す。
 // cap add android の後、cap sync の前に実行する。--release で .env.release の本番IDを使う。
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadEnv } from 'vite';
