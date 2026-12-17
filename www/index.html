@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>夫婦の以心伝心クイズ</title>
-<meta name="claude:search" content="2人で1台のスマホを回して遊ぶ以心伝心クイズ。片方が自分の答えをこっそり選び、もう片方がそれを当てる。交代しながら進め、最後に2人の以心伝心度をパーセントで表示する。基本・思い出・本音・もしもの問題パックを選べ、広告視聴や購入で解放するデモ付き。正解・不正解などの効果音と消音ボタンがある。カップルや夫婦向けのパーティーゲーム風の画面。">
+<meta name="claude:search" content="2人で1台のスマホを回して遊ぶ以心伝心クイズ。片方が自分の答えをこっそり選び、もう片方がそれを当てる。交代しながら進め、最後に2人の以心伝心度をパーセントで表示する。基本・思い出・本音・もしもの問題パックを選べ、広告視聴や購入で解放するデモ付き。正解・不正解などの効果音があり、設定画面で音のオン・オフとテーマ（自動・ライト・ダーク）を切り替えられる。遊び方の画面もある。カップルや夫婦向けのパーティーゲーム風の画面。">
 <style>
 /* フォントはアプリ内に同梱（www/fonts/、SIL Open Font License 1.1）。オフラインでも表示される */
 @font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(fonts/MPLUSRounded1c-Medium.woff2) format("woff2")}
@@ -21,14 +21,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .card{background:var(--card);border-radius:28px;padding:22px 18px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .go{background:var(--ink);color:var(--bg);width:100%}
 .hide{display:none!important}
-#snd{position:fixed;top:10px;right:10px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.18);display:grid;place-items:center;z-index:8}
-#snd svg{width:22px;height:22px}#snd .x{display:none}#snd[aria-pressed=true] .x{display:inline}#snd[aria-pressed=true] .w{display:none}
+.tbar{display:flex;justify-content:flex-end;gap:10px;margin:-6px 0 4px}
+.ib{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.18);display:grid;place-items:center}
+.ib svg{width:22px;height:22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<button id="snd" aria-label="消音" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <style>
 #title h1{font-size:clamp(32px,9vw,46px);text-align:center;margin:6px 0 4px}
@@ -52,6 +52,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .pk[aria-pressed=true] .tag{background:var(--card);color:var(--ink)}
 </style>
 <section id="title">
+  <div class="tbar">
+    <button class="ib" id="toHelp" aria-label="遊び方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.75c-.75.33-1.2 1.08-1.2 1.9V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button>
+    <button class="ib" id="toSet" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
   <svg class="hero" viewBox="0 0 340 170" role="img" aria-label="向かい合う2つの吹き出しとハート">
     <rect x="10" y="20" width="150" height="100" rx="34" fill="#1fb5a8"/>
     <path d="M60 118 L48 150 L92 118Z" fill="#1fb5a8"/>
@@ -150,6 +154,71 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
   <div class="sc" id="sc"></div>
   <ul class="log" id="log"></ul>
   <button class="go" id="again">もう一回</button>
+</section>
+
+<style>
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ph h2{font-size:26px}
+.ph .ib{flex:none}
+.rows{display:grid;gap:0;padding:6px 18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:2px solid color-mix(in srgb,var(--ink) 10%,transparent);color:inherit;text-decoration:none;min-height:56px}
+.row:first-child{border-top:0}
+.row b{font-weight:800}.row small{display:block;color:var(--mute);font-size:13px;font-weight:500;overflow-wrap:anywhere}
+a.row::after,button.row::after{content:"›";font-size:24px;font-weight:800;color:var(--mute)}
+button.row{background:transparent;border-radius:0;width:100%;text-align:left;font-weight:500;font-size:16px;padding:14px 0}
+.sw{flex:none;width:58px;height:34px;min-height:0;padding:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 25%,transparent);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked=true]{background:var(--a)}.sw[aria-checked=true]::after{transform:translateX(24px)}
+.row .seg{margin:0;flex:none;gap:4px}.row .seg button{min-height:38px;padding:4px 10px;font-size:14px;border-width:2px}
+.ver{text-align:center;color:var(--mute);font-size:13px;margin:16px 0 0}
+#help .card{margin-bottom:14px}
+#help h3{font-size:18px;font-weight:800;margin:0 0 8px}
+#help ol,#help ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+#help p{margin:0}
+@media (max-width:380px){.row{flex-wrap:wrap}.row .seg{width:100%}.row .seg button{flex:1}}
+</style>
+<section id="set" class="hide">
+  <div class="ph"><button class="ib" id="setBack" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>設定</h2></div>
+  <div class="card rows">
+    <div class="row"><div><b>効果音</b><small>正解・不正解などの音</small></div><button class="sw" id="snd" role="switch" aria-checked="true" aria-label="効果音"></button></div>
+    <div class="row"><div><b>テーマ</b></div><div class="seg" id="theme"><button data-t="auto" aria-pressed="true">自動</button><button data-t="light" aria-pressed="false">ライト</button><button data-t="dark" aria-pressed="false">ダーク</button></div></div>
+    <button class="row" id="setHelp"><div><b>遊び方</b></div></button>
+  </div>
+  <div class="card rows" style="margin-top:14px">
+    <a class="row" href="https://morikazu0742.github.io/ishin-quiz/privacy.html" target="_blank" rel="noopener"><div><b>プライバシーポリシー</b></div></a>
+    <a class="row" href="mailto:morifantasy.lab@gmail.com?subject=%E4%BB%A5%E5%BF%83%E4%BC%9D%E5%BF%83%E3%82%AF%E3%82%A4%E3%82%BA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"><div><b>お問い合わせ</b><small>morifantasy.lab@gmail.com</small></div></a>
+  </div>
+  <p class="ver" id="ver"></p>
+</section>
+
+<section id="help" class="hide">
+  <div class="ph"><button class="ib" id="helpBack" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>遊び方</h2></div>
+  <div class="card">
+    <h3>基本の流れ</h3>
+    <ol>
+      <li>2人の名前を入れて、パックと問題数を選んで「はじめる」</li>
+      <li>出題された人は、自分の答えを相手に見せずにこっそり選ぶ</li>
+      <li>スマホを相手に渡して「受け取った！」を押す</li>
+      <li>相手は、さっきの人がどれを選んだか予想する</li>
+      <li>答えを交代しながら進めて、最後に「以心伝心度」を発表</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>パック</h3>
+    <ul>
+      <li><b>基本パック</b>：最初から遊べる気軽な40問</li>
+      <li><b>思い出パック</b>：短い広告を見ると解放されます</li>
+      <li><b>本音・もしもパック</b>：近日公開予定です</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>ちょっとしたコツ</h3>
+    <ul>
+      <li>答えを選ぶときは、画面が見えないように少し離れて</li>
+      <li>はずれたら「なんでそれ？」と話すのがいちばん楽しいところ</li>
+      <li>途中でやめるときは、画面右上の「やめる」か戻るボタンを2回</li>
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -292,11 +361,14 @@ const PACKS=[
 {id:'moshi',name:'もしもパック',d:'ありえない妄想20問',lock:'paid',price:'¥160',qs:MOSHI}
 ];
 const $=id=>document.getElementById(id);
+// 表示用のバージョン（package.json の version と合わせる）。アプリでは実際のバージョン情報で上書きする
+const APP_VERSION='0.4.0';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=['#1fb5a8','#ff5c6c'];
 let N=10,names=['夫','妻'],qs=[],i=0,ans=null,hits=[0,0],log=[];
 try{const s=JSON.parse(localStorage.getItem('ishin')||'null');if(s){$('na').value=s.a;$('nb').value=s.b;}}catch(e){}
-function show(id){for(const s of['title','play','pass','res'])$(s).classList.toggle('hide',s!==id);scrollTo(0,0)}
+const SCREENS=['title','play','pass','res','set','help'];
+function show(id){for(const s of SCREENS)$(s).classList.toggle('hide',s!==id);scrollTo(0,0)}
 $('len').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SE.tap();N=+b.dataset.n;for(const x of $('len').children)x.setAttribute('aria-pressed',x===b)});
 let AC=null,mute=false;
 try{mute=localStorage.getItem('ishinMute')==='1'}catch(e){}
@@ -312,9 +384,27 @@ tick:()=>tone(1200,0,.05,'sine',.08),
 unlock:()=>[1047,1319,1568,2093].forEach((f,k)=>tone(f,k*.07,.3,'sine',.13)),
 fan:p=>{const n=p>=70?[523,659,784,1047,1319]:p>=40?[523,659,784,1047]:[392,349,330,262];n.forEach((f,k)=>tone(f,k*.13,k===n.length-1?.7:.18,'triangle',.18))}
 };
-function setMute(m){mute=m;$('snd').setAttribute('aria-pressed',m);$('snd').setAttribute('aria-label',m?'音を出す':'消音');try{localStorage.setItem('ishinMute',m?'1':'0')}catch(e){}}
+function setMute(m){mute=m;$('snd').setAttribute('aria-checked',!m);try{localStorage.setItem('ishinMute',m?'1':'0')}catch(e){}}
 setMute(mute);
 $('snd').onclick=()=>{setMute(!mute);SE.tap()};
+// ---- 設定・遊び方 ----
+function setTheme(t){
+  if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else{t='auto';delete document.documentElement.dataset.theme}
+  for(const x of $('theme').children)x.setAttribute('aria-pressed',x.dataset.t===t);
+  try{localStorage.setItem('ishinTheme',t)}catch(e){}
+}
+try{setTheme(localStorage.getItem('ishinTheme'))}catch(e){setTheme('auto')}
+$('theme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SE.tap();setTheme(b.dataset.t)});
+// 遊び方は、タイトルからも設定からも開ける。戻ると開いた元の画面へ
+let helpFrom='title';
+const openSet=()=>{SE.tap();show('set')};
+const openHelp=from=>{SE.tap();helpFrom=from;show('help')};
+const closeSub=()=>{SE.tap();show($('help').classList.contains('hide')?'title':helpFrom)};
+$('toSet').onclick=openSet;
+$('toHelp').onclick=()=>openHelp('title');
+$('setHelp').onclick=()=>openHelp('set');
+$('setBack').onclick=closeSub;$('helpBack').onclick=closeSub;
+$('ver').textContent='バージョン '+APP_VERSION;
 let sel='base',got={};
 try{got=JSON.parse(localStorage.getItem('ishinPacks')||'{}')||{}}catch(e){}
 const own=p=>p.lock==='free'||(got[p.id]&&(p.lock!=='paid'||IAP_ENABLED));
@@ -441,6 +531,7 @@ function openPack(p){
 packs();
 if(NATIVE){
   $('demo').hidden=true;adInit();
+  nat('App','getInfo').then(r=>{if(r&&r.version)$('ver').textContent='バージョン '+r.version+(r.build?' ('+r.build+')':'')}).catch(()=>{});
   if(IAP_ENABLED){$('restore').hidden=false;$('restore').onclick=restore;loadPrices();syncPurchases();}
 }
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
@@ -509,7 +600,7 @@ $('quit').onclick=()=>{SE.tap();ans=null;show('title')};
 // リスナーを登録すると、WebView の「前のページへ戻る／アプリ終了」の標準動作は止まり、ここで決めた動きだけになる
 let toastT=0,backAt=0;
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.add('hide'),2000)}
-const screen=()=>['title','play','pass','res'].find(s=>!$(s).classList.contains('hide'));
+const screen=()=>SCREENS.find(s=>!$(s).classList.contains('hide'));
 function onBack(){
   // 広告・購入のポップアップ：閉じる（広告の読み込み中や購入処理中は何もしない）
   if(!$('modal').classList.contains('hide')){if(!busy){SE.tap();closeM()}return}
@@ -520,6 +611,8 @@ function onBack(){
     else{backAt=Date.now();toast('もう一度押すとゲームをやめます')}
     return;
   }
+  // 設定・遊び方：開いた元の画面へ
+  if(s==='set'||s==='help'){closeSub();return}
   // 結果画面：タイトルへ
   if(s==='res'){SE.tap();show('title');return}
   // タイトル画面：アプリを閉じる
