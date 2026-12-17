@@ -141,6 +141,7 @@
     "createTitle": "建立房間",
     "createDesc": "給主持人用。用 QR 碼邀請大家",
     "create": "建立房間",
+    "hostInApp": "只有 App 可以建立房間",
     "joinTitle": "加入房間",
     "code": "房間代碼",
     "join": "加入",

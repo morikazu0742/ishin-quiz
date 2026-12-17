@@ -141,6 +141,7 @@
     "createTitle": "Create a room",
     "createDesc": "For the host. Invite everyone with a QR code",
     "create": "Create room",
+    "hostInApp": "Rooms can only be created in the app",
     "joinTitle": "Join a room",
     "code": "Room code",
     "join": "Join",

@@ -141,6 +141,7 @@
     "createTitle": "创建房间",
     "createDesc": "给主持人用。用二维码邀请大家",
     "create": "创建房间",
+    "hostInApp": "只有应用可以创建房间",
     "joinTitle": "加入房间",
     "code": "房间码",
     "join": "加入",

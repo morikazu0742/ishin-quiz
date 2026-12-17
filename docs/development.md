@@ -151,7 +151,7 @@ v0.5.0 で、1ファイルの `www/index.html` から React + TypeScript（Vite�
   - `rooms/{コード}/votes/{問題番号_uid}`: `{ i, uid, k }` 答え。答え合わせまで本人しか読めない
   - `rooms/{コード}/picks/{問題番号_uid}`: `{ i, uid }` 回答済みの印（全員が読める）
 - 答え合わせは幹事の端末が行う: `phase` を `reveal` にしてから votes を読み、`reveals` に書き出す。全員が答えたら自動、幹事がボタンで早めることもできる。
-- アプリの幹事は「ゲームをはじめる」のたびにリワード広告を1回見る（debug はテストID）。途中で閉じたら始まらず、読み込み失敗なら広告なしで始まる。ブラウザの幹事と参加者には広告を出さない。
+- アプリの幹事は「ゲームをはじめる」のたびにリワード広告を1回見る（debug はテストID）。途中で閉じたら始まらず、読み込み失敗なら広告なしで始まる。ブラウザは参加専用（部屋を作れるのはアプリだけ。`npm run dev` のときだけブラウザでも作れる）で、広告は出さない。ルールではアプリとブラウザを区別できないので、厳密にするなら App Check が要る。
 - 問題文は部屋を作った人の言語で `qs` に入る（参加者の画面の言語とは別）。
 - どのドキュメントにも `expireAt`（作成から24時間）を入れている。Firestore の TTL ポリシーを `rooms` `players` `votes` `picks` の `expireAt` に設定すると自動で消える。
 - 参加者用ページは Firebase Hosting。`main` に push すると Actions の「Deploy web」が `dist` とルールを公開する（Secret `FIREBASE_SERVICE_ACCOUNT` を使う）。

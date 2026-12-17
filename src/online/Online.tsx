@@ -3,12 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import type { Pack, Question } from '../data/packs';
 import { shuffle } from '../lib/game';
+import { NATIVE } from '../lib/native';
 import { SE } from '../lib/sound';
+import { StoreCard } from './StoreCard';
 import { CODE_LENGTH, MAX_PLAYERS, RoomError, createRoom, joinRoom, normalizeCode, type Rule } from './room';
 import { RoomView } from './RoomView';
 
 const NAME_KEY = 'ishinOnlineName';
 const LENGTHS = [5, 10, 15];
+// 幹事はアプリで広告を見る前提なので、ブラウザは参加専用（開発中は試せるように作成も出す）
+const CAN_HOST = NATIVE || import.meta.env.DEV;
 const RULES: [Rule, string][] = [['star', 'Star'], ['sync', 'Sync']];
 
 interface Props {
@@ -68,6 +72,38 @@ export default function Online({ initialCode, packs, onExit }: Props) {
     </div>
   );
 
+  const createCard = CAN_HOST ? (
+    <div className="card">
+      <h3>{t('online.createTitle')}</h3>
+      <p className="desc">{t('online.createDesc')}</p>
+      <p className="lab">{t('online.ruleLabel')}</p>
+      <div className="packs">
+        {RULES.map(([r, key]) => (
+          <button key={r} className="pk" aria-pressed={r === rule} onClick={() => { SE.tap(); setRule(r); }}>
+            <b>{t(`online.rule${key}`)}</b>
+            <small>{t(`online.rule${key}Desc`)}</small>
+          </button>
+        ))}
+      </div>
+      <p className="lab">{t('title.packLabel')}</p>
+      <div className="packs">
+        {packs.map((pk) => (
+          <button key={pk.id} className="pk" aria-pressed={pk.id === pack} onClick={() => { SE.tap(); setPack(pk.id); }}>
+            <b>{t(`packs.${pk.id}.name`)}</b>
+            <small>{t(`packs.${pk.id}.desc`)}</small>
+          </button>
+        ))}
+      </div>
+      <p className="lab">{t('title.lengthLabel')}</p>
+      <div className="seg">
+        {LENGTHS.map((n) => (
+          <button key={n} aria-pressed={n === len} onClick={() => { SE.tap(); setLen(n); }}>{t('title.length', { n })}</button>
+        ))}
+      </div>
+      <button className="go" disabled={busy} onClick={() => void create()}>{busy ? t('online.busy') : t('online.create')}</button>
+    </div>
+  ) : <StoreCard title={t('online.hostInApp')} />;
+
   return (
     <section id="online">
       <div className="ph">
@@ -80,37 +116,9 @@ export default function Online({ initialCode, packs, onExit }: Props) {
         </label>
         {error && <p className="err" role="alert">{error}</p>}
       </div>
-      {initialCode && joinCard}
-      <div className="card">
-        <h3>{t('online.createTitle')}</h3>
-        <p className="desc">{t('online.createDesc')}</p>
-        <p className="lab">{t('online.ruleLabel')}</p>
-        <div className="packs">
-          {RULES.map(([r, key]) => (
-            <button key={r} className="pk" aria-pressed={r === rule} onClick={() => { SE.tap(); setRule(r); }}>
-              <b>{t(`online.rule${key}`)}</b>
-              <small>{t(`online.rule${key}Desc`)}</small>
-            </button>
-          ))}
-        </div>
-        <p className="lab">{t('title.packLabel')}</p>
-        <div className="packs">
-          {packs.map((pk) => (
-            <button key={pk.id} className="pk" aria-pressed={pk.id === pack} onClick={() => { SE.tap(); setPack(pk.id); }}>
-              <b>{t(`packs.${pk.id}.name`)}</b>
-              <small>{t(`packs.${pk.id}.desc`)}</small>
-            </button>
-          ))}
-        </div>
-        <p className="lab">{t('title.lengthLabel')}</p>
-        <div className="seg">
-          {LENGTHS.map((n) => (
-            <button key={n} aria-pressed={n === len} onClick={() => { SE.tap(); setLen(n); }}>{t('title.length', { n })}</button>
-          ))}
-        </div>
-        <button className="go" disabled={busy} onClick={() => void create()}>{busy ? t('online.busy') : t('online.create')}</button>
-      </div>
-      {!initialCode && joinCard}
+      {(initialCode || !CAN_HOST) && joinCard}
+      {createCard}
+      {!initialCode && CAN_HOST && joinCard}
     </section>
   );
 }

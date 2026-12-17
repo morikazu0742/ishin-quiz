@@ -141,6 +141,7 @@
     "createTitle": "部屋を作る",
     "createDesc": "幹事向け。QRコードでみんなを招待できます",
     "create": "部屋を作る",
+    "hostInApp": "部屋を作れるのはアプリだけです",
     "joinTitle": "部屋に入る",
     "code": "部屋コード",
     "join": "参加する",
