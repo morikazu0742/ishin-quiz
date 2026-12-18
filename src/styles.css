@@ -134,6 +134,20 @@ button.row{background:transparent;border-radius:0;width:100%;text-align:left;fon
 .rank li.me{outline:3px solid var(--a)}
 .opts button{position:relative}
 .opts .cnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:14px}
+.opts .share{display:flex;align-items:center;gap:8px;margin-top:6px}
+.opts .share::before{content:"";height:10px;border-radius:999px;width:calc(var(--w) * .8);min-width:4px;background:currentColor;opacity:.55;transition:width .6s ease-out}
+.opts .share b{font-size:14px}
+.stream .q{font-size:clamp(26px,7.5vw,36px)}
+.stream .opts button{font-size:18px}
+.stream .wait{font-size:18px;font-weight:800}
+.joinstrip{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:8px 12px;margin-bottom:12px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.joinstrip img{width:64px;height:64px;background:#fff;border-radius:8px;padding:3px}
+.joinstrip div{display:grid}
+.joinstrip small{color:var(--mute);font-size:13px}
+.joinstrip b{font-size:28px;font-weight:800;letter-spacing:.12em}
+.bigstat{display:grid;gap:2px;margin:0 0 16px}
+.bigstat small{color:var(--mute)}
+.bigstat b{font-size:clamp(56px,18vw,88px);font-weight:800;line-height:1.1}
 .store{margin:0 0 14px;display:grid;gap:4px}
 .store b{font-size:18px;font-weight:800}
 .store .desc{color:var(--mute);font-size:14px;margin:0 0 8px}

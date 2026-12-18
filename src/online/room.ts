@@ -1,22 +1,26 @@
 import { connectAuthEmulator, getAuth, onAuthStateChanged, signInAnonymously } from 'firebase/auth';
 import {
-  Timestamp, collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, onSnapshot, orderBy, query, runTransaction,
-  serverTimestamp, setDoc, updateDoc, writeBatch, type FieldValue,
+  Timestamp, collection, connectFirestoreEmulator, doc, getCountFromServer, getDoc, getFirestore, onSnapshot, orderBy, query,
+  runTransaction, serverTimestamp, setDoc, updateDoc, where, writeBatch,
 } from 'firebase/firestore';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { firebaseApp } from '../lib/firebase';
 import { shuffle } from '../lib/game';
 import { NATIVE } from '../lib/native';
 
-export const MAX_PLAYERS = 10;
+const MAX_PLAYERS = { star: 10, sync: 10, stream: 50 } as const;
+export const maxPlayers = (rule: Rule) => MAX_PLAYERS[rule];
 export const CODE_LENGTH = 6;
+export const NAME_KEY = 'ishinOnlineName';
 // 読み間違えやすい 0/O, 1/I/L は使わない
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const TTL_MS = 24 * 60 * 60 * 1000;
+// 参加者一覧と回答状況は幹事がまとめて部屋に書く。全員が一覧を直接見ると読み込みが人数の2乗で増えるため
+const SYNC_MS = 2000;
 
 export type Phase = 'lobby' | 'play' | 'reveal' | 'done';
-/** star: 主役の答えをみんなで当てる / sync: 全員が答え、多数派と同じなら得点 */
-export type Rule = 'star' | 'sync';
+/** star: 主役の答えをみんなで当てる / sync: 全員が答え、多数派と同じなら得点 / stream: 主役はずっと幹事（配信者） */
+export type Rule = 'star' | 'sync' | 'stream';
 
 export interface RoomQuestion { q: string; o: string[] }
 
@@ -30,6 +34,9 @@ export interface Room {
   order: string[];
   /** 答え合わせが済んだ問題の全員の答え。reveals[問題番号][uid] */
   reveals: Record<string, Record<string, number>>;
+  members?: Player[];
+  /** 今の問題に答え終わった uid */
+  answered?: string[];
 }
 
 export interface Player { id: string; name: string }
@@ -38,7 +45,7 @@ export interface Player { id: string; name: string }
 export interface Pick { i: number; uid: string }
 
 export class RoomError extends Error {
-  constructor(readonly reason: 'notFound' | 'started' | 'full' | 'unavailable') {
+  constructor(readonly reason: 'notFound' | 'started' | 'full' | 'unavailable', readonly max = 0) {
     super(reason);
   }
 }
@@ -85,7 +92,7 @@ export async function createRoom(name: string, rule: Rule, qs: RoomQuestion[]): 
     const code = newCode();
     try {
       await setDoc(roomRef(code), {
-        host: uid, rule, phase: 'lobby', qs, i: 0, star: '', order: [], reveals: {},
+        host: uid, rule, phase: 'lobby', qs, i: 0, star: '', order: [], reveals: {}, members: [{ id: uid, name }], answered: [],
         createdAt: serverTimestamp(), expireAt: expireAt(),
       } satisfies Room & Record<string, unknown>);
     } catch {
@@ -101,16 +108,23 @@ export async function joinRoom(code: string, name: string) {
   const uid = await signIn();
   const snap = await getDoc(roomRef(code)).catch(() => null);
   if (!snap?.exists()) throw new RoomError('notFound');
-  const players = await getDocs(collection(db(), 'rooms', code, 'players'));
-  const already = players.docs.some((d) => d.id === uid);
-  if (!already && snap.data().phase !== 'lobby') throw new RoomError('started');
-  if (!already && players.size >= MAX_PLAYERS) throw new RoomError('full');
-  if (!already || snap.data().phase === 'lobby') await addPlayer(code, uid, name);
+  const room = snap.data() as Room;
+  const players = collection(db(), 'rooms', code, 'players');
+  const already = (await getDoc(doc(players, uid))).exists();
+  if (already) {
+    if (room.phase === 'lobby') await addPlayer(code, uid, name);
+    return;
+  }
+  // 配信では途中から来るリスナーもいるので、終わるまで入れる
+  if (room.phase !== 'lobby' && !(room.rule === 'stream' && room.phase !== 'done')) throw new RoomError('started');
+  const max = maxPlayers(room.rule);
+  if ((await getCountFromServer(players)).data().count >= max) throw new RoomError('full', max);
+  await addPlayer(code, uid, name);
 }
 
-export async function startGame(code: string, players: Player[]) {
-  const order = shuffle(players.map((p) => p.id));
-  await updateDoc(roomRef(code), { phase: 'play', i: 0, star: order[0], order, reveals: {} });
+export async function startGame(code: string, room: Room, players: Player[]) {
+  const order = room.rule === 'stream' ? [room.host] : shuffle(players.map((p) => p.id));
+  await updateDoc(roomRef(code), { phase: 'play', i: 0, star: order[0], order, reveals: {}, members: players, answered: [] });
 }
 
 export async function submitPick(code: string, i: number, uid: string, k: number) {
@@ -137,8 +151,8 @@ export async function reveal(code: string, i: number, uids: string[]) {
 
 export async function nextQuestion(code: string, room: Room) {
   const i = room.i + 1;
-  const patch: Record<string, string | number | FieldValue> = i < room.qs.length
-    ? { phase: 'play', i, star: room.order[i % room.order.length] }
+  const patch: Partial<Room> = i < room.qs.length
+    ? { phase: 'play', i, star: room.order[i % room.order.length], answered: [] }
     : { phase: 'done' };
   await updateDoc(roomRef(code), patch);
 }
@@ -147,30 +161,85 @@ export interface RoomState {
   uid: string | null;
   room: Room | null | undefined;
   players: Player[];
-  picks: Pick[];
+  /** 今の問題に答え終わった uid */
+  answered: string[];
+  /** 自分の参加記録があるか（まだ読み込み中なら undefined） */
+  joined: boolean | undefined;
 }
 
 export function useRoom(code: string): RoomState {
   const [uid, setUid] = useState<string | null>(null);
   const [room, setRoom] = useState<Room | null>();
-  const [players, setPlayers] = useState<Player[]>([]);
-  const [picks, setPicks] = useState<Pick[]>([]);
+  const [joined, setJoined] = useState<boolean>();
+  const host = !!uid && room?.host === uid;
+  const live = useHostFeed(code, host, room?.i ?? 0);
 
   useEffect(() => onAuthStateChanged(getAuth(firebaseApp()), (u) => setUid(u?.uid ?? null)), []);
 
-  useEffect(() => {
-    const base = roomRef(code);
-    const offs = [
-      onSnapshot(base, (s) => setRoom(s.exists() ? (s.data() as Room) : null), () => setRoom(null)),
-      onSnapshot(query(collection(base, 'players'), orderBy('at')), (s) => {
-        setPlayers(s.docs.map((d) => ({ id: d.id, name: d.data().name as string })));
-      }),
-      onSnapshot(collection(base, 'picks'), (s) => setPicks(s.docs.map((d) => d.data() as Pick))),
-    ];
-    return () => offs.forEach((off) => off());
-  }, [code]);
+  useEffect(() => onSnapshot(roomRef(code), (s) => setRoom(s.exists() ? (s.data() as Room) : null), () => setRoom(null)), [code]);
 
-  return { uid, room, players, picks };
+  useEffect(() => {
+    if (!uid) return;
+    return onSnapshot(doc(db(), 'rooms', code, 'players', uid), (s) => setJoined(s.exists()), () => setJoined(false));
+  }, [code, uid]);
+
+  useHostSync(code, host ? room : undefined, live);
+
+  if (host && live.players) return { uid, room, players: live.players, answered: live.answered, joined };
+  return { uid, room, players: room?.members ?? [], answered: room?.answered ?? [], joined };
+}
+
+interface HostFeed { players: Player[] | null; answered: string[] }
+
+/** 幹事だけが参加者と回答の印を直接見る */
+function useHostFeed(code: string, host: boolean, i: number): HostFeed {
+  const [players, setPlayers] = useState<Player[] | null>(null);
+  const [answered, setAnswered] = useState<{ i: number; uids: string[] }>({ i, uids: [] });
+
+  useEffect(() => {
+    if (!host) return;
+    return onSnapshot(query(collection(roomRef(code), 'players'), orderBy('at')), (s) => {
+      setPlayers(s.docs.map((d) => ({ id: d.id, name: d.data().name as string })));
+    });
+  }, [code, host]);
+
+  useEffect(() => {
+    if (!host) return;
+    return onSnapshot(query(collection(roomRef(code), 'picks'), where('i', '==', i)), (s) => {
+      setAnswered({ i, uids: s.docs.map((d) => d.data().uid as string) });
+    });
+  }, [code, host, i]);
+
+  return { players, answered: answered.i === i ? answered.uids : [] };
+}
+
+/** 幹事が見ている参加者と回答状況を、間引きながら部屋ドキュメントへ写す */
+function useHostSync(code: string, room: Room | null | undefined, live: HostFeed) {
+  const latest = useRef({ room, live });
+  latest.current = { room, live };
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const stale = (r: Room, l: HostFeed) =>
+    !!l.players && (!sameIds(r.members ?? [], l.players) || (r.phase === 'play' && !sameIds(r.answered ?? [], l.answered)));
+
+  useEffect(() => {
+    if (!room || room.phase === 'done' || !stale(room, live) || timer.current) return;
+    timer.current = setTimeout(() => {
+      timer.current = undefined;
+      const { room: r, live: l } = latest.current;
+      if (!r || r.phase === 'done' || !stale(r, l)) return;
+      const patch: Record<string, unknown> = { members: l.players };
+      if (r.phase === 'play') patch.answered = l.answered;
+      void updateDoc(roomRef(code), patch).catch((e) => console.warn('sync', e));
+    }, SYNC_MS);
+  });
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+}
+
+function sameIds(a: (Player | string)[], b: (Player | string)[]) {
+  const id = (x: Player | string) => (typeof x === 'string' ? x : x.id);
+  return a.length === b.length && a.every((x, k) => id(x) === id(b[k]));
 }
 
 export const starOf = (room: Room, i: number) => room.order[i % room.order.length];
@@ -202,7 +271,7 @@ export function standings(room: Room, players: Player[]): Standing[] {
       let hits = 0, read = 0, asked = 0;
       for (const i of Object.keys(room.reveals).map(Number)) {
         if (scored(room, i, player.id)) hits++;
-        if (room.rule !== 'star' || starOf(room, i) !== player.id) continue;
+        if (room.rule === 'sync' || starOf(room, i) !== player.id) continue;
         for (const uid of Object.keys(room.reveals[i])) {
           if (uid === player.id) continue;
           asked++;

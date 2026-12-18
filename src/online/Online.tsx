@@ -6,14 +6,15 @@ import { shuffle } from '../lib/game';
 import { NATIVE } from '../lib/native';
 import { SE } from '../lib/sound';
 import { StoreCard } from './StoreCard';
-import { CODE_LENGTH, MAX_PLAYERS, RoomError, createRoom, joinRoom, normalizeCode, type Rule } from './room';
+import { CODE_LENGTH, NAME_KEY, RoomError, createRoom, joinRoom, normalizeCode, type Rule } from './room';
 import { RoomView } from './RoomView';
 
-const NAME_KEY = 'ishinOnlineName';
 const LENGTHS = [5, 10, 15];
 // 幹事はアプリで広告を見る前提なので、ブラウザは参加専用（開発中は試せるように作成も出す）
 const CAN_HOST = NATIVE || import.meta.env.DEV;
-const RULES: [Rule, string][] = [['star', 'Star'], ['sync', 'Sync']];
+const RULES: [Rule, string][] = [['star', 'Star'], ['sync', 'Sync'], ['stream', 'Stream']];
+// 夫婦向けのパックは大人数だと答えにくいので、だれとでも遊べるパックを先に選んでおく
+const GROUP_PACK = 'party';
 
 interface Props {
   initialCode: string;
@@ -27,7 +28,7 @@ export default function Online({ initialCode, packs, onExit }: Props) {
   const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? '');
   const [code, setCode] = useState(normalizeCode(initialCode));
   const [rule, setRule] = useState<Rule>('star');
-  const [pack, setPack] = useState(packs[0]?.id ?? 'base');
+  const [pack, setPack] = useState(packs.some((p) => p.id === GROUP_PACK) ? GROUP_PACK : (packs[0]?.id ?? 'base'));
   const [len, setLen] = useState(10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -50,7 +51,7 @@ export default function Online({ initialCode, packs, onExit }: Props) {
       SE.start();
     } catch (e) {
       const reason = e instanceof RoomError ? e.reason : 'unavailable';
-      setError(t(`online.err${reason[0].toUpperCase()}${reason.slice(1)}`, { n: MAX_PLAYERS }));
+      setError(t(`online.err${reason[0].toUpperCase()}${reason.slice(1)}`, { n: e instanceof RoomError ? e.max : 0 }));
     } finally {
       setBusy(false);
     }
