@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>以心伝心クイズ / In Sync Quiz / 默契问答</title>
+<meta name="description" content="キャラのホンネや相手の答えを当てる心理ゲーム。ひとりでも、2人でも、みんなでも遊べる。">
+<meta property="og:title" content="以心伝心クイズ">
+<meta property="og:description" content="キャラのホンネや相手の答えを当てる心理ゲーム。ひとりでも、2人でも、みんなでも遊べる。">
+<meta property="og:image" content="https://morikazu0742.github.io/ishin-quiz/img/ja/1.webp">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{--bg:#ffd84d;--ink:#1f1a2e;--mute:#5b5470;--card:#fff;--a:#1fb5a8;--b:#ff5c6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+:lang(zh-Hans) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+:lang(zh-Hant) body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+:lang(en) body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:20px 20px 48px}
+.lang{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.lang a{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700}
+.lang a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.hero{text-align:center;padding:32px 0 24px}
+.hero img{width:120px;height:120px;border-radius:28px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.15;margin:18px 0 8px}
+.tag{font-size:clamp(17px,4vw,21px);color:var(--mute);margin:0 0 22px}
+.play{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;padding:14px 26px;border-radius:18px;text-decoration:none}
+.play[aria-disabled=true]{opacity:.85;cursor:default}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin:8px -20px 0;padding-left:20px;padding-right:20px}
+.shots img{flex:0 0 auto;width:min(62vw,250px);aspect-ratio:1/2;border-radius:22px;scroll-snap-align:center;box-shadow:0 6px 0 rgba(0,0,0,.15);background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.card h2{font-size:21px;margin:0 0 8px}
+.card ul{margin:0;padding-left:1.2em}
+.card li+li{margin-top:4px}
+.card.solo h2{color:#7b4fd0}.card.group h2{color:var(--a)}.card.more h2{color:var(--b)}
+footer{text-align:center;margin-top:36px;font-size:14px;color:var(--mute)}
+footer a{color:var(--ink);font-weight:700}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<nav class="lang" aria-label="Language">
+<a href="#ja" hreflang="ja" data-l="ja">日本語</a><a href="#en" hreflang="en" data-l="en">English</a><a href="#zh-Hans" hreflang="zh-Hans" data-l="zh-Hans">简体中文</a><a href="#zh-Hant" hreflang="zh-Hant" data-l="zh-Hant">繁體中文</a>
+</nav>
+
+<header class="hero">
+<img src="img/icon.png" alt="" width="112" height="112">
+<h1 data-t="name">以心伝心クイズ</h1>
+<p class="tag" data-t="tag">キャラのホンネや相手の答えを当てる心理ゲーム。<br>ひとりでも、2人でも、みんなでも遊べる。</p>
+<a class="play" aria-disabled="true" data-t="play">Google Play で近日公開</a>
+</header>
+
+<div class="shots" id="shots" role="list"></div>
+
+<section class="cards">
+<div class="card solo"><h2 data-t="soloH">ひとりで遊ぶ「ホンネはどれ？」</h2><ul data-t="soloL">
+<li>会社員、学生、お年寄り、ご当地キャラなど、個性豊かなキャラの答えを当てよう</li>
+<li>ヒントは3つ。でも1つはタテマエ（ウソ）。10秒以内に見抜こう</li>
+<li>答え合わせでは、キャラが理由を教えてくれる</li>
+<li>スコアに応じて宝箱からお宝をゲット。全88種をコンプリートしよう</li></ul></div>
+<div class="card group"><h2 data-t="groupH">みんなで遊ぶ</h2><ul data-t="groupL">
+<li>1台で：スマホを回して2人で遊ぶ。最後に2人の以心伝心度を発表</li>
+<li>オンライン部屋（お試し版）：アプリで部屋を作ると、友だちはブラウザから参加できる（最大10人）</li></ul></div>
+<div class="card more"><h2 data-t="moreH">特長</h2><ul data-t="moreL">
+<li>登録なし、すぐに遊べる</li>
+<li>ドット絵のキャラとレトロゲーム風のBGM</li>
+<li>「ひとりで遊ぶ」と「1台で」は通信なしでもOK（広告を除く）</li>
+<li>日本語・英語・中国語に対応</li></ul></div>
+</section>
+
+<footer>
+<p><a href="privacy.html" id="privacy" data-t="privacy">プライバシーポリシー</a></p>
+<p><span data-t="contact">お問い合わせ</span>：<a href="mailto:morifantasy.lab@gmail.com">morifantasy.lab@gmail.com</a></p>
+<p data-t="ads">※ 本アプリは広告を表示します。</p>
+</footer>
+</main>
+<script>
+const T={
+ en:{name:'In Sync Quiz',tag:'Guess what quirky characters and friends really think.<br>Play solo, as a pair, or with a group.',play:'Coming soon to Google Play',
+  soloH:'Play solo: "What\'s Their Real Answer?"',soloL:['Guess the answers of quirky characters: office workers, students, seniors, local heroes and more','You get 3 hints, but one of them is a lie. Figure it out within 10 seconds','After each answer, the character tells you why','Earn treasure chests based on your score and collect all 88 treasures'],
+  groupH:'Play together',groupL:['One phone: pass it back and forth and see how in sync the two of you are','Online room (trial): create a room in the app and friends join from their browser (up to 10 players)'],
+  moreH:'Features',moreL:['No sign-up. Start playing right away','Pixel-art characters and retro game-style music','Solo and one-phone modes work offline (except ads)','Available in Japanese, English and Chinese'],
+  privacy:'Privacy policy',contact:'Contact',ads:'This app contains ads.'},
+ 'zh-Hans':{name:'默契问答',tag:'猜猜角色和对方的真心话！<br>一个人、两个人或大家一起都能玩的心理游戏。',play:'即将在 Google Play 推出',
+  soloH:'一个人玩「真心话是哪个？」',soloL:['猜猜上班族、学生、长辈、地方特色角色等个性十足的角色会怎么回答','提示有3个，但其中1个是场面话（假的）。在10秒内看穿它吧','揭晓答案时，角色会告诉你理由','根据分数从宝箱中获得宝物，集齐全部88种吧'],
+  groupH:'大家一起玩',groupL:['一部手机：两人轮流传手机来玩，最后公布两人的默契度','在线房间（试用版）：在应用中创建房间，朋友用浏览器就能加入（最多10人）'],
+  moreH:'特点',moreL:['无需注册，马上就能玩','像素风角色和复古游戏风格的音乐','「一个人玩」和「一部手机」没有网络也能玩（广告除外）','支持日语、英语、中文'],
+  privacy:'隐私政策',contact:'联系我们',ads:'※ 本应用会显示广告。'},
+ 'zh-Hant':{name:'默契問答',tag:'猜猜角色和對方的真心話！<br>一個人、兩個人或大家一起都能玩的心理遊戲。',play:'即將在 Google Play 推出',
+  soloH:'一個人玩「真心話是哪個？」',soloL:['猜猜上班族、學生、長輩、地方特色角色等個性十足的角色會怎麼回答','提示有3個，但其中1個是場面話（假的）。在10秒內看穿它吧','揭曉答案時，角色會告訴你理由','依分數從寶箱中獲得寶物，集齊全部88種吧'],
+  groupH:'大家一起玩',groupL:['一支手機：兩人輪流傳手機來玩，最後公布兩人的默契度','線上房間（試用版）：在應用程式中建立房間，朋友用瀏覽器就能加入（最多10人）'],
+  moreH:'特色',moreL:['不需註冊，馬上就能玩','像素風角色和復古遊戲風格的音樂','「一個人玩」和「一支手機」沒有網路也能玩（廣告除外）','支援日語、英語、中文'],
+  privacy:'隱私權政策',contact:'聯絡我們',ads:'※ 本應用程式會顯示廣告。'}};
+const LANGS=['ja','en','zh-Hans','zh-Hant'];
+const ja={};document.querySelectorAll('[data-t]').forEach(e=>{ja[e.dataset.t]=e.tagName==='UL'?[...e.children].map(li=>li.textContent):e.innerHTML});T.ja=ja;
+function pick(){
+  const h=location.hash.slice(1);if(LANGS.includes(h))return h;
+  for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']).map(x=>String(x).toLowerCase())){
+    if(l.startsWith('ja'))return 'ja';
+    if(l.startsWith('zh'))return /hant|-tw|-hk|-mo/.test(l)?'zh-Hant':'zh-Hans';
+    if(l.startsWith('en'))return 'en';}
+  return 'en';
+}
+function apply(){
+  const l=pick(),t=T[l];document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];
+    if(Array.isArray(v)){e.replaceChildren(...v.map(s=>{const li=document.createElement('li');li.textContent=s;return li}))}else e.innerHTML=v});
+  document.title=t.name+(l==='ja'?'':' / 以心伝心クイズ');
+  document.getElementById('privacy').href='privacy.html#'+l;
+  document.querySelectorAll('.lang a').forEach(a=>a.setAttribute('aria-current',a.dataset.l===l));
+  document.getElementById('shots').replaceChildren(...[1,2,3,4,5,6].map(i=>{const im=document.createElement('img');im.src=`img/${l}/${i}.webp`;im.alt='';im.loading='lazy';im.setAttribute('role','listitem');return im}));
+}
+addEventListener('hashchange',apply);apply();
+</script>
+</body>
+</html>
