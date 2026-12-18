@@ -4,6 +4,7 @@ import { playBgm } from '../lib/bgm';
 import { SE } from '../lib/sound';
 import { CardBack, CardFace, Tilt } from './CardFace';
 import type { Pull } from './cards';
+import { ShareButton, type ShareInfo } from './ShareButton';
 
 type Phase = 'pack' | 'torn' | 'ready' | 'charge' | 'flipped';
 
@@ -17,13 +18,14 @@ const SPARKS = 12;
 interface Props {
   pull: Pull;
   pct: number;
+  share?: ShareInfo;
   /** 2回目以降は開封済みの状態から見せる */
   opened?: boolean;
   onClose: () => void;
   onAlbum?: () => void;
 }
 
-export function CardPack({ pull, pct, opened, onClose, onAlbum }: Props) {
+export function CardPack({ pull, pct, share, opened, onClose, onAlbum }: Props) {
   const { t } = useTranslation('cards');
   const [phase, setPhase] = useState<Phase>(opened ? 'flipped' : 'pack');
   const [tear, setTear] = useState(0);
@@ -108,6 +110,7 @@ export function CardPack({ pull, pct, opened, onClose, onAlbum }: Props) {
           <>
             {pull.isNew && <p className="newtag">{t('new')}</p>}
             <div className="cp-btns">
+              {share && <ShareButton cardId={pull.id} {...share} />}
               {onAlbum && <button className="go" onClick={() => { SE.tap(); onAlbum(); }}>{t('toAlbum')}</button>}
               <button className="sub2" onClick={() => { SE.tap(); onClose(); }}>{t('close')}</button>
             </div>
