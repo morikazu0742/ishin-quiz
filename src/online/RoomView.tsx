@@ -386,7 +386,7 @@ function Final({ room, host, uid, players, names, onExit }: FinalProps) {
           </ul>
         </>
       )}
-      {mine && <CardReward pct={pct} />}
+      {mine && <CardReward pct={pct} who={mine.player.name} />}
       {!NATIVE && <StoreCard title={t('online.storeTitle')} />}
       <button className="go" onClick={onExit}>{t('online.exit')}</button>
     </section>

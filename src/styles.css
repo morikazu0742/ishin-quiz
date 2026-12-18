@@ -462,3 +462,8 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .mini .dup{position:absolute;top:2px;right:5px;font-style:normal;font-size:10px;font-weight:800}
 .mini.fresh::after{content:"NEW!";position:absolute;top:-9px;right:-4px;background:#ff4d6a;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
 .mode.album{background:linear-gradient(115deg,#7b55c7,#a687e8);color:#fff}
+.sharebtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 16px;background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.sharebtn i{font-style:normal}
+.sharebtn:disabled{opacity:.6}
+.cpack .sharebtn{margin:0 0 4px;background:#fff;color:#1f1a2e;border-color:#fff;box-shadow:0 4px 0 #b79cf0}
+.sharefail{margin:-8px 0 12px;font-size:13px;color:var(--b);text-align:center}

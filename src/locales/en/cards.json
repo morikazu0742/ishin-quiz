@@ -15,6 +15,14 @@
   "rateLine": "In sync {{pct}}%",
   "back": "Back",
   "tiers": ["Mismatch", "Meeting Halfway", "Good Buddies", "Wavelength", "Perfect Sync"],
+  "share": {
+    "btn": "Share result",
+    "busy": "Making image…",
+    "failed": "Couldn't share. Please try again.",
+    "rate": "In sync",
+    "footer": "Play In Sync Quiz on your phone",
+    "text": "We got {{pct}}% in sync on In Sync Quiz and pulled the \"{{card}}\" card! #InSyncQuiz {{url}}"
+  },
   "cards": {
     "arrows": ["Opposite Arrows", "Different directions. That's why talking is fun."],
     "umbrellas": ["Two Umbrellas", "Same rain, different umbrellas."],

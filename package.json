@@ -1,6 +1,6 @@
 {
   "name": "ishin-quiz",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "private": true,
   "type": "module",
   "description": "夫婦の以心伝心クイズ（React + Capacitor版）",
@@ -21,6 +21,8 @@
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.1.0",
     "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3",
     "firebase": "^13.5.1",
     "i18next": "^27.2.13",
     "react": "^19.2.0",
