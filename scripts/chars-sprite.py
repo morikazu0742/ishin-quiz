@@ -231,10 +231,15 @@ def outfit(f, s, top, cx):
                     T(dx, i, ramp, 1 if dx < 0 else 2)
     if kind == 'suit':
         vee('white', 6)
+        for dx, dy in ((-5, 2), (-4, 2), (-5, 3)):
+            T(dx, dy, 'white', 0)
         for i, (a, b) in enumerate([(0, 0), (-1, 1), (-1, 1), (-1, 1), (0, 0), (-1, 1), (-1, 1), (0, 0)]):
             for dx in range(a, b + 1):
                 T(dx, i, 'red', 1 if dx <= 0 else 2)
         T(0, 9, s['body'], 3)
+        T(-1, 5, 'gold', 0)
+        T(0, 5, 'gold', 1)
+        T(1, 5, 'gold', 2)
     elif kind == 'blazer':
         vee('white', 7, 3)
         for dx in (-4, -3):
@@ -560,7 +565,7 @@ POSES = [
 
 # 行の並びは src/solo/chars.ts の CHARS と同じにする
 CHARS = {
-    'oji': dict(hair=('sides', 'gray'), eyes='glasses', beard=('mustache', 'gray'), brow='gray2', top='suit', body='suit'),
+    'oji': dict(hair=('sides', 'gray'), eyes='glasses', beard=('mustache', 'gray'), brow='gray2', top='suit', body='char', legs='black', shoe='black'),
     'eng': dict(hair=('short', 'black'), eyes='glasses', top='hoodie', body='hood', legs='denim', mouth='line'),
     'ol': dict(hair=('bob', 'brown'), top='blazer', body='navy', skirt='skirt', lash=True, mouth='lips', shoe='black'),
     'jk': dict(hair=('long', 'choco'), hat='bow', top='sailor', body='white', sleeve='white', skirt='skirt', lash=True, shoe='shoe'),

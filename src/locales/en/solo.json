@@ -57,8 +57,8 @@
   "memoLocked": "Haven't found this one yet. Where could it be?",
   "chars": {
     "oji": {
-      "name": "Mr. Tanaka",
-      "profile": "52, office manager",
+      "name": "President Tanaka",
+      "profile": "52, company president",
       "hit": "Oh ho, you get me!",
       "miss": "Hmm, not quite, kid.",
       "ready": "Think you can read my mind? Let's see."
@@ -303,7 +303,7 @@
     "golf": "Sunday mornings are for this. Don't ask about my score.",
     "cardcase": "A business card is your face. Bent corner? Replace it.",
     "coffee": "One can at 3 p.m. keeps me going till evening.",
-    "medicine": "I take one before every meeting. Managers suffer too.",
+    "medicine": "I take one before every meeting. Presidents suffer too.",
     "fan": "My summer sales-round partner. Old school, but it works.",
     "familyphoto": "My daughter wrote \"Go, Dad!\" on this one.",
     "trophy": "My one and only #1. It's still on my desk.",
