@@ -5,7 +5,7 @@ import { shuffle } from '../lib/game';
 import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
-import { ANSWERS, CHARS, CHAR_COLORS, type CharId, type SoloQuestion } from './chars';
+import { ANSWERS, CHARS, CHAR_COLORS, HARD, LOCKED, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloBestByChar';
 const CHAR_KEY = 'ishinSoloChar';
@@ -13,9 +13,10 @@ const READY_MS = 2600;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 
-function AdAsk({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
+function AdAsk({ lockedChar, onDone, onCancel }: { lockedChar?: CharId; onDone: () => void; onCancel: () => void }) {
   const { t } = useTranslation('solo');
-  const [text, setText] = useState(t('adText'));
+  const name = lockedChar && t(`chars.${lockedChar}.name`);
+  const [text, setText] = useState(name ? t('adTextLock', { name }) : t('adText'));
   const [busy, setBusy] = useState(false);
 
   const play = async () => {
@@ -40,7 +41,7 @@ function AdAsk({ onDone, onCancel }: { onDone: () => void; onCancel: () => void 
   return (
     <div id="modal" role="dialog" aria-modal="true" aria-labelledby="adT">
       <div className="card">
-        <h2 id="adT">{t('adTitle')}</h2>
+        <h2 id="adT">{name ? t('adTitleLock', { name }) : t('adTitle')}</h2>
         <p>{text}</p>
         <button className="go" autoFocus disabled={busy} onClick={() => void play()}>{t('adPlay')}</button>
         {!busy && <button className="sub2" onClick={() => { SE.tap(); onCancel(); }}>{t('adCancel')}</button>}
@@ -102,12 +103,13 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
   const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
   const go = useCallback(() => setReady(false), []);
-  // 1回目は無料。2回目以降は始める前に広告をお願いする
+  const locked = char !== null && LOCKED.includes(char);
+  // 1回目は無料。2回目以降と広告キャラは始める前に広告をお願いする
   const start = () => {
-    if (ASK_AD && played.current > 0) { SE.tap(); setAsking(true); }
+    if (ASK_AD && (played.current > 0 || locked)) { SE.tap(); setAsking(true); }
     else begin();
   };
-  const adAsk = asking && <AdAsk onDone={begin} onCancel={() => setAsking(false)} />;
+  const adAsk = asking && <AdAsk lockedChar={locked ? char : undefined} onDone={begin} onCancel={() => setAsking(false)} />;
   const quit = () => { SE.tap(); setRounds(null); };
 
   if (!rounds || !char) {
@@ -132,6 +134,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
                 <Avatar id={c} size={56} />
                 <b>{name(c)}</b>
                 <small>{t(`chars.${c}.profile`)}</small>
+                {(HARD.includes(c) || (ASK_AD && LOCKED.includes(c))) && (
+                  <span className="tags">
+                    {HARD.includes(c) && <i className="tag hard">{t('hard')}</i>}
+                    {ASK_AD && LOCKED.includes(c) && <i className="tag ad">{t('locked')}</i>}
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -173,9 +181,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             );
           })}
         </ul>
-        <button className="go" onClick={start}>{t('again')}</button>
-        <button className="sub2" onClick={quit}>{t('toCast')}</button>
-        {adAsk}
+        <button className="go" onClick={quit}>{t('again')}</button>
       </section>
     );
   }

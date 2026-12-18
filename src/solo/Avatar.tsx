@@ -35,6 +35,25 @@ const features: Record<CharId, ReactElement> = {
       <circle cx="50" cy="18" r="4" fill="#fff" />
     </>
   ),
+  rei: (
+    <>
+      <path d="M24 48 Q22 30 34 26 L30 44Z M76 48 Q78 30 66 26 L70 44Z" fill="#2b2b33" />
+      <path d="M20 40 Q22 14 50 14 Q78 14 80 40Z" fill="#8a6a45" />
+      <path d="M30 22 L70 22 M26 31 L74 31 M40 15 L38 40 M60 15 L62 40" stroke="#6b4f30" strokeWidth="2" />
+      <path d="M16 40 H84 Q82 46 72 46 H28 Q18 46 16 40Z" fill="#6b4f30" />
+      <path d="M33 48 L45 46 M55 46 L67 48" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+    </>
+  ),
+  luna: (
+    <>
+      <path d="M20 60 Q16 18 50 16 Q84 18 80 60 Q80 86 72 92 L68 50 Q50 40 32 50 L28 92 Q20 86 20 60Z" fill="#3a2f6b" />
+      <path d="M26 40 Q50 28 74 40" stroke="#f5c542" strokeWidth="3" fill="none" />
+      <circle cx="50" cy="33" r="5" fill="#f5c542" />
+      <circle cx="23" cy="66" r="4" fill="none" stroke="#f5c542" strokeWidth="2.5" />
+      <circle cx="77" cy="66" r="4" fill="none" stroke="#f5c542" strokeWidth="2.5" />
+      <path d="M35 49 Q39 46 43 49 M57 49 Q61 46 65 49" stroke={INK} strokeWidth="2" fill="none" strokeLinecap="round" />
+    </>
+  ),
 };
 
 const smiles: Record<CharId, string> = {
@@ -42,6 +61,8 @@ const smiles: Record<CharId, string> = {
   jk: 'M41 70 Q50 79 59 70',
   baa: 'M41 70 Q50 78 59 70',
   kid: 'M39 68 Q50 82 61 68Z',
+  rei: 'M43 72 Q52 75 58 70',
+  luna: 'M43 70 Q50 75 57 70',
 };
 
 function Head({ id }: { id: CharId }) {
@@ -104,6 +125,23 @@ const bodies: Record<CharId, ReactElement> = {
       <rect x="35" y="112" width="30" height="18" rx="5" fill="#2b6cb0" />
       <rect x="32" y="84" width="36" height="32" rx="11" fill="#f39c32" />
       <text x="50" y="106" textAnchor="middle" fontSize="14" fontWeight="800" fill="#fff">1</text>
+    </>
+  ),
+  rei: (
+    <>
+      <rect x="40" y="124" width="8" height="20" rx="3" fill="#3b3b44" />
+      <rect x="52" y="124" width="8" height="20" rx="3" fill="#3b3b44" />
+      <path d="M30 96 Q30 84 42 84 H58 Q70 84 70 96 L72 130 H28Z" fill="#c9a66b" />
+      <path d="M42 84 L50 98 L58 84 M50 98 V130" stroke="#8a6a45" strokeWidth="2.5" fill="none" />
+      <rect x="29" y="110" width="42" height="5" fill="#8a6a45" />
+      <circle cx="44" cy="104" r="2" fill="#6b4f30" /><circle cx="44" cy="122" r="2" fill="#6b4f30" />
+    </>
+  ),
+  luna: (
+    <>
+      <path d="M32 90 Q32 84 42 84 H58 Q68 84 68 90 L76 144 H24Z" fill="#3a2f6b" />
+      <path d="M58 104 a10 10 0 1 0 0 16 a8 8 0 1 1 0 -16Z" fill="#f5c542" />
+      <circle cx="40" cy="128" r="2" fill="#f5c542" /><circle cx="46" cy="100" r="1.6" fill="#f5c542" />
     </>
   ),
 };

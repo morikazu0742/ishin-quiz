@@ -148,6 +148,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .cast:has([aria-checked=true]) button[aria-checked=false]{opacity:.6}
 .cast button[aria-checked=true]{background:var(--card);box-shadow:0 4px 0 rgb(0 0 0 / .12)}
 .go:disabled{opacity:.4;cursor:default}
+.cast .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
+.cast .tag{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;color:#fff;background:var(--b)}
+.cast .tag.ad{background:var(--a)}
 .cast b{font-weight:800;margin-top:4px}.cast small{color:var(--mute);font-size:13px}
 .speaker{display:flex;align-items:center;gap:12px}
 .speaker b{display:block;font-size:18px;font-weight:800}.speaker small{color:var(--mute);font-size:13px}
