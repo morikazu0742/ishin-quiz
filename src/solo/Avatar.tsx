@@ -1,38 +1,41 @@
-import { useId } from 'react';
-import { CHAR_COLORS, type CharId } from './chars';
-import { SpritePaths } from './Pixel';
-import { CHAR_SPRITES, HEAD_ROWS } from './sprites';
+import type { CSSProperties } from 'react';
+import sheet from '../assets/chars.png';
+import { CHAR_COLORS, CHARS, type CharId } from './chars';
 
-const W = 20;
-const H = 24;
+/** chars.png（scripts/chars-sprite.py で作る）: 1行 = 1キャラ、1コマ 40×48 */
+const CELL_W = 40;
+const CELL_H = 48;
+const COLS = 19;
+
+/** 頭のまわり 30×30 を丸く切り抜く */
+const HEAD = { x: 5, y: 2, size: 30 };
+
+const row = (id: CharId) => CHARS.indexOf(id);
 
 export function Avatar({ id, label, size = 72 }: { id: CharId; label?: string; size?: number }) {
-  const clip = useId();
-  return (
-    <svg className="avatar" width={size} height={size} viewBox="-1 -3 22 22" shapeRendering="crispEdges" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
-      <clipPath id={clip}><circle cx="10" cy="8" r="11" /></clipPath>
-      <circle cx="10" cy="8" r="11" fill={CHAR_COLORS[id]} shapeRendering="geometricPrecision" />
-      <g clipPath={`url(#${clip})`}>
-        <SpritePaths sprite={CHAR_SPRITES[id]} to={HEAD_ROWS + 4} />
-      </g>
-    </svg>
-  );
+  const k = size / HEAD.size;
+  const style: CSSProperties = {
+    width: size,
+    height: size,
+    backgroundColor: CHAR_COLORS[id],
+    backgroundImage: `url(${sheet})`,
+    backgroundSize: `${COLS * CELL_W * k}px ${CHARS.length * CELL_H * k}px`,
+    backgroundPosition: `${-HEAD.x * k}px ${-(row(id) * CELL_H + HEAD.y) * k}px`,
+  };
+  return <span className="avatar" style={style} role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label} />;
 }
 
-export type Mood = 'idle' | 'hit' | 'miss' | 'wave';
+export type Mood = 'idle' | 'hit' | 'miss' | 'wave' | 'hold';
 
-/** ドット絵の全身。mood で動きが変わる（CSS の .chibi.*） */
+/** ドット絵の全身。mood ごとのコマ送りは CSS の .chibi.* */
 export function Chibi({ id, label, mood = 'idle' }: { id: CharId; label?: string; mood?: Mood }) {
-  const sprite = CHAR_SPRITES[id];
   return (
-    <svg className={`chibi ${mood}`} viewBox={`-2 -2 ${W + 4} ${H + 3}`} shapeRendering="crispEdges" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
-      <ellipse className="shadow" cx={W / 2} cy={H + 0.3} rx="7" ry="1" fill="rgba(0,0,0,.15)" shapeRendering="geometricPrecision" />
-      <g className="body">
-        <SpritePaths sprite={sprite} from={HEAD_ROWS} />
-        <g className="head">
-          <SpritePaths sprite={sprite} to={HEAD_ROWS} />
-        </g>
-      </g>
-    </svg>
+    <span
+      className={`chibi ${mood}`}
+      style={{ '--sheet': `url(${sheet})`, '--row': row(id) } as CSSProperties}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={!label}
+    />
   );
 }

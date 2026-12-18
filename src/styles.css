@@ -155,7 +155,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 
 #solo .card{margin-bottom:14px}
 #solo .desc{color:var(--mute);font-size:15px;margin:0 0 14px}
-.avatar{flex:none;display:block}
+.avatar{flex:none;display:block;border-radius:50%;background-repeat:no-repeat;image-rendering:pixelated}
 .startbtn{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px rgb(0 0 0 / .3)}
 .startbtn:disabled{opacity:1;background:color-mix(in srgb,var(--ink) 45%,var(--bg))}
 .cast{margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -201,37 +201,23 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .verdict.ok{color:var(--a)}.verdict.ng{color:var(--b)}
 .answer{font-size:17px;margin:0 0 8px}.answer b{font-weight:800}
 .reveal{display:flex;align-items:flex-end;gap:10px;margin:4px 0 16px}
-.chibi{flex:none;width:96px;height:108px;overflow:visible;animation:hop .5s ease-out}
-.chibi g,.chibi circle,.chibi ellipse{transform-box:fill-box;transform-origin:50% 100%}
-.chibi .eyes{transform-origin:50% 50%;animation:blink 3.6s infinite}
-.chibi .head{transform-origin:50% 90%}
-.chibi .arm{transform-origin:50% 50%}
-.chibi.idle .body{animation:bob 1.4s ease-in-out infinite}
-.chibi.idle .head{animation:tilt 2.8s ease-in-out infinite}
-.chibi.idle .shadow{animation:shade 1.4s ease-in-out infinite}
-.chibi.hit .body{animation:jump .55s ease-out 2}
-.chibi.hit .arm{animation:cheer .55s ease-out 2}
-.chibi.hit .arm.l{--x:-6px}.chibi.hit .arm.r{--x:6px}
-.chibi.miss .head{animation:shake .5s ease-in-out 2}
-.chibi.miss .body{animation:slump .8s ease-out forwards}
-.chibi.wave .body{animation:bob 1.4s ease-in-out infinite}
-.chibi.wave .arm.r{animation:wave .5s ease-in-out infinite alternate}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes bob{50%{transform:translateY(-4px) scaleY(1.02)}}
-@keyframes shade{50%{transform:scaleX(.85)}}
-@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@keyframes jump{0%{transform:none}25%{transform:scaleY(.9)}55%{transform:translateY(-22px)}100%{transform:none}}
-@keyframes cheer{55%{transform:translate(var(--x),-30px)}}
-@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
-@keyframes slump{to{transform:translateY(3px) scaleY(.96)}}
-@keyframes wave{from{transform:translate(4px,-30px)}to{transform:translate(12px,-38px)}}
+.chibi{flex:none;display:block;width:120px;height:144px;image-rendering:pixelated;background:var(--sheet) 0 calc(var(--row) * 100% / 15)/1900% 1600% no-repeat,radial-gradient(closest-side,rgb(0 0 0 / .15) 96%,transparent) 50% 93.5%/40% 5% no-repeat;animation:hop .5s ease-out}
+.chibi.idle{animation:hop .5s ease-out,chibiIdle 1.94s step-end infinite}
+.chibi.hit{animation:hop .5s ease-out,chibiJoy 0.56s step-end 3,chibiIdle 1.94s step-end 1.68s infinite}
+.chibi.miss{animation:hop .5s ease-out,chibiSad 1.52s step-end infinite}
+.chibi.wave{animation:hop .5s ease-out,chibiWave 0.72s step-end infinite}
+.chibi.hold{background-position-x:100%,50%}
+@keyframes chibiIdle{0%{background-position-x:0%,50%}20.6%{background-position-x:5.556%,50%}41.2%{background-position-x:11.111%,50%}56.7%{background-position-x:16.667%,50%}63.9%{background-position-x:22.222%,50%}79.4%{background-position-x:27.778%,50%}}
+@keyframes chibiJoy{0%{background-position-x:33.333%,50%}25%{background-position-x:38.889%,50%}50%{background-position-x:44.444%,50%}75%{background-position-x:50%,50%}}
+@keyframes chibiSad{0%{background-position-x:55.556%,50%}25%{background-position-x:61.111%,50%}50%{background-position-x:66.667%,50%}75%{background-position-x:72.222%,50%}}
+@keyframes chibiWave{0%{background-position-x:77.778%,50%}25%{background-position-x:83.333%,50%}50%{background-position-x:88.889%,50%}75%{background-position-x:94.444%,50%}}
 .ready{min-height:calc(100vh - 40px);display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;cursor:pointer}
 .ready .lbl{margin:0;color:var(--mute);font-weight:800;animation:pop .4s ease-out}
 .ready h2{margin:0 0 8px;font-size:30px;animation:pop .4s .1s ease-out backwards}
 .ready .bubble{margin:6px 0 18px;max-width:280px;text-wrap:balance;animation:pop .35s .55s ease-out backwards}
 .ready .bubble::before{left:calc(50% - 11px);top:auto;bottom:-14px;border:11px solid transparent;border-top:14px solid;border-top-color:inherit;border-bottom:0}
 .ready .bubble::after{left:calc(50% - 7px);top:auto;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--card);border-bottom:0}
-.ready .chibi{width:150px;height:169px}
+.ready .chibi{width:160px;height:192px}
 .ready small{color:var(--mute);margin-top:14px;animation:pop .3s 1.4s ease-out backwards}
 .bubble.side{flex:1;margin:0 0 40px;font-size:16px}
 .bubble.side::before{left:-14px;top:auto;bottom:18px;border:9px solid transparent;border-right:14px solid;border-right-color:inherit;border-left:0}
@@ -315,7 +301,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .cell .pick{display:grid;justify-items:center;gap:2px;width:100%;min-height:0;padding:0;background:none;border-radius:8px;color:inherit;font:inherit}
 .cell.on{outline:3px solid #7b55c7;outline-offset:2px}
 #zukan .talk{display:flex;align-items:flex-end;gap:8px;margin:0 0 14px}
-#zukan .talk .chibi{width:72px;height:81px}
+#zukan .talk .chibi{width:80px;height:96px}
 #zukan .talk .bubble{margin:0 0 22px;font-size:15px;min-height:3.4em;display:flex;align-items:center}
 .cell .trade{font-size:10px;padding:3px 6px;border-radius:999px;background:#7b55c7;color:#fff;font-weight:800;min-height:0}
 .cell .trade:disabled{background:#cfc8e6}
@@ -353,8 +339,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 @keyframes chestAside{0%{transform:scale(1.15,.8)}40%{transform:scale(.95,1.05)}100%{transform:translateX(-84px) scale(.62);opacity:.85}}
 .chest .hero-get{position:absolute;z-index:3;left:50%;bottom:0;width:150px;margin-left:-60px;display:grid;justify-items:center;animation:heroIn .45s cubic-bezier(.3,1.5,.5,1) .15s both}
 @keyframes heroIn{from{transform:translateY(60px) scale(.6);opacity:0}}
-.chest .hero-get .chibi{width:120px;height:135px;animation:none}
-.chest .hero-get .chibi .body{animation:none}
+.chest .hero-get .chibi{width:120px;height:144px;animation:none}
 .chest .prize{position:relative;width:96px;height:96px;margin-bottom:-6px;animation:lift .7s cubic-bezier(.2,1.4,.4,1) .45s both,float 2.4s ease-in-out 1.2s infinite;filter:drop-shadow(0 0 10px var(--glow))}
 .chest .prize svg{display:block}
 @keyframes lift{0%{transform:translateY(90px) scale(.3);opacity:0}40%{opacity:1}}
