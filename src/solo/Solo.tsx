@@ -5,6 +5,7 @@ import { shuffle } from '../lib/game';
 import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
+import { ScoreRoll } from './ScoreRoll';
 import { ANSWERS, CHARS, CHAR_COLORS, HARD, LOCKED, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloScoreByChar';
@@ -193,7 +194,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     return (
       <section id="res">
         <p className="lbl">{t('resultLabel')}</p>
-        <p className="pct">{score}<small>{t('unit')}</small></p>
+        <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
         <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
         <div className="reveal">
@@ -229,7 +230,6 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     setDone(true);
     window.scrollTo(0, 0);
     played.current++;
-    SE.fan((hits / rounds.length) * 100);
     if (score > (best[char] ?? 0)) {
       const b = { ...best, [char]: score };
       localStorage.setItem(BEST_KEY, JSON.stringify(b));

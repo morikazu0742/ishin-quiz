@@ -159,6 +159,13 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .verdict .pts{margin-left:10px;font-size:18px;color:var(--ink)}
 .verdict .combo{display:inline-block;margin-left:10px;font-size:15px;color:#fff;background:var(--b);border-radius:999px;padding:2px 10px;vertical-align:middle;animation:pop .3s ease-out}
 #res .pct small{font-size:.3em;margin-left:.1em}
+.roll span{display:inline-block;min-width:.6em;text-align:center;font-variant-numeric:tabular-nums}
+.roll .spin{opacity:.45;filter:blur(1px)}
+.roll .fix{animation:don .3s ease-out}
+.roll small{opacity:0}.roll.landed small{opacity:1;animation:don .3s ease-out}
+@keyframes don{0%{transform:scale(1.6) translateY(-10px)}60%{transform:scale(.92)}100%{transform:none}}
+#res .roll~*{transition:opacity .4s}
+#res .roll:not(.landed)~*{opacity:0;pointer-events:none}
 #res .sum{margin:6px 0 0;font-weight:800;color:var(--mute)}
 .cast b{font-weight:800;margin-top:4px}.cast small{color:var(--mute);font-size:13px}
 .speaker{display:flex;align-items:center;gap:12px}
