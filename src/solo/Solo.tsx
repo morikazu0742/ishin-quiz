@@ -173,7 +173,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const quit = () => { SE.tap(); setRounds(null); };
 
   if (zukan) {
-    return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => setZukan(null)} />;
+    return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => { setZukan(null); setRounds(null); }} />;
   }
 
   if (!rounds || !char) {
