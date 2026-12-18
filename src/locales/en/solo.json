@@ -1,8 +1,8 @@
 {
   "title": "What's Their Real Answer?",
   "back": "Back",
-  "intro": "Pick a character. They'll secretly choose an answer in their head. Use what they say in the speech bubble to guess what they chose.",
-  "start": "Guess {{name}}'s real answers: {{n}} questions",
+  "intro": "Pick one and guess their real answers!",
+  "start": "Guess {{name}}'s answers ({{n}} Qs)",
   "pick": "Pick a character",
   "tapToStart": "Tap to start",
   "best": "Best: {{n}} / {{total}}",
