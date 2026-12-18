@@ -296,6 +296,11 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .cell.fresh svg{animation:reveal 1s steps(8) both}
 .cell.fresh::after{content:"NEW!";position:absolute;top:-8px;right:-4px;background:#ff4d6a;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px;animation:pop .3s 1s ease-out both}
 @keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.cell .pick{display:grid;justify-items:center;gap:2px;width:100%;min-height:0;padding:0;background:none;border-radius:8px;color:inherit;font:inherit}
+.cell.on{outline:3px solid #7b55c7;outline-offset:2px}
+#zukan .talk{display:flex;align-items:flex-end;gap:8px;margin:0 0 14px}
+#zukan .talk .chibi{width:72px;height:81px}
+#zukan .talk .bubble{margin:0 0 22px;font-size:15px;min-height:3.4em;display:flex;align-items:center}
 .cell .trade{font-size:10px;padding:3px 6px;border-radius:999px;background:#7b55c7;color:#fff;font-weight:800;min-height:0}
 .cell .trade:disabled{background:#cfc8e6}
 .secret{margin:14px 0 0;padding:12px 14px;border:3px solid;border-radius:16px;background:linear-gradient(#fffdf2,#fff3c4);animation:pop .4s ease-out}
