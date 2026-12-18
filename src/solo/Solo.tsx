@@ -12,6 +12,8 @@ import { Chest, type Prize } from './Chest';
 import { Pixel } from './Pixel';
 import { Records, loadBest, saveBest } from './Records';
 import { ScoreRoll } from './ScoreRoll';
+import { Story } from './Story';
+import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
 import { CHEST_CLOSED } from './sprites';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
@@ -169,6 +171,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [giftOpen, setGiftOpen] = useState(false);
   const [daily, setDaily] = useState(startDaily);
   const [records, setRecords] = useState(false);
+  const [story, setStory] = useState<'intro' | 'truth' | null>(null);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
 
@@ -238,6 +241,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setCoachOn(false);
     setPractice(false);
     setAsking(false); setPrize(null); setDaily(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true);
+    if (char && hasEpisode(char) && !solved(char)) setStory('intro');
   };
   const go = useCallback(() => setReady(false), []);
   // マダム・ルナは回数と関係なく毎回広告。ほかのキャラは広告1回で3ゲーム遊べる
@@ -383,6 +387,21 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   }
 
   const coaching = coachOn && i === 0;
+  const episode = hasEpisode(char) && !practice && !daily;
+
+  if (story) {
+    return (
+      <Story
+        char={char}
+        part={story}
+        onDone={() => {
+          if (story === 'truth') markSolved(char);
+          setStory(null);
+          window.scrollTo(0, 0);
+        }}
+      />
+    );
+  }
 
   if (ready) return <Ready char={char} n={rounds.length} first={coaching} onGo={go} />;
 
@@ -401,6 +420,14 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
         <p className="sum spots">{t('spotSummary', { n: spotted, total })}</p>
         <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
+        {episode && (hits >= TRUTH_HITS ? (
+          <button className="go truthbtn" onClick={() => { SE.tap(); setStory('truth'); }}>{t('story.truthBtn')}</button>
+        ) : (
+          <div className="notyet">
+            <Chibi id="yomi" label={t('story.yomi')} mood="miss" />
+            <p className="bubble side">{t('story.notYet', { n: TRUTH_HITS })}</p>
+          </div>
+        ))}
         {prize && !chestOpen && (
           <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
             <Pixel sprite={CHEST_CLOSED} size={40} />

@@ -1,10 +1,12 @@
 /* フォントはオフラインでも出るよう同梱（SIL OFL 1.1） */
 @font-face{font-family:"M PLUS Rounded 1c";font-weight:500;font-display:swap;src:url(./assets/fonts/MPLUSRounded1c-Medium.woff2) format("woff2")}
 @font-face{font-family:"M PLUS Rounded 1c";font-weight:800;font-display:swap;src:url(./assets/fonts/MPLUSRounded1c-ExtraBold.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#231a3d);--card:light-dark(#fff,#33295a);--ink:light-dark(#1f1a2e,#fff6e0);--mute:light-dark(#5b5470,#c8bfe0);--a:#1fb5a8;--b:#ff5c6c;--acc:light-dark(#1f1a2e,#ffd84d)}
+:root{color-scheme:light dark;--bg:light-dark(#2d4a39,#15231b);--card:light-dark(#fbf4e4,#2e2520);--well:light-dark(#efe4cb,#231c18);--c-ink:light-dark(#2b1f18,#f3e6cf);--c-mute:light-dark(#6f5d4e,#bfae98);--g-ink:#f6ebd4;--g-mute:light-dark(#c9d6c2,#a3b5a3);--ink:var(--g-ink);--mute:var(--g-mute);--inv:var(--bg);--a:#1fb5a8;--b:#ff5c6c;--acc:#ffc861}
+/* 地（深緑）の上と、紙・木の面（--card）の上で文字色を切り替える */
+.card,.ib,.log li,.mode,.rank li,.joinstrip,.bubble,#zukan .shards,#zukan .tabs button,.cell,#album .count,.sharebtn,.daily,.recbtn,.shop .say,.records li{--ink:var(--c-ink);--mute:var(--c-mute);--inv:var(--card);color:var(--ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;overflow-x:clip;min-height:100vh}
+body{margin:0;background:radial-gradient(ellipse 90% 50% at 50% 0,rgb(255 186 92 / .16),transparent 70%) fixed,var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;overflow-x:clip;min-height:100vh}
 /* 同梱フォントは日本語用で簡体字・繁体字の一部が欠け、文字ごとに書体が混ざるので中国語は端末のフォントに任せる */
 :lang(zh) body{font-family:sans-serif}
 main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
@@ -13,7 +15,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:18px;min-height:52px;padding:12px 18px;font-weight:800;font-size:17px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .card{background:var(--card);border-radius:28px;padding:22px 18px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.go{background:var(--ink);color:var(--bg);width:100%}
+.go{background:var(--ink);color:var(--inv);width:100%}
 .hide{display:none!important}
 .tbar{display:flex;justify-content:flex-end;gap:10px;margin:-6px 0 4px}
 .ib{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.18);display:grid;place-items:center}
@@ -122,7 +124,7 @@ button.row{background:transparent;border-radius:0;width:100%;text-align:left;fon
 .roomcode{font-size:clamp(36px,11vw,52px);font-weight:800;letter-spacing:.14em;margin:0}
 .qr{display:block;width:min(220px,60vw);margin:8px auto 10px;background:#fff;border-radius:16px;padding:10px}
 .plist{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.plist li{background:var(--bg);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+.plist li{background:var(--well);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
 .plist li small{font-weight:500;color:var(--mute);margin-left:4px}
 .wait{color:var(--mute);text-align:center;margin:14px 0 0}
 .opts button.mine{border-style:dashed;border-color:var(--b)}
@@ -157,9 +159,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #solo .desc{color:var(--mute);font-size:15px;margin:0 0 14px}
 .avatar{flex:none;display:block;border-radius:50%;background-repeat:no-repeat;image-rendering:pixelated}
 .startbtn{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px rgb(0 0 0 / .3)}
-.startbtn:disabled{opacity:1;background:color-mix(in srgb,var(--ink) 45%,var(--bg))}
+.startbtn:disabled{opacity:1;background:color-mix(in srgb,var(--ink) 45%,var(--well))}
 .cast{margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.cast button{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border:4px solid transparent;padding:10px 4px;font-size:16px;transition:transform .1s}
+.cast button{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--well);border:4px solid transparent;padding:10px 4px;font-size:16px;transition:transform .1s}
 .cast button:active{transform:scale(.97)}
 .cast:has([aria-checked=true]) button[aria-checked=false]{opacity:.6}
 .cast button[aria-checked=true]{background:var(--card);box-shadow:0 4px 0 rgb(0 0 0 / .12)}
@@ -319,7 +321,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .hints .bubble.wait{visibility:hidden}
 #solo .hints~.hint{margin:0 0 2px;font-size:13px}
 .hints .bubble.more::before,.hints .bubble.more::after{display:none}
-.hints .bubble.lie{color:var(--mute);background:repeating-linear-gradient(-45deg,var(--card) 0 8px,#f4f1f8 8px 16px);text-decoration:line-through 2px rgb(224 64 79 / .6)}
+.hints .bubble.lie{color:var(--mute);background:repeating-linear-gradient(-45deg,var(--card) 0 8px,var(--well) 8px 16px);text-decoration:line-through 2px rgb(224 64 79 / .6)}
 .hints .stamp{position:absolute;right:8px;top:-10px;transform:rotate(8deg);background:#fff;color:#e0404f;border:3px solid #e0404f;border-radius:8px;padding:0 8px;font-size:13px;text-decoration:none;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) .2s both}
 @keyframes stamp{from{transform:scale(2.4) rotate(-10deg);opacity:0}}
 .hints .bubble.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
@@ -364,7 +366,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .chest .go,.chest .sub2{max-width:320px;animation:pop .3s 1.8s ease-out both}
 
 .groups{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.groups button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;font-size:14px;background:var(--bg);color:var(--mute);display:flex;align-items:center;gap:6px}
+.groups button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;font-size:14px;background:var(--well);color:var(--mute);display:flex;align-items:center;gap:6px}
 .groups button[aria-selected=true]{background:var(--ink);color:var(--card)}
 .groups .tag{font-style:normal;font-size:10px;border-radius:999px;padding:0 6px;background:var(--b);color:#fff}
 
@@ -537,3 +539,34 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .yomi .say{left:6%;border-color:#3f9e6a;animation-delay:.2s}
 .shop .guest .say{right:6%;animation-delay:1.6s}
 @keyframes walkIn{from{transform:translateX(70%);opacity:0}30%{opacity:1}}
+
+#story{min-height:calc(100vh - 60px);display:flex;flex-direction:column;gap:14px;padding-top:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+#story .stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #1b1410,0 0 40px rgb(255 186 92 / .25);container-type:inline-size}
+#story .stage img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#story .actor{position:absolute;top:27.8%;width:31.25%;transition:filter .2s,translate .2s;filter:brightness(.72)}
+#story .actor.talk{filter:none;translate:0 -2%}
+#story .actor .chibi{width:100%;height:auto;aspect-ratio:40/48;animation:none}
+#story .actor .chibi.idle{animation:chibiIdle 1.94s step-end infinite}
+#story .actor .chibi.wave{animation:chibiWave .72s step-end infinite}
+#story .actor .chibi.hit{animation:chibiJoy .56s step-end 2,chibiIdle 1.94s step-end 1.12s infinite}
+#story .yomi{left:4.7%}
+#story .guest{left:64%;animation:walkIn .9s steps(5) both}
+#story .file{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;background:rgb(27 20 16 / .86);color:#f6ebd4;border:2px solid #c9a66a;border-radius:6px;text-align:center;font-weight:800;font-size:clamp(15px,5cqw,22px);white-space:nowrap;animation:fileIn 2.6s ease-out both;pointer-events:none}
+#story .file small{display:block;font-size:12px;color:#e6cc96;letter-spacing:.1em}
+@keyframes fileIn{0%{opacity:0;transform:translate(-50%,-40%)}15%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+#story .box{--ink:var(--c-ink);--mute:var(--c-mute);position:relative;background:var(--card);color:var(--ink);border:3px solid #3a6e52;border-radius:14px;padding:18px 16px 26px;min-height:132px}
+#story .box.narr{background:rgb(27 20 16 / .7);color:#f6ebd4;border-color:#6e5434;font-style:italic}
+#story .box.confess{border-width:4px;box-shadow:0 0 0 4px rgb(255 200 97 / .35)}
+#story .box.confess p{font-size:19px}
+#story .box p{margin:0;font-size:17px;font-weight:800;line-height:1.6;animation:pop .25s ease-out}
+#story .box .name{position:absolute;left:12px;top:-14px;background:#3a6e52;color:#fff;font-size:14px;padding:2px 12px;border-radius:999px}
+#story .box small{position:absolute;right:12px;bottom:6px;font-size:11px;color:var(--mute);animation:blink 1.2s step-end infinite}
+#story .box.narr small{color:#c9b69a}
+#story .skip{align-self:flex-end;min-height:36px;padding:4px 16px;font-size:13px;border-radius:999px;background:rgb(0 0 0 / .25);color:var(--g-ink)}
+@keyframes blink{50%{opacity:.3}}
+.truthbtn{width:100%;margin:12px 0 0;background:linear-gradient(135deg,#3a6e52,#1b3628);color:#f6ebd4;border:2px solid #c9a66a;animation:pop .4s ease-out .8s both}
+.notyet{display:flex;align-items:flex-end;gap:8px;margin:12px 0 0}
+.notyet .chibi{width:64px;height:77px;animation:chibiSad 1.52s step-end infinite}
+.notyet .bubble{flex:1;margin:0 0 18px;font-size:14px}
+.secret .note{margin:12px 0 0;padding-top:10px;border-top:2px dashed rgb(0 0 0 / .15);font-size:14px;color:var(--mute)}
+.secret .note b{display:block;font-size:12px;color:#3a6e52}

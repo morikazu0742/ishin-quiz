@@ -1593,5 +1593,93 @@
   "spotHelp": "Tap the bubble you think is a lie!",
   "spotMiss": "It was true",
   "spotHit": "Spotted +{{n}}",
-  "spotSummary": "Spotted the polite lie {{n}}/{{total}} times"
+  "spotSummary": "Spotted the polite lie {{n}}/{{total}} times",
+  "story": {
+    "skip": "Skip",
+    "next": "Tap to continue",
+    "yomi": "Yomi",
+    "file": "Visitor Log No.{{n}}",
+    "truthBtn": "📜 Hear the truth",
+    "notYet": "…I can't see past your polite words yet. Get {{n}} or more right to reach the truth.",
+    "goal": "Get {{n}} or more right to reach the truth",
+    "noteTitle": "Yomi's notes"
+  },
+  "episodes": {
+    "oji": {
+      "title": "The Employee Who Wants to Quit",
+      "intro": [
+        [
+          "narr",
+          "Just before closing, a man in a suit hurries into the shop."
+        ],
+        [
+          "guest",
+          "Name's Tanaka. I run a small company. …My most promising employee says he's quitting."
+        ],
+        [
+          "yomi",
+          "Did you ask him why?"
+        ],
+        [
+          "guest",
+          "All he says is \"personal reasons.\" I can't figure out what I did wrong."
+        ],
+        [
+          "yomi",
+          "If you want someone's true feelings, first I need to get past your polite ones. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "I see. He's quitting because of you. Half because of you."
+        ],
+        [
+          "guest",
+          "Half?"
+        ],
+        [
+          "yomi",
+          "There's ink beside your right pinky. Not a ballpoint, a drafting pen. You're always sketching people on the back of meeting handouts."
+        ],
+        [
+          "guest",
+          "H-how did you know…"
+        ],
+        [
+          "yomi",
+          "He saw them too. And it reminded him that he once wanted to be a manga artist."
+        ],
+        [
+          "guest",
+          "…So he's quitting to draw manga."
+        ],
+        [
+          "yomi",
+          "Instead of asking him to stay, give him a portrait. That's what you really want, isn't it?"
+        ],
+        [
+          "confess",
+          "The truth is, I wanted to be the one drawing. …I don't want him to give up."
+        ],
+        [
+          "narr",
+          "After Tanaka leaves, Yomi turns down the lights alone."
+        ],
+        [
+          "yomi",
+          "A portrait, huh."
+        ],
+        [
+          "yomi",
+          "Long ago, a man drew my portrait. \"You're a good listener,\" he said."
+        ],
+        [
+          "yomi",
+          "That one line is where my life started to fall apart."
+        ]
+      ],
+      "note": "Haijima. A man who drew portraits on the shopping street. The first person I trusted, and the first who conned me. I still can't throw that portrait away."
+    }
+  }
 }

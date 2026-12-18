@@ -42,6 +42,7 @@ RAMPS = {
     'blush': ['#ffb0a8', '#ff8f8f', '#e86f7a', '#b84d63'],
     'gold': ['#fff6c2', '#ffd84a', '#e6a21f', '#a8651a'],
     'tear': ['#ffffff', '#a8dcff', '#5aa8f0', '#3a74c4'],
+    'forest': ['#5f9e78', '#3a6e52', '#2a523d', '#1b3628'],
 }
 INK = '#2a1f33'
 
@@ -158,6 +159,11 @@ def hair(f, s, cx, cy):
     elif style in ('short', 'spiky'):
         spike = (lambda u: 1.6 * abs(((u + 1.5) % 4) - 2) - 1.2) if style == 'spiky' else (lambda u: 0)
         add(lambda u, v: ell(u, v + spike(u) * (v < -6), HRX + .9, HRY + .9) <= 1 and (v < -3.5 + (abs(u) < 3) * -.5 or (abs(u) > 8.2 and v < 1.5)))
+    elif style == 'tied':
+        # 前髪は斜めに流し、後ろで小さく結ぶ
+        add(lambda u, v: ell(u, v, HRX + .9, HRY + .9) <= 1 and (v < -3.5 - max(0, u) * .25 + (u < -3) * 1.2 or (abs(u) > 8.2 and v < 1.5)))
+        add(lambda u, v: ell(u - 9.5, v - 5, 2.4, 5.6) <= 1 and u > 7, z=3, part='hairback', rx=4, ry=7, oy=4)
+        f.put(int(cx + 8), int(cy - 2), 'red', 2, 12, 'tie')
     elif style == 'bob':
         add(lambda u, v: ell(u, v + .5, HRX + 1.8, HRY + 1.3) <= 1 and v < 6.5 and (v < -3.5 or abs(u) > 7.6), rx=HRX + 2, ry=HRY + 1.4)
     elif style == 'long':
@@ -350,6 +356,18 @@ def outfit(f, s, top, cx):
         for dy in (3, 5, 10):
             T(-2, dy, 'choco', 1)
             T(2, dy, 'choco', 1)
+    elif kind == 'coat':
+        for dy in range(0, 2):
+            for dx in range(-2, 3):
+                T(dx, dy, 'black', 1 if dx < 1 else 2)
+        for dy in range(2, 15):
+            for dx in (-1, 0, 1):
+                T(dx, dy, 'black', 1 if dx < 1 else 2)
+        for i in range(6):
+            T(-2 - i // 2, i + 1, 'forest', 0)
+            T(2 + i // 2, i + 1, 'forest', 2)
+        for dy in (5, 8):
+            T(-2, dy, 'char', 1)
     elif kind == 'samue':
         for i in range(8):
             T(-3 + i // 2, i, 'white', 1)
@@ -376,6 +394,8 @@ def torso_shape(s, top, by):
         w = 6.5 - (dy < 1) * 1
         if skirt == 'long':
             return y < TOP + 16 + (s['top'] == 'robe') * 2 and abs(x - X0) < w + max(0, dy - 9) * .35
+        if skirt == 'coat':
+            return dy < 15 and abs(x - X0) < w + max(0, dy - 8) * .4
         if skirt in ('skirt', 'dress'):
             return dy < 14 and abs(x - X0) < w + max(0, dy - 9) * .6
         return dy < 10 and abs(x - X0) < w
@@ -394,8 +414,8 @@ def build(s, body_dy=0, head_dy=0, arms='down', face='idle', extras=()):
     legs = s.get('legs', 'pant')
     for x0 in (X0 - 4, X0 + 1):
         if skirt != 'long':
-            f.area(lambda x, y: x0 <= x - .5 < x0 + 3 and TOP + 9 + by <= y - .5 <= 42, legs if not skirt and s.get('shorts') is None else skin, 2, 'leg', lambda x, y: cyl((x - x0) / 3))
-            if s.get('shorts') and not skirt:
+            f.area(lambda x, y: x0 <= x - .5 < x0 + 3 and TOP + 9 + by <= y - .5 <= 42, legs if skirt in (None, 'coat') and s.get('shorts') is None else skin, 2, 'leg', lambda x, y: cyl((x - x0) / 3))
+            if s.get('shorts') and skirt is None:
                 f.area(lambda x, y: x0 <= x - .5 < x0 + 3 and TOP + 9 + by <= y - .5 <= TOP + 11 + by, s['shorts'], 2, 'leg', lambda x, y: cyl((x - x0) / 3))
         sx = x0 - 1 if x0 < X0 else x0
         f.area(lambda x, y: sx <= x - .5 <= sx + 3 and 43 <= y - .5 <= 44, s.get('shoe', 'shoe'), 3, 'shoe', lambda x, y: 0 if (x - .5 == sx and y - .5 == 43) else 1)
@@ -442,6 +462,9 @@ def build(s, body_dy=0, head_dy=0, arms='down', face='idle', extras=()):
     if s.get('hair', (None,))[0] == 'sides':
         for p in ((-6, -7), (-5, -8), (-6, -6), (-7, -6)):
             f.dot(int(cx + p[0]), int(cy + p[1]), skin + '0')
+    if s.get('cuff'):
+        f.dot(int(cx + 11), int(cy), 'silver0')
+        f.dot(int(cx + 11), int(cy + 1), 'silver2')
     if s.get('earring'):
         for side in (-1, 1):
             f.dot(int(cx + side * 11.5) - (side < 0), int(cy + 4), 'gold1')
@@ -481,7 +504,16 @@ def face_dots(f, s, cx, cy, face):
             put(x, ey - 1, 'K')
     lash = s.get('lash')
     for side, ox in ((-1, cx - 6), (1, cx + 4)):
-        if face == 'blink' or (eyes == 'narrow' and face in ('idle', 'wave')):
+        if eyes == 'sharp' and face in ('idle', 'wave'):
+            # 切れ長: 目尻が上がった細い目
+            outer = ox - 1 if side < 0 else ox + 2
+            for dx in range(-1, 3):
+                put(ox + dx, ey - 1, 'K')
+            put(outer, ey - 2, 'K')
+            put(ox, ey, 'K'); put(ox + 1, ey, 'K')
+            put(ox + (1 if side < 0 else 0), ey, 'K')
+            put(ox + (0 if side < 0 else 1), ey, 'brown1')
+        elif face == 'blink' or (eyes == 'narrow' and face in ('idle', 'wave')):
             for dx in range(-1, 3):
                 put(ox + dx, ey + 1 if face == 'blink' else ey, 'K')
         elif face == 'joy' or (eyes == 'closed' and face in ('idle', 'wave')):
@@ -536,6 +568,8 @@ def face_dots(f, s, cx, cy, face):
         put(cx - 2, my + 1, 'K'); put(cx - 1, my, 'K'); put(cx, my, 'K'); put(cx + 1, my + 1, 'K')
     elif mouth == 'lips':
         put(cx - 1, my, lips); put(cx, my, lips)
+    elif mouth == 'smirk':
+        put(cx - 2, my, 'K'); put(cx - 1, my, 'K'); put(cx, my, 'K'); put(cx + 1, my - 1, 'K')
     elif mouth == 'line':
         for x in range(cx - 2, cx + 2):
             put(x, my, 'K')
@@ -599,7 +633,7 @@ CHARS = {
 
 
 # 主人公。相談者ではないので chars.png とは別の yomi.png に1行だけ出す
-YOMI = dict(hair=('bob', 'navy'), hat='kanzashi', top='samue', body='green', legs='pant', mouth='small', lash=True)
+YOMI = dict(hair=('tied', 'black'), eyes='sharp', mouth='smirk', top='coat', body='forest', skirt='coat', legs='black', shoe='black', cuff=True, brow='black0')
 
 
 def sheet(rows):

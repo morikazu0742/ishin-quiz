@@ -14,7 +14,7 @@ spec.loader.exec_module(cs)
 rgb = lambda h: (*cs.rgb(h), 255)
 INK = rgb(cs.INK)
 WHITE = rgb(cs.RAMPS['white'][0])
-BG = rgb('#ffd84d')
+BG = rgb('#2d4a39')
 
 # アダプティブアイコンの前景は 108dp。1dp = 1 マスで描き、丸く切られても欠けない中央 66dp に収める
 N = 108
