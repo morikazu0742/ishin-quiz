@@ -322,6 +322,8 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .hints .bubble.lie{color:var(--mute);background:repeating-linear-gradient(-45deg,var(--card) 0 8px,#f4f1f8 8px 16px);text-decoration:line-through 2px rgb(224 64 79 / .6)}
 .hints .stamp{position:absolute;right:8px;top:-10px;transform:rotate(8deg);background:#fff;color:#e0404f;border:3px solid #e0404f;border-radius:8px;padding:0 8px;font-size:13px;text-decoration:none;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) .2s both}
 @keyframes stamp{from{transform:scale(2.4) rotate(-10deg);opacity:0}}
+.coach{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#fff4c2;color:#6b4e00;font-size:14px;font-weight:700;line-height:1.45;animation:pop .3s ease-out}
+.coach.after{background:#ffe3e6;color:#a3202e}
 .timer .track .tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgb(255 255 255 / .9);z-index:1}
 
 .mode.group{position:relative;padding-right:48px}
