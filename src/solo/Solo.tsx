@@ -13,6 +13,7 @@ const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
 const LIMIT_S = 5;
 const TIME_UP = -1;
+const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 
@@ -293,7 +294,8 @@ export default function Solo({ onExit }: { onExit: () => void }) {
               <Chibi id={char} label={name(char)} mood={ok ? 'hit' : 'miss'} />
               <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reasons[char]}</p>
             </div>
-            <button className="go" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
+            <button className="go auto" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
+              <span className="fill" style={{ animationDuration: `${AUTO_NEXT_S}s` }} onAnimationEnd={next} />
               {t(i + 1 < rounds.length ? 'next' : 'seeResult')}
             </button>
           </div>

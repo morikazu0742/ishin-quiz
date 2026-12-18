@@ -164,6 +164,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .roll .fix{animation:don .3s ease-out}
 .roll small{opacity:0}.roll.landed small{opacity:1;animation:don .3s ease-out}
 @keyframes don{0%{transform:scale(1.6) translateY(-10px)}60%{transform:scale(.92)}100%{transform:none}}
+.go.auto{position:relative;overflow:hidden;isolation:isolate}
+.go.auto .fill{position:absolute;inset:0;z-index:-1;background:rgb(255 255 255 / .18);transform-origin:left;animation:fillUp linear forwards}
+@keyframes fillUp{from{transform:scaleX(0)}}
 #res .roll~*{transition:opacity .4s}
 #res .roll:not(.landed)~*{opacity:0;pointer-events:none}
 #res .sum{margin:6px 0 0;font-weight:800;color:var(--mute)}
