@@ -148,6 +148,28 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .cast:has([aria-checked=true]) button[aria-checked=false]{opacity:.6}
 .cast button[aria-checked=true]{background:var(--card);box-shadow:0 4px 0 rgb(0 0 0 / .12)}
 .go:disabled{opacity:.4;cursor:default}
+.cast .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}
+.cast .tag{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;color:#fff;background:var(--b)}
+.cast .tag.ad{background:var(--a)}
+.timer{display:flex;align-items:center;gap:10px;margin:-6px 0 12px;font-weight:800}
+.timer .track{flex:1;height:10px;border-radius:999px;background:rgb(0 0 0 / .12);overflow:hidden}
+.timer .track i{display:block;height:100%;border-radius:inherit;transform-origin:left;animation:drain linear forwards}
+.timer b{min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
+@keyframes drain{to{transform:scaleX(0)}}
+.verdict .pts{margin-left:10px;font-size:18px;color:var(--ink)}
+.verdict .combo{display:inline-block;margin-left:10px;font-size:15px;color:#fff;background:var(--b);border-radius:999px;padding:2px 10px;vertical-align:middle;animation:pop .3s ease-out}
+#res .pct small{font-size:.3em;margin-left:.1em}
+.roll span{display:inline-block;min-width:.6em;text-align:center;font-variant-numeric:tabular-nums}
+.roll .spin{opacity:.45;filter:blur(1px)}
+.roll .fix{animation:don .3s ease-out}
+.roll small{opacity:0}.roll.landed small{opacity:1;animation:don .3s ease-out}
+@keyframes don{0%{transform:scale(1.6) translateY(-10px)}60%{transform:scale(.92)}100%{transform:none}}
+.go.auto{position:relative;overflow:hidden;isolation:isolate}
+.go.auto .fill{position:absolute;inset:0;z-index:-1;background:rgb(255 255 255 / .18);transform-origin:left;animation:fillUp linear forwards}
+@keyframes fillUp{from{transform:scaleX(0)}}
+#res .roll~*{transition:opacity .4s}
+#res .roll:not(.landed)~*{opacity:0;pointer-events:none}
+#res .sum{margin:6px 0 0;font-weight:800;color:var(--mute)}
 .cast b{font-weight:800;margin-top:4px}.cast small{color:var(--mute);font-size:13px}
 .speaker{display:flex;align-items:center;gap:12px}
 .speaker b{display:block;font-size:18px;font-weight:800}.speaker small{color:var(--mute);font-size:13px}
