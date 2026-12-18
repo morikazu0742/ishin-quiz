@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CardReward } from '../cards/CardReward';
 import { COLORS, resultMessage, type Game } from '../lib/game';
 
 interface Props {
   game: Game;
   onAgain: () => void;
+  onAlbum: (fresh?: string) => void;
 }
 
-export function Result({ game, onAgain }: Props) {
+export function Result({ game, onAgain, onAlbum }: Props) {
   const { t } = useTranslation();
   const { names, hits, log, qs } = game;
   const n = qs.length;
@@ -39,6 +41,7 @@ export function Result({ game, onAgain }: Props) {
           </div>
         ))}
       </div>
+      <CardReward pct={pct} onAlbum={onAlbum} />
       <ul className="log" id="log">
         {log.map((l, k) => (
           <li key={k}>

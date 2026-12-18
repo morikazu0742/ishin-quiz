@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { renderSVG } from 'uqr';
+import { CardReward } from '../cards/CardReward';
 import { COLORS } from '../lib/game';
 import { NATIVE, showAd } from '../lib/native';
 import { StoreCard } from './StoreCard';
@@ -318,6 +319,12 @@ function Final({ room, host, uid, players, names, onExit }: FinalProps) {
   const read = all.filter((r) => r.asked).sort((a, b) => b.read / b.asked - a.read / a.asked);
   const pair = stream ? null : bestPair(room, players);
 
+  const rounds = Object.keys(room.reveals).length;
+  const mine = all.find((r) => r.player.id === uid);
+  // 配信者は当てる側ではないので、リスナーに当ててもらえた率でカードを引く
+  const pct = !mine ? 0 : stream && host ? (mine.asked ? Math.round((mine.read / mine.asked) * 100) : 0)
+    : rounds ? Math.round((mine.hits / rounds) * 100) : 0;
+
   useEffect(() => { SE.fan(80); }, []);
 
   const places = rows.reduce<number[]>((acc, r, k) => [...acc, k && r.hits === rows[k - 1].hits ? acc[k - 1] : k + 1], []);
@@ -379,6 +386,7 @@ function Final({ room, host, uid, players, names, onExit }: FinalProps) {
           </ul>
         </>
       )}
+      {mine && <CardReward pct={pct} />}
       {!NATIVE && <StoreCard title={t('online.storeTitle')} />}
       <button className="go" onClick={onExit}>{t('online.exit')}</button>
     </section>

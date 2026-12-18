@@ -176,7 +176,9 @@
     "onlineDesc": "Up to 10 people on their own phones (50 on streams)",
     "demo": "Preview",
     "group": "Play together",
-    "groupDesc": "Match answers with friends, family, or stream viewers"
+    "groupDesc": "Match answers with friends, family, or stream viewers",
+    "album": "Card Album",
+    "albumDesc": "See the cards you earned by syncing"
   },
   "online": {
     "title": "Online room",

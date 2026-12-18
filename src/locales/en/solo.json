@@ -53,6 +53,8 @@
   "close": "Close",
   "toZukan": "See Treasure Book",
   "shardHelp": "Duplicates turn into shards. Trade shards for treasures you don't have yet.",
+  "memoHint": "Tap a treasure to hear {{name}} talk about it.",
+  "memoLocked": "Haven't found this one yet. Where could it be?",
   "chars": {
     "oji": {
       "name": "Mr. Tanaka",
@@ -222,6 +224,96 @@
     "ryukyuglass": "Ryukyu glass",
     "pearl": "Pearl from a sea turtle"
   },
+  "memos": {
+    "golf": "Sunday mornings are for this. Don't ask about my score.",
+    "cardcase": "A business card is your face. Bent corner? Replace it.",
+    "coffee": "One can at 3 p.m. keeps me going till evening.",
+    "medicine": "I take one before every meeting. Managers suffer too.",
+    "fan": "My summer sales-round partner. Old school, but it works.",
+    "familyphoto": "My daughter wrote \"Go, Dad!\" on this one.",
+    "trophy": "My one and only #1. It's still on my desk.",
+    "diary": "Page one says \"I'll be a big man.\" Did I make it?",
+    "heartpin": "This keeps my bangs perfect. Kind of a lucky charm?",
+    "lip": "Tinted, but not enough for teachers to notice. Key point.",
+    "badge": "A rare one of my fave! Took me three tries.",
+    "tapioca": "Bubble tea after school just hits different.",
+    "wordcards": "I flip them on the train... and usually fall asleep.",
+    "purikura": "Every memory with my best friend is in here.",
+    "silvertape": "Caught it right in front of my fave. Forever treasure.",
+    "loveletter": "...Pretend you never saw this!",
+    "umeboshi": "One every morning keeps the doctor away.",
+    "readingglasses": "Where did I put them? Usually on my head, dear.",
+    "teacup": "Tea tastes best when it's just a little warm.",
+    "scarf": "It's for my grandson. Will I finish before winter?",
+    "radio": "Fifty years of morning radio exercises, every day.",
+    "handmirror": "My mother gave it to me on my wedding day.",
+    "pocketwatch": "Grandpa's watch. I still wind it every morning.",
+    "umepot": "What's inside is our family's secret flavor.",
+    "pillbug": "Poke it and it rolls up! His name is Rolly.",
+    "card": "A shiny card! Nobody else in class has one.",
+    "marble": "Hold it to the light. There's a galaxy inside!",
+    "recorder": "Nobody plays the G note better than me.",
+    "pudding": "Won it at rock-paper-scissors. Legendary pudding.",
+    "test100": "My first 100! Grandma was so proud.",
+    "bugbook": "I read it till it fell apart. My real textbook.",
+    "timecapsule": "We open it in ten years. What's inside? Secret!",
+    "fountainpen": "Bought with my first paycheck. Every story starts here.",
+    "magnifier": "The smallest clues tell the biggest truths.",
+    "draft": "Even rejects have meaning. The twist came too early.",
+    "catmark": "Black cats, unlucky? For me, they're good luck.",
+    "blackcoffee": "Sugar dulls my deductions. Or so I like to think.",
+    "firstedition": "My debut. It has three typos. Find them.",
+    "key": "Which door does it open? Wondering is the fun part.",
+    "lastchapter": "No one has read it yet. No one but you.",
+    "tarot": "Somehow \"The Lovers\" always comes up.",
+    "croissant": "A crescent shape, an offering to the moon goddess.",
+    "planisphere": "Know where the stars are, and you'll know your heart.",
+    "candle": "Lavender scent. A ritual before every reading.",
+    "luckycat": "When a reading misses, I blame this little one.",
+    "crystalball": "My teacher's. I can only see half of what she saw.",
+    "moonstone": "It glows just a little, only on full-moon nights.",
+    "scroll": "My own fate is written here. I haven't opened it.",
+    "okoshi": "Asakusa's famous treat. Strong teeth, true Edo pride!",
+    "tenugui": "Sweat towel, headband... this one cloth does it all.",
+    "chochin": "At night, nothing beats Asakusa under these lanterns.",
+    "melonpan": "Melon bread after a hard run? Unbeatable.",
+    "geta": "Clip-clop! That sound gets me fired up.",
+    "kiriko": "An after-work drink only tastes right in this glass.",
+    "omamori": "I pray every morning before I run. Zero accidents!",
+    "thankletter": "\"Thank you, big brother\"... Gets me every time.",
+    "kanzashi": "The flowers change with the seasons. Which one is it now?",
+    "yatsuhashi": "Soft yatsuhashi with cinnamon is the best, truly.",
+    "wagasa": "With this umbrella, even rainy Gion looks elegant.",
+    "matcha": "A bowl of tea after practice. So calming.",
+    "kyouchiwa": "A fan with my name on it. My treasure for summer.",
+    "takamakura": "To keep my hair in place. I couldn't sleep at first.",
+    "okobo": "Clop clop. I tripped so many times getting used to them.",
+    "owaraiticket": "This is a secret. My fun for days off.",
+    "ame": "Candy is an Osaka auntie's business card. Here, take one!",
+    "leopardpurse": "Leopard print is my lucky charm. Brings money... probably!",
+    "takoyaki": "Crispy outside, gooey inside. That's Osaka for ya.",
+    "harisen": "Somebody says somethin' silly, you smack 'em. Osaka manners!",
+    "kushikatsu": "No double-dipping in the sauce! I mean it!",
+    "billiken": "Rub his feet and you'll be happy. Go on, rub 'em.",
+    "osakacastle": "I can see the castle from my house. Just sayin'.",
+    "thankyou": "...Well, ya saw it now. Keep it secret, okay?",
+    "milkbottle": "Fresh from the cow! Real tasty, eh?",
+    "potato": "Put butter on it and you can't stop eatin'.",
+    "corn": "In summer, we boil these and bite right in.",
+    "boots": "Can't take one step on the ranch without these.",
+    "cowbell": "By the sound, I know where each cow is.",
+    "bearcarving": "It's guarded our front door since Grandpa's day.",
+    "lavender": "My mom in Furano sends these every year.",
+    "collar": "Hanako's collar. My first calf, and my dearest.",
+    "sanshin": "Playing this on the beach at sunset, that's my joy.",
+    "shisa": "It guards us from the roof, every single day.",
+    "goya": "Bitter, yes, but it keeps the summer heat away.",
+    "andagi": "When the grandkids visit, I fry up a whole pile.",
+    "starsand": "Sand shaped like stars. A tiny treasure of the sea.",
+    "tairyobata": "On a big-catch day, I fly this home. Feels great!",
+    "ryukyuglass": "Just like the sea's color. Cool just to look at.",
+    "pearl": "The sea turtle gave it to me that day. My lifelong treasure."
+  },
   "secrets": {
     "oji": "Truth is, I wanted to be a manga artist. I still secretly doodle my team during meetings.",
     "jk": "I look flashy, but I'm actually on the library committee. Nobody knows I write poems every night.",
@@ -255,57 +347,57 @@
       "hints": {
         "oji": [
           "On a day off, there should be steam rising from the kitchen.",
-          "For my health, I keep breakfast light these days. Just cereal.",
-          "The smell of dashi broth is what wakes me up. Non-negotiable."
+          "Pour from the box, add milk. That's enough on a day off.",
+          "On a day off, I want white rice and miso soup."
         ],
         "jk": [
           "\"Morning\" on a day off… what time is that again?",
-          "Toast, obviously. It's so café-like.",
+          "On days off, I wake up to the smell of something toasting.",
           "On days off, isn't it already lunchtime when you wake up?"
         ],
         "baa": [
           "First thing in the morning, there's that lovely smell of baking wheat.",
-          "Old folks like me want rice and miso soup, of course.",
+          "My day doesn't start without steam from the rice cooker and the smell of broth.",
           "My day starts when the toaster goes \"ding!\""
         ],
         "kid": [
           "It's the one that goes shhhk when you shake the box!",
-          "I eat rice and miso soup every morning! Aren't I good?",
+          "Opening the rice cooker in the morning is my job!",
           "You just pour milk on it, so I can make it myself!"
         ],
         "rei": [
           "My breakfast table holds nothing but a coffee cup.",
-          "A writer's morning begins with a fresh croissant, naturally.",
-          "The emptier I am, the better my plot twists get."
+          "I like to start the morning with the smell of butter and a crisp crunch.",
+          "I skip breakfast. Tricks come to me when I'm hungry."
         ],
         "luna": [
           "On my breakfast table, there's something shaped like the night sky.",
-          "A fortune teller eats nothing in the morning. It dulls the senses.",
+          "I keep my stomach empty in the morning. I see things more clearly that way.",
           "My morning ritual begins with something shaped like a crescent moon."
         ],
         "tokyo": [
           "Asakusa's got a famous round, sweet treat, you know.",
-          "An Edo guy eats white rice and miso soup in the morning!",
+          "Mornings call for a steaming bowl and fresh white stuff!",
           "Fresh-baked melon bread from Nakamise. Can't run without it!"
         ],
         "kyoto": [
           "Kyoto folks secretly love modern things.",
-          "As a maiko, I have rice porridge and white rice.",
-          "Kyoto eats more bread than anywhere else in Japan, you know."
+          "In the morning I have a bowl with good broth and something freshly cooked.",
+          "Kyoto is a bread-loving town. I have bread in the morning too."
         ],
         "osaka": [
           "Gotta eat proper in the morning or you can't do business!",
-          "I keep it fancy with coffee and toast.",
+          "A café breakfast set with a thick-cut slice, that's the way.",
           "Fresh rice and miso soup, that's the best!"
         ],
         "hokkaido": [
           "I get crazy hungry. I'm up at 4 caring for cows.",
-          "Too busy, so I just drink milk.",
-          "A big bowl of our own new-crop rice every morning!"
+          "Mornings are busy. One glass of fresh milk and I'm done.",
+          "Morning means new-crop rice and miso soup, for sure."
         ],
         "okinawa": [
           "A soup with fluffy white stuff in it is good~",
-          "I put luncheon meat in bread~",
+          "I like grilled canned pork tucked into something soft and fluffy~",
           "Yushi tofu miso soup and rice, that's plenty~"
         ]
       },
@@ -334,58 +426,58 @@
       "hints": {
         "oji": [
           "With one good tool, you can handle almost anything.",
-          "My phone, so I can call my family. I don't want them to worry.",
-          "I was a Boy Scout. With that one tool, I can even clean a fish."
+          "I couldn't relax on an island without hearing my family's voices.",
+          "With one knife, I can clean fish and manage just fine."
         ],
         "jk": [
           "No signal? Fine. I can still save memories.",
-          "Umm, I'd be bored, so maybe a book?",
+          "If I follow some words on a page, boredom disappears fast.",
           "Who cares about signal? I can still take photos."
         ],
         "baa": [
           "At my age, the night is what matters most.",
-          "A knife, so I can cook, I suppose.",
+          "Even on an island, I want to cook properly.",
           "If I don't have my own, I can't sleep a wink."
         ],
         "kid": [
           "If I don't know something, I wanna look it up right away.",
-          "A knife for survival! It's cool!",
-          "The one that tells you which mushrooms you can eat!"
+          "I want something to carve wood into a spear!",
+          "A book! With a field guide, I can tell which mushrooms are safe."
         ],
         "rei": [
           "My real work begins once I close my eyes.",
-          "A writer ought to say a book, I suppose.",
+          "Stories grow inside other people's words.",
           "Wherever I am, I can write the next story in my dreams."
         ],
         "luna": [
           "Something that adds more stars with every page.",
-          "No crystal ball? Then my phone and a fortune app.",
+          "On nights I can't read the stars, I rely on the little screen in my palm.",
           "I'd bring an old friend, so I never forget how to read the stars."
         ],
         "tokyo": [
           "The thing my customers ask me to use is the most useful.",
-          "An Edo guy would survive with just a knife!",
+          "With one blade, an Edo guy can live anywhere!",
           "I'm always snapping souvenir photos for customers. Can't let it go."
         ],
         "kyoto": [
           "Sleeping is the hardest part with our hairstyle.",
-          "As a maiko, I'd bring my practice books.",
-          "I sleep on a tall box thing so my hair doesn't get crushed."
+          "Even on an island, I mustn't forget my lessons.",
+          "A pillow. For my hairstyle, I can't sleep without a tall one."
         ],
         "osaka": [
           "Auntie'd die without someone to talk to!",
-          "A knife to clean the island fish.",
+          "Auntie'll clean the island fish for ya!",
           "No signal? I'm fine just recording myself talking."
         ],
         "hokkaido": [
           "On a ranch, you take care of your own tools.",
-          "I'd read a book to kill time.",
+          "In snowed-in winters, I pass the time turning pages.",
           "Snowy mountains or ranch, one blade on my belt handles it."
         ],
         "okinawa": [
           "Even on a desert island, I don't panic~",
-          "A knife to clean fish. I'm a fisherman~",
-          "A nice nap in the shade, that's all I need~"
+          "A fisherman cleans his catch right on the spot~",
+          "A pillow~ A nap in the shade is all I need~"
         ]
       },
       "reasons": {
@@ -413,57 +505,57 @@
       "hints": {
         "oji": [
           "Every 25th of the month, I let out a big sigh.",
-          "I'd share it with my team. Spread the wealth!",
+          "I'd like to give something back to everyone who works so hard for me.",
           "Twenty more years of house payments… I want to be free."
         ],
         "jk": [
           "I don't have a passport yet, but I've picked the photo.",
-          "I'd save it for my future. Responsible, right?",
-          "My list of countries to visit is already 50 long."
+          "Isn't money safest when you just look at it and don't spend it?",
+          "A trip around the world! I have 50 countries on my list."
         ],
         "baa": [
           "Money is only worth it when the person spending it smiles.",
-          "I'd save every yen for my old age.",
+          "At my age, I worry about what lies ahead.",
           "My grandkids' happy faces are the best treat there is."
         ],
         "kid": [
           "I'm already on my third piggy bank.",
-          "I'd travel the world to see all the bugs!",
+          "I want to go see beetles all over the world!",
           "I love watching the number in my bank book go up."
         ],
         "rei": [
           "I'm tired of the view from my study window.",
-          "I'd save it. A writer never knows what tomorrow brings.",
+          "A writer never knows about tomorrow. The more put aside, the better.",
           "I'm tired of locked rooms. My next setting should be somewhere I've never seen."
         ],
         "luna": [
           "Luck goes bad if you hoard it.",
-          "I'd save it to build my fortune-telling palace.",
-          "Money is like luck. Hold it too tight and it slips away."
+          "I'd like to build my own fortune house someday. That's what it's for.",
+          "I give it away. Money you clutch scares off luck."
         ],
         "tokyo": [
           "Edo guys get restless holding on to money.",
-          "I'd save it all for retirement.",
+          "Maybe I'll lock it in the storehouse so I'm not stuck when I'm old.",
           "Never keep money overnight! I'd hand it all out!"
         ],
         "kyoto": [
           "I'm always envious of the foreign stories I hear at parties.",
-          "I'd save up to own my own teahouse someday.",
+          "My dream is to own my own teahouse someday.",
           "I want to see Paris and New York with my own eyes."
         ],
         "osaka": [
           "Finding the shop that's one yen cheaper is my life's purpose!",
-          "I'd share it with the neighbors and take everyone drinking!",
-          "Grinning at my bankbook is the best!"
+          "I'd treat the whole neighborhood to somethin' good.",
+          "Save it all! Grinning at my bankbook is the best."
         ],
         "hokkaido": [
           "Since the new machine came, the monthly payments are brutal.",
-          "I'd travel to ranches all over the world.",
+          "I'd like to see what ranches in other countries are like.",
           "Still 10 years left to pay on that tractor."
         ],
         "okinawa": [
           "On the island, helping each other matters most~",
-          "I'd save to buy a new boat~",
+          "My boat is getting old~",
           "Yuimaaru~ share it with everyone on the island~"
         ]
       },
@@ -492,57 +584,57 @@
       "hints": {
         "oji": [
           "I live for that first cold one after a good sweat.",
-          "I look forward to organizing the cherry blossom party every year.",
+          "Every year I look forward to hosting the party under the cherry blossoms.",
           "When the beer gardens open, I can't wait to get off work."
         ],
         "jk": [
           "I kinda love walking with my face buried in a scarf.",
-          "Summer! Beach! Fireworks! You know?",
-          "There's someone I want to see the Christmas lights with~"
+          "A season without the beach and fireworks? No way.",
+          "Winter! There's someone I want to see the Christmas lights with."
         ],
         "baa": [
           "When the trees in the garden turn white and pink.",
-          "Winter, with oranges under the kotatsu, is the best.",
+          "Mandarins under the kotatsu. That is true happiness.",
           "I love it when the cherry blossoms bloom and the birds start singing."
         ],
         "kid": [
           "Stepping on dry leaves and hearing them crunch is fun.",
-          "Summer, duh! That's when summer break is!",
+          "The season with a long break and bug catching!",
           "Roasted sweet potatoes, and I get to collect acorns!"
         ],
         "rei": [
           "When your breath turns white, every mystery looks deeper.",
-          "Murders under cherry blossoms. Spring is easy to write.",
-          "Long nights and footprints in the snow. Every story needs both."
+          "Crimes under the cherry blossoms. An easy season to write.",
+          "Winter. Long nights and footprints in the snow."
         ],
         "luna": [
           "When the sky is clearest and the nights start growing long.",
-          "Winter, when the most constellations are visible.",
+          "I love freezing nights when the most constellations show.",
           "My season is when the moon looks its loveliest all year."
         ],
         "tokyo": [
           "When the Sumida River turns pink, business booms.",
-          "Summer fireworks season earns me the most!",
+          "Fireworks nights bring the most customers. Payday!",
           "Running a rickshaw under full cherry blossoms is the best!"
         ],
         "kyoto": [
           "When temple gardens turn red and yellow.",
-          "Summer, with the Gion Festival, is our season.",
+          "The time of the Gion festival is our season.",
           "The autumn leaves in Arashiyama calm my heart."
         ],
         "osaka": [
           "The season with festivals on boats, I can't resist!",
-          "Winter's all about pufferfish hot pot!",
+          "Hot pot season is the best, no doubt.",
           "Beer under the Tenjin Festival fireworks is the best!"
         ],
         "hokkaido": [
           "That season is short here, so we treasure it big time.",
-          "Winter! The Snow Festival is awesome!",
-          "The season when the lavender fields turn purple, that's the one."
+          "When the pure white snow statues line up, that's the best.",
+          "Summer! Hokkaido summers are short, but they're the best."
         ],
         "okinawa": [
           "The season when the sea is bluest~",
-          "Cool winter is nice~",
+          "I like it when the wind cools down and life gets easy~",
           "Beaches open and I can dive every day, the best~"
         ]
       },
@@ -571,23 +663,23 @@
       "hints": {
         "oji": [
           "When I grab the mic, I'm young again.",
-          "I've been practicing the latest songs to keep up with the kids.",
-          "I still have all my old records at my parents' place."
+          "I've been practicing what's trending, to keep up with the young folks.",
+          "Old classics. I still have every record from back then."
         ],
         "jk": [
           "If nobody knows the song, nobody gets hyped.",
-          "I just listen~ I'll do the tambourine.",
+          "I'm a no-mic girl. I love hyping people up.",
           "If it's going viral in videos, I can probably sing it."
         ],
         "baa": [
           "Me, I'm happiest keeping my hands busy.",
-          "I could sing the old pop songs all night.",
+          "I can sing all the hits from when I was young.",
           "I'm on tambourine duty. That's the fun part."
         ],
         "kid": [
           "I know every transformation song by heart!",
-          "The newest hits! Then I'll be popular in class!",
-          "Every Sunday morning I practice in front of the TV!"
+          "I memorized every song that's popular in my class!",
+          "Anime songs! I practice the Sunday-morning anime song every week."
         ],
         "rei": [
           "I prefer to be the one observing.",
@@ -596,23 +688,23 @@
         ],
         "luna": [
           "I miss the sound of the needle dropping on a record.",
-          "Anime songs? Oh yes, magical girl songs are my specialty.",
+          "Songs from magical-girl anime? Leave them to me.",
           "Songs that were popular before I became “Luna.”"
         ],
         "tokyo": [
           "My blood boils when carrying the festival shrine.",
-          "I'd sing an old enka ballad, soulful-like.",
+          "I'll croon an old soulful one, nice and slow.",
           "Forget the mic, I'm on chants and calls!"
         ],
         "kyoto": [
           "I have a hobby I keep secret from customers.",
-          "I can sing party songs all night.",
+          "I can sing teahouse party songs all night.",
           "I secretly love songs from magical girl anime."
         ],
         "osaka": [
           "Back in the day, I ruled the disco.",
-          "Auntie's on hand claps.",
-          "Pop songs from those days? I know every dance move!"
+          "Auntie's on clapping and cheering!",
+          "Showa-era pop! I've got the dance moves down, too."
         ],
         "hokkaido": [
           "My daughter taught me the new stuff.",
@@ -621,8 +713,8 @@
         ],
         "okinawa": [
           "I bring my sanshin~",
-          "I sing the newest songs young people like~",
-          "Old island songs and nostalgic pop~"
+          "I sing the new songs my grandkid taught me~",
+          "Showa pop and island songs~ The nostalgic ones are best~"
         ]
       },
       "reasons": {
@@ -650,57 +742,57 @@
       "hints": {
         "oji": [
           "I need a reason to go walking on my day off.",
-          "Cats are great. So low maintenance.",
-          "With a walk as an excuse, no one complains when I laze around on weekends."
+          "One that needs little care and curls up under the kotatsu.",
+          "A dog. It gives me an excuse to go for walks."
         ],
         "jk": [
           "One that doesn't come when called. That's just right.",
-          "A parakeet! Talking birds are so cute, right?",
+          "One that learns words and talks to me? So cute, right?",
           "People say I'm moody just like them."
         ],
         "baa": [
           "Mornings are happier with someone singing to me.",
-          "A guard dog would make me feel safe.",
+          "One that barks to warn me at night makes me feel safe.",
           "It says \"good morning\" to me from its cage."
         ],
         "kid": [
           "Animals with scales are so cool, right?",
-          "A dog! I wanna play frisbee!",
+          "I want a buddy who catches Frisbees!",
           "I want to watch one shed its skin!"
         ],
         "rei": [
           "I want a partner who can learn words.",
-          "Every writer has a cat, don't they?",
+          "A companion curled up on the study chair. Every writer has one.",
           "A partner who talks back could help me rehearse dialogue."
         ],
         "luna": [
           "I want one whose eyes can see in the dark.",
-          "The snake is a symbol of wisdom. Fitting for me.",
-          "My best assistant is the one whose eyes glow at night."
+          "Creatures that shed their skin are symbols of wisdom.",
+          "A black cat. One whose eyes glow at night is my best assistant."
         ],
         "tokyo": [
           "I want a buddy who can run with me.",
-          "Cats are carefree, kinda like an Edo guy.",
+          "Free-spirited and wandering off, kinda like an Edo guy.",
           "One that runs alongside while I pull the rickshaw."
         ],
         "kyoto": [
           "Our teahouse has a fickle little mascot too.",
-          "Listening to birdsong is so elegant.",
+          "I want one that sings sweetly in the morning.",
           "I love the ones that curl up napping on the veranda."
         ],
         "osaka": [
           "I want one that'll chat with me.",
-          "A guard dog would make me feel safe.",
-          "I want one that learns to say 'Thanks for coming!'"
+          "One that guards the house while I'm out.",
+          "A bird! I want a parakeet that learns to say \"Thanks for comin'!\""
         ],
         "hokkaido": [
           "I want a reliable coworker to round up the cows.",
-          "A cat to keep the mice away.",
+          "One that chases the mice out of the barn.",
           "One that runs around the big ranch chasing cows."
         ],
         "okinawa": [
           "On the island, they're everywhere~",
-          "I want to keep an Okinawa rail~",
+          "I want a bird that can't fly, one you only meet in the forest~",
           "The ones waiting at the port for fish scraps are so cute~"
         ]
       },
@@ -729,58 +821,58 @@
       "hints": {
         "oji": [
           "All the week's fatigue is sitting on my back.",
-          "I'd take the family out somewhere, I suppose.",
-          "A morning without an alarm. The ultimate luxury."
+          "Maybe I'll take the family for a drive somewhere far.",
+          "Just sleep. A morning without an alarm is the greatest luxury."
         ],
         "jk": [
           "Staying still would be such a waste, right?",
-          "Sleep all day, obviously.",
+          "A day you never leave your futon? Isn't that the best?",
           "Did you know shops are empty on weekdays?"
         ],
         "baa": [
           "There's a spot that's been bothering me for ages.",
-          "I'd love a trip somewhere far, for once.",
+          "I'd like to take a train and walk around a town I don't know.",
           "I really should do something about that closet…"
         ],
         "kid": [
           "I wanna continue from my save point already!",
-          "I'll do my homework and clean my room!",
-          "Three more levels and I can beat the boss."
+          "I'll put all my messy toys back in the box!",
+          "Games! Three more levels and I can beat the boss."
         ],
         "rei": [
           "If I can't see my desk, I can't write.",
-          "I'd go out into town. For research, of course.",
+          "I'd wander an unfamiliar town and call it research.",
           "A messy room is just like a messy deduction."
         ],
         "luna": [
           "On a day off, I go wherever the stars are kind.",
-          "I'd sleep all day, bathing in moonlight.",
+          "I'd doze all day, bathed in moonlight.",
           "My lucky direction for the day is never inside the house."
         ],
         "tokyo": [
           "If I sit still, my legs start itching.",
-          "On a rare day off, sleeping all day is the way!",
+          "On a rare day off, I ain't leavin' my futon.",
           "Even on days off, I walk around the town I usually run."
         ],
         "kyoto": [
           "Practice and parties every day. I'm truly tired.",
-          "On days off, I tour temples.",
+          "Visiting quiet temples is my day-off joy.",
           "I want to sleep until noon without an alarm."
         ],
         "osaka": [
           "I'm weak to the words 'today only'!",
-          "I'd tidy up at home nice and slow.",
+          "For once, I'll make the whole house sparkle.",
           "Department store sale! I'm in line first thing!"
         ],
         "hokkaido": [
           "I'm up at 4 every day. I want to take it easy for once.",
-          "I'd go for a drive.",
+          "I'd drive out to a hot spring far away.",
           "My dream is to turn off the alarm and sleep till noon."
         ],
         "okinawa": [
           "When the weather's nice, I can't sit still~",
-          "I'd nap at home~",
-          "Take the boat out and fish in the beautiful sea~"
+          "I'd lounge on the veranda all day~",
+          "I'd go out~ Take the boat out and fish at sea~"
         ]
       },
       "reasons": {
@@ -808,58 +900,58 @@
       "hints": {
         "oji": [
           "I like things plain-looking but full of flavor.",
-          "Salmon, the classic, of course.",
+          "The orange grilled-fish one, of course.",
           "Dark and plain, but the more you chew, the better it gets. Like me."
         ],
         "jk": [
           "Do you know which one sells best at convenience stores?",
-          "I go with pickled plum. For my health~",
-          "Honestly, I'll eat anything if it has mayo on it."
+          "The red sour one. I heard it's good for your skin~",
+          "Tuna mayo! I love anything with mayo on it."
         ],
         "baa": [
           "Every June my kitchen smells wonderful.",
-          "Tuna mayo, they call it? I love what young people eat.",
+          "I like the one with white sauce that young people love, too.",
           "Every June, I pickle them myself."
         ],
         "kid": [
           "The pinkish one!",
-          "Sour plums don't scare me!",
+          "I can handle the sour red one!",
           "The orange fish one! I like that it has no bones."
         ],
         "rei": [
           "After an all-nighter, I crave something rich.",
-          "Kelp, for a refined taste. Very writerly, no?",
+          "Something black and plain suits a writer, doesn't it?",
           "On all-nighters, something from the sea in a white sauce feeds my brain."
         ],
         "luna": [
           "My morning begins with a tiny red sun.",
-          "Kelp, a gift from the sea, brings good luck.",
+          "A gift of the sea, black and thin, brings good luck.",
           "A little red, sour charm, one every morning."
         ],
         "tokyo": [
           "The pink grilled fish is the best!",
-          "Edo guys want sour plums!",
-          "That classic, like morning grilled salmon!"
+          "An Edo guy likes it so sour your lips pucker!",
+          "Salmon. The classic, like morning grilled salmon."
         ],
         "kyoto": [
           "Something rich that I keep secret from customers.",
-          "I'm from Kyoto, so simmered kelp.",
+          "I'm from Kyoto, so something from the sea, simmered sweet and salty.",
           "I end up buying the one with white sauce at the convenience store."
         ],
         "osaka": [
           "Osaka broth can't start without this.",
-          "Classic salmon, of course.",
+          "The orange fish one. That's the classic, right?",
           "The dark, sweet-salty one goes so well with rice!"
         ],
         "hokkaido": [
           "The fish from back home that swims upriver.",
-          "Kelp's a Hokkaido specialty too.",
+          "That black stuff for broth is a Hokkaido specialty too.",
           "Hokkaido's autumn flavor, the pink meat is the best."
         ],
         "okinawa": [
           "Okinawa eats the most of a certain canned food in Japan~",
-          "Okinawan pickled plums are sour~",
-          "Canned fish mixed with white sauce~"
+          "Okinawa's red sour ones taste different~",
+          "Tuna mayo~ Canned tuna mixed with mayo~"
         ]
       },
       "reasons": {
@@ -887,57 +979,57 @@
       "hints": {
         "oji": [
           "I'd love a life where lazing around all day is fine.",
-          "Me again. I want to meet my family again.",
+          "The same life is fine. I want to meet my family again.",
           "Something that gets called cute even if it sleeps all day."
         ],
         "jk": [
           "I wanna shop without looking at price tags.",
-          "A bird, so I can fly free~",
+          "I want to spread my wings and go anywhere~",
           "I'd buy every single piece of my fave's merch."
         ],
         "baa": [
           "There's nothing at all I'd want to redo.",
-          "Super rich, so I could live in luxury.",
+          "Just once, I'd like to shop without looking at price tags.",
           "I'd take the same life. I want to meet the same person again."
         ],
         "kid": [
           "I wanna look down on the whole town from up high!",
-          "Super rich, so I can buy every game!",
-          "I want to see my school from up in the sky!"
+          "Rich enough to buy every game!",
+          "A bird! I want to see my school from the sky."
         ],
         "rei": [
           "I want a body that walks without a sound.",
-          "A bird. From above, every trick is plain to see.",
+          "Looking down from the sky, every trick is laid bare.",
           "I want a form that can slip in anywhere without anyone suspecting."
         ],
         "luna": [
           "I want to watch the rest of this life once more.",
-          "A free-spirited cat would suit me.",
+          "I'd like to lounge in the sun, free as I please.",
           "I've already seen the whole future. I want to check my answers."
         ],
         "tokyo": [
           "I think this job is my true calling.",
-          "I wanna be a bird and fly over Tokyo!",
-          "Even reborn, I wanna pull a rickshaw in Asakusa again."
+          "I'd love to spread my wings over Tokyo.",
+          "Me again. I wanna pull a rickshaw in Asakusa again."
         ],
         "kyoto": [
           "I'd like to be something free from all the rules.",
-          "Super rich, partying every day.",
+          "I'd like to be wealthy enough to enjoy parties every day.",
           "I want to spread my wings and fly over the Kamo River."
         ],
         "osaka": [
           "I wanna shop without looking at price tags.",
-          "I'd be born an auntie again!",
+          "Another round as an Osaka auntie is fine by me.",
           "A life where I win the lottery jackpot!"
         ],
         "hokkaido": [
           "I want to look down on this huge land from above.",
-          "A cat sleeping by the stove sounds good.",
+          "I wanna curl up by the stove all day.",
           "I want to fly the big sky like a red-crowned crane."
         ],
         "okinawa": [
           "Island life is the happiest~",
-          "A bird flying from island to island~",
+          "I'd like to ride the wind from island to island~",
           "Born a fisherman again, catching fish in the same sea~"
         ]
       },
@@ -966,37 +1058,37 @@
       "hints": {
         "oji": [
           "Playing in the dirt helps me forget about work.",
-          "My team talked me into streaming videos.",
-          "On weekends I talk to the little red ones on my balcony."
+          "My staff talked me into chatting in front of a camera.",
+          "Home gardening. On weekends I talk to my balcony tomatoes."
         ],
         "jk": [
           "I'm on my third homemade fan sign.",
-          "Working out to get slim by summer!",
+          "I decided to get abs by summer!",
           "I'm saving all my part-time pay for the concert."
         ],
         "baa": [
           "My grandkids taught me a new hobby.",
-          "I'm growing tomatoes in the garden.",
+          "Every day I go check the red fruit growing in the yard.",
           "My grandson taught me. Now 300 people have subscribed!"
         ],
         "kid": [
           "Look, look! My arm got a little harder!",
-          "I'm a big fan of an idol!",
+          "I'm secretly making an idol fan sign!",
           "50 push-ups a day. I'm gonna be a pro wrestler!"
         ],
         "rei": [
           "Writing detectives takes stamina too.",
-          "I grow herbs on my balcony.",
+          "I'm growing fragrant leaves on my balcony.",
           "Lumps of iron keep piling up in the corner of my study."
         ],
         "luna": [
           "These days I gaze into a camera lens more than my crystal ball.",
-          "I grow herbs in my garden by the phases of the moon.",
-          "A thousand guests visit me through my crystal ball every night."
+          "I grow plants in the garden in time with the moon's phases.",
+          "Streaming fortune-telling videos. A thousand people watch every night."
         ],
         "tokyo": [
           "I run with people every day. My body's my capital.",
-          "I'm cheering on my fave idol!",
+          "I've got my fave's photo secretly taped inside my rickshaw.",
           "200 squats every night so I can climb hills!"
         ],
         "kyoto": [
@@ -1006,17 +1098,17 @@
         ],
         "osaka": [
           "People all over Japan listen to Auntie's chatter.",
-          "I'm growing tomatoes on the balcony.",
+          "The red fruit on my balcony grew like crazy this year.",
           "I taught haggling on camera and got 10,000 subscribers!"
         ],
         "hokkaido": [
           "Not just cows. The field veggies are cute too.",
-          "I work out all winter.",
-          "I grow potatoes and corn in my own field."
+          "All winter, I lift big chunks of iron.",
+          "Gardening. I grow potatoes and corn in my own field."
         ],
         "okinawa": [
           "I'm growing a green veggie, bitter but healthy~",
-          "My grandkid taught me to stream videos~",
+          "My grandkid taught me, and now I sing in front of a camera~",
           "The bitter melons in my garden did great this year~"
         ]
       },
