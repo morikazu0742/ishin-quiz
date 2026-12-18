@@ -156,6 +156,8 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #solo .card{margin-bottom:14px}
 #solo .desc{color:var(--mute);font-size:15px;margin:0 0 14px}
 .avatar{flex:none;display:block}
+.startbtn{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 6px 18px rgb(0 0 0 / .3)}
+.startbtn:disabled{opacity:1;background:color-mix(in srgb,var(--ink) 45%,var(--bg))}
 .cast{margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cast button{display:grid;justify-items:center;text-align:center;gap:2px;background:var(--bg);border:4px solid transparent;padding:10px 4px;font-size:16px;transition:transform .1s}
 .cast button:active{transform:scale(.97)}

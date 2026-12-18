@@ -224,7 +224,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
               </button>
             ))}
           </div>
-          <button className="go" disabled={!char} onClick={start}>
+          <button className="go startbtn" disabled={!char} onClick={start}>
             {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
           </button>
           {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
