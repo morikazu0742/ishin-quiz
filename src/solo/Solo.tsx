@@ -16,9 +16,9 @@ import { ANSWERS, CHARS, CHAR_COLORS, HARD, LIE, LOCKED, type CharId, type SoloQ
 const BEST_KEY = 'ishinSoloScoreByChar';
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
-const LIMIT_S = 8;
+const LIMIT_S = 10;
 /** ヒントが出る秒。待つほどはっきりしたヒントが出るが、得点は減る */
-const HINT_AT_S = [0, 2.5, 5];
+const HINT_AT_S = [0, 3, 6];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
@@ -264,7 +264,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
 
   const next = () => {
     SE.tap();
-    if (i + 1 < rounds.length) { setI(i + 1); return; }
+    if (i + 1 < rounds.length) { setShown(1); setI(i + 1); return; }
     setDone(true);
     window.scrollTo(0, 0);
     played.current++;
@@ -308,7 +308,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             <small>{t(`chars.${char}.profile`)}</small>
           </div>
         </div>
-        <div className="hints" key={i}>
+        <div className="hints" key={`hints-${i}`}>
           {r.hints.map((h, k) => (
             <p key={h} className={`bubble${k ? ' more' : ''}${!answered && k >= shown ? ' wait' : ''}${answered && h === LIE ? ' lie' : ''}`} style={{ borderColor: CHAR_COLORS[char] }}>
               {qd.hints[char][h]}
@@ -318,7 +318,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         </div>
         <p className="hint">{t('ask', { name: name(char) })}</p>
         <h2 className="q">{qd.q}</h2>
-        <div className="opts" key={i}>
+        <div className="opts" key={`opts-${i}`}>
           {r.order.map((k) => (
             <button
               key={k}
