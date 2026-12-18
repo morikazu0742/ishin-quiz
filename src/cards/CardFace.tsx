@@ -1,20 +1,34 @@
-import { useRef, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pixel } from '../solo/Pixel';
 import { ALL_CARDS, tierOfCard } from './cards';
-import { CARD_SPRITES } from './sprites';
+import { CARD_FRAMES, CARD_SPRITES } from './sprites';
+
+const FRAME_MS = 450;
+
+function useFrame(count: number) {
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    if (count < 2) return;
+    const id = setInterval(() => setFrame((f) => (f + 1) % count), FRAME_MS);
+    return () => clearInterval(id);
+  }, [count]);
+  return frame;
+}
 
 export function CardFace({ id }: { id: string }) {
   const { t } = useTranslation('cards');
   const tier = tierOfCard(id);
   const [name, line] = t(`cards.${id}`, { returnObjects: true }) as [string, string];
+  const frames = [CARD_SPRITES[id], ...(CARD_FRAMES[id] ?? [])];
+  const frame = useFrame(frames.length);
   return (
     <div className={`tcard front t${tier}`}>
       <div className="tc-top">
         <span>{(t('tiers', { returnObjects: true }) as string[])[tier]}</span>
         <i>{'◆'.repeat(tier + 1)}</i>
       </div>
-      <div className="tc-art"><Pixel sprite={CARD_SPRITES[id]} size={120} box={16} label={name} /></div>
+      <div className="tc-art"><Pixel sprite={frames[frame]} size={120} box={16} label={name} /></div>
       <b className="tc-name">{name}</b>
       <p className="tc-line">{line}</p>
       <div className="tc-foot"><span>{t('packName')}</span><span>{`No.${String(ALL_CARDS.indexOf(id) + 1).padStart(2, '0')}`}</span></div>
