@@ -10,7 +10,7 @@ import {
 import { playBgm, stopBgm } from './lib/bgm';
 import { SE, setMuted } from './lib/sound';
 import {
-  loadMute, loadNames, loadPacks, loadTheme, saveMute, saveNames, savePacks, saveTheme, type Theme,
+  isFirstRun, loadMute, loadNames, loadPacks, loadTheme, saveMute, saveNames, savePacks, saveOnboarded, saveTheme, type Theme,
 } from './lib/storage';
 import { Album } from './cards/Album';
 import { Help } from './screens/Help';
@@ -25,6 +25,8 @@ const Online = lazy(() => import('./online/Online'));
 const Solo = lazy(() => import('./solo/Solo'));
 // ブラウザで招待リンク（?room=XXXXXX）から開いたら、そのまま参加画面へ
 const inviteCode = new URLSearchParams(location.search).get('room') ?? '';
+// 初めての人はトップの2択で迷わせず、ひとりで遊ぶの練習1回に直行させる
+const firstRun = !inviteCode && isFirstRun();
 
 type Screen = 'mode' | 'online' | 'solo' | 'album' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
 type Modal =
@@ -34,7 +36,7 @@ type Modal =
 
 export function App() {
   const { t } = useTranslation();
-  const [screen, setScreen] = useState<Screen>(inviteCode ? 'online' : 'mode');
+  const [screen, setScreen] = useState<Screen>(inviteCode ? 'online' : firstRun ? 'solo' : 'mode');
   const [helpFrom, setHelpFrom] = useState<'mode' | 'set'>('mode');
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
@@ -63,6 +65,7 @@ export function App() {
   const updateGot = (next: Record<string, number>) => { setGot(next); savePacks(next); };
 
   useEffect(() => { void refreshContent(); }, []);
+  useEffect(() => { if (firstRun) saveOnboarded(); }, []);
 
   useEffect(() => { window.scrollTo(0, 0); }, [screen, passTo]);
 
@@ -223,7 +226,7 @@ export function App() {
       )}
       {screen === 'solo' && (
         <Suspense>
-          <Solo onExit={() => setScreen('mode')} />
+          <Solo tutorial={firstRun} onExit={() => setScreen('mode')} />
         </Suspense>
       )}
       {screen === 'title' && (
