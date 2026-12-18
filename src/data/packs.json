@@ -1,5 +1,6 @@
 [
   { "id": "base", "lock": "free" },
+  { "id": "party", "lock": "free" },
   { "id": "memo", "lock": "ad" },
   { "id": "honne", "lock": "paid", "price": "¥160", "sku": "pack_honne" },
   { "id": "moshi", "lock": "paid", "price": "¥160", "sku": "pack_moshi" }

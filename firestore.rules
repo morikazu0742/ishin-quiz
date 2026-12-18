@@ -15,7 +15,7 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if signedIn() && code.matches('^[A-Z0-9]{6}$') && expires()
         && request.resource.data.host == request.auth.uid && request.resource.data.phase == 'lobby'
-        && request.resource.data.rule in ['star', 'sync']
+        && request.resource.data.rule in ['star', 'sync', 'stream']
         && request.resource.data.qs is list && request.resource.data.qs.size() <= 40;
       allow update: if signedIn() && resource.data.host == request.auth.uid
         && request.resource.data.diff(resource.data).unchangedKeys().hasAll(['host', 'rule', 'qs', 'createdAt', 'expireAt'])
@@ -23,8 +23,11 @@ service cloud.firestore {
 
       match /players/{uid} {
         allow read: if signedIn();
-        allow create, update: if request.auth.uid == uid && room().phase == 'lobby' && expires()
-          && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 10;
+        function validName() { return request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 10; }
+        // 配信モードは途中参加できる
+        allow create: if request.auth.uid == uid && expires() && validName()
+          && (room().phase == 'lobby' || (room().rule == 'stream' && room().phase != 'done'));
+        allow update: if request.auth.uid == uid && room().phase == 'lobby' && expires() && validName();
       }
 
       // 各自の答え。答え合わせになるまで本人以外は読めない
