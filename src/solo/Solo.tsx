@@ -7,7 +7,8 @@ import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
 import { ANSWERS, CHARS, CHAR_COLORS, type CharId, type SoloQuestion } from './chars';
 
-const BEST_KEY = 'ishinSoloBest';
+const BEST_KEY = 'ishinSoloBestByChar';
+const CHAR_KEY = 'ishinSoloChar';
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 
@@ -49,21 +50,22 @@ function AdAsk({ onDone, onCancel }: { onDone: () => void; onCancel: () => void 
 
 interface Round {
   q: number;
-  char: CharId;
   /** 表示順 → 元の選択肢番号 */
   order: number[];
   pick: number | null;
 }
 
-function newRounds(): Round[] {
-  // キャラが偏らないよう、4人を順番に混ぜた列から割り当てる
-  const chars = [...shuffle(CHARS), ...shuffle(CHARS), ...shuffle(CHARS)];
-  return shuffle(ANSWERS.map((_, q) => q)).map((q, k) => ({
-    q, char: chars[k], order: shuffle([0, 1, 2, 3]), pick: null,
-  }));
-}
+const newRounds = (): Round[] =>
+  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), pick: null }));
 
-const loadBest = () => Number(localStorage.getItem(BEST_KEY) ?? 0);
+type Best = Partial<Record<CharId, number>>;
+const loadBest = (): Best => {
+  try { return JSON.parse(localStorage.getItem(BEST_KEY) ?? '{}') as Best; } catch { return {}; }
+};
+const loadChar = (): CharId | null => {
+  const c = localStorage.getItem(CHAR_KEY);
+  return CHARS.find((x) => x === c) ?? null;
+};
 
 export default function Solo({ onExit }: { onExit: () => void }) {
   const { t } = useTranslation('solo');
@@ -74,9 +76,11 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
   const [best, setBest] = useState(loadBest);
+  const [char, setChar] = useState(loadChar);
   const [asking, setAsking] = useState(false);
   const played = useRef(0);
 
+  const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
   const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); };
   // 1回目は無料。2回目以降は始める前に広告をお願いする
   const start = () => {
@@ -86,7 +90,8 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const adAsk = asking && <AdAsk onDone={begin} onCancel={() => setAsking(false)} />;
   const quit = () => { SE.tap(); setRounds(null); };
 
-  if (!rounds) {
+  if (!rounds || !char) {
+    const charBest = char ? best[char] ?? 0 : 0;
     return (
       <section id="solo">
         <div className="ph">
@@ -95,24 +100,32 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         </div>
         <div className="card">
           <p className="desc">{t('intro')}</p>
-          <ul className="cast">
+          <div className="cast" role="radiogroup" aria-label={t('pick')}>
             {CHARS.map((c) => (
-              <li key={c}>
+              <button
+                key={c}
+                role="radio"
+                aria-checked={c === char}
+                style={c === char ? { borderColor: CHAR_COLORS[c] } : undefined}
+                onClick={() => choose(c)}
+              >
                 <Avatar id={c} size={56} />
                 <b>{name(c)}</b>
                 <small>{t(`chars.${c}.profile`)}</small>
-              </li>
+              </button>
             ))}
-          </ul>
-          <button className="go" onClick={start}>{t('start', { n: ANSWERS.length })}</button>
-          {best > 0 && <p className="wait">{t('best', { n: best, total: ANSWERS.length })}</p>}
+          </div>
+          <button className="go" disabled={!char} onClick={start}>
+            {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
+          </button>
+          {charBest > 0 && <p className="wait">{t('best', { n: charBest, total: ANSWERS.length })}</p>}
         </div>
         {adAsk}
       </section>
     );
   }
 
-  const isHit = (r: Round) => r.pick === ANSWERS[r.q][r.char];
+  const isHit = (r: Round) => r.pick === ANSWERS[r.q][char];
   const hits = rounds.filter(isHit).length;
 
   if (done) {
@@ -121,26 +134,18 @@ export default function Solo({ onExit }: { onExit: () => void }) {
       <section id="res">
         <p className="lbl">{t('resultLabel')}</p>
         <p className="pct">{t('score', { n: hits, total })}</p>
-        <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`)}</p>
-        <ul className="rank">
-          {CHARS.map((c) => {
-            const mine = rounds.filter((r) => r.char === c);
-            return (
-              <li key={c}>
-                <Avatar id={c} size={40} />
-                <span>{name(c)}</span>
-                <small>{t('perChar', { n: mine.filter(isHit).length, total: mine.length })}</small>
-              </li>
-            );
-          })}
-        </ul>
+        <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
+        <div className="reveal">
+          <Chibi id={char} label={name(char)} />
+          <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${hits >= 7 ? 'hit' : 'miss'}`)}</p>
+        </div>
         <ul className="log">
           {rounds.map((r, k) => {
             const qd = questions[r.q];
             return (
               <li key={k}>
                 <b>{qd.q}</b>
-                {t('log', { name: name(r.char), answer: qd.o[ANSWERS[r.q][r.char]] })}
+                {t('log', { name: name(char), answer: qd.o[ANSWERS[r.q][char]] })}
                 <span className={isHit(r) ? 'ok' : 'ng'}>{isHit(r) ? '○' : '×'}</span>
               </li>
             );
@@ -155,7 +160,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
 
   const r = rounds[i];
   const qd = questions[r.q];
-  const answer = ANSWERS[r.q][r.char];
+  const answer = ANSWERS[r.q][char];
   const answered = r.pick !== null;
   const ok = isHit(r);
 
@@ -170,7 +175,11 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     setDone(true);
     played.current++;
     SE.fan((hits / rounds.length) * 100);
-    if (hits > best) { localStorage.setItem(BEST_KEY, String(hits)); setBest(hits); }
+    if (hits > (best[char] ?? 0)) {
+      const b = { ...best, [char]: hits };
+      localStorage.setItem(BEST_KEY, JSON.stringify(b));
+      setBest(b);
+    }
   };
 
   const optClass = (k: number) => {
@@ -188,23 +197,23 @@ export default function Solo({ onExit }: { onExit: () => void }) {
       </div>
       <div className="card">
         <div className="speaker">
-          <Avatar id={r.char} label={name(r.char)} />
+          <Avatar id={char} label={name(char)} />
           <div>
-            <b>{name(r.char)}</b>
-            <small>{t(`chars.${r.char}.profile`)}</small>
+            <b>{name(char)}</b>
+            <small>{t(`chars.${char}.profile`)}</small>
           </div>
         </div>
-        <p className="bubble" style={{ borderColor: CHAR_COLORS[r.char] }} key={`${i}-${answered}`}>
-          {answered ? t(`chars.${r.char}.${ok ? 'hit' : 'miss'}`) : qd.hints[r.char]}
+        <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }} key={`${i}-${answered}`}>
+          {answered ? t(`chars.${char}.${ok ? 'hit' : 'miss'}`) : qd.hints[char]}
         </p>
-        <p className="hint">{t('ask', { name: name(r.char) })}</p>
+        <p className="hint">{t('ask', { name: name(char) })}</p>
         <h2 className="q">{qd.q}</h2>
         <div className="opts" key={i}>
           {r.order.map((k) => (
             <button
               key={k}
               className={optClass(k)}
-              style={answered && k === answer ? { background: CHAR_COLORS[r.char] } : undefined}
+              style={answered && k === answer ? { background: CHAR_COLORS[char] } : undefined}
               onClick={() => pick(k)}
             >
               {qd.o[k]}
@@ -214,10 +223,10 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         {answered && (
           <div style={{ marginTop: 16 }}>
             <p className={`verdict ${ok ? 'ok' : 'ng'}`}>{t(ok ? 'hit' : 'miss')}</p>
-            <p className="answer">{t('theirAnswer', { name: name(r.char) })}<b>{qd.o[answer]}</b></p>
+            <p className="answer">{t('theirAnswer', { name: name(char) })}<b>{qd.o[answer]}</b></p>
             <div className="reveal">
-              <Chibi id={r.char} label={name(r.char)} />
-              <p className="bubble side" style={{ borderColor: CHAR_COLORS[r.char] }}>{qd.reasons[r.char]}</p>
+              <Chibi id={char} label={name(char)} />
+              <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reasons[char]}</p>
             </div>
             <button className="go" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
               {t(i + 1 < rounds.length ? 'next' : 'seeResult')}

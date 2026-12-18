@@ -102,9 +102,9 @@
     ],
     "soloTitle": "Read Their Mind (solo)",
     "solo": [
-      "Four characters each secretly pick an answer",
-      "Use their one-line hint in the speech bubble to guess it",
-      "After 10 questions, see how many minds you read"
+      "Pick one of the four characters",
+      "Use their one-line hint in the speech bubble to guess what they secretly chose",
+      "After 10 questions, see how many you got right"
     ],
     "tipsTitle": "Tips",
     "tips": [
