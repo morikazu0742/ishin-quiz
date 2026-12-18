@@ -9,6 +9,11 @@ on:
         description: "versionCode（空欄なら実行番号を使う。前回 Play に出した値より大きくすること）"
         required: false
         default: ""
+      track:
+        description: "Play にアップロードするトラック（none ならアップロードせず Artifacts に置くだけ）"
+        type: choice
+        options: [alpha, internal, none]
+        default: alpha
 
 jobs:
   build-release-aab:
@@ -18,6 +23,8 @@ jobs:
 
       - name: Check app settings and secrets
         env:
+          TRACK: ${{ github.event.inputs.track }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -34,6 +41,9 @@ jobs:
           [ -z "$KEYSTORE_PASSWORD" ] && missing="$missing ANDROID_KEYSTORE_PASSWORD"
           [ -z "$KEY_ALIAS" ]         && missing="$missing ANDROID_KEY_ALIAS"
           [ -z "$KEY_PASSWORD" ]      && missing="$missing ANDROID_KEY_PASSWORD"
+          if [ "${TRACK:-none}" != none ] && [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            missing="$missing PLAY_SERVICE_ACCOUNT_JSON（Play に送らないなら track を none に）"
+          fi
           if [ -n "$missing" ]; then
             echo "::error::Secrets が未登録です:$missing（docs/release-signing.md を参照）"
             exit 1
@@ -119,3 +129,15 @@ jobs:
           name: ishin-quiz-release-aab-${{ env.VERSION_NAME }}-${{ env.VERSION_CODE }}
           path: dist/*.aab
           retention-days: 30
+
+      - name: Upload to Google Play
+        if: github.event.inputs.track != 'none'
+        uses: r0adkll/upload-google-play@v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.kazumamori.ishinquiz
+          releaseFiles: dist/*.aab
+          releaseName: ${{ env.VERSION_CODE }} (${{ env.VERSION_NAME }})
+          track: ${{ github.event.inputs.track }}
+          status: completed
+          whatsNewDirectory: distribution/whatsnew

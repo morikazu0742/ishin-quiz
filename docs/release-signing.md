@@ -86,8 +86,29 @@ workflow が赤くなったときは、ログの先頭の「Check app settings a
 3. 「テスト → 内部テスト」などのトラックで新しいリリースを作り、`.aab` をアップロードする。
 4. ストア掲載情報・コンテンツのレーティング・データセーフティなどを埋めて審査に出す。
 
+## 6. Play への自動アップロード（任意）
+
+Secret `PLAY_SERVICE_ACCOUNT_JSON` を登録すると、workflow がビルドした AAB をそのまま Play に送ります（最初の1回だけは Play Console から手でアップロードが必要。済み）。
+
+1. [Google Cloud コンソール](https://console.cloud.google.com/) でプロジェクト（`ishin-quiz` で可）を選び、「API とサービス → ライブラリ」で **Google Play Android Developer API** を有効にする。
+2. 「IAM と管理 → サービス アカウント → サービス アカウントを作成」。名前は `play-upload` など。ロールは付けなくてよい。
+3. 作ったサービス アカウントの「鍵 → 鍵を追加 → 新しい鍵を作成 → JSON」で鍵ファイルをダウンロードする。
+4. Play Console の「ユーザーと権限 → 新しいユーザーを招待」で、サービス アカウントのメールアドレス（`...@...iam.gserviceaccount.com`）を招待する。「アプリの権限」でこのアプリを追加し、「テスト トラックへのアプリのリリース」と「製品版へのリリース、デバイスの除外、アプリ署名の使用」をオンにする。
+5. GitHub の Secrets に `PLAY_SERVICE_ACCOUNT_JSON` を追加し、中身に鍵ファイル（JSON）の全文を貼る。鍵ファイルは登録後に削除してよい。
+
+Run workflow のときに `track` を選びます。
+
+| track | 動き |
+| --- | --- |
+| `alpha`（既定） | クローズドテスト（Alpha）に新しいリリースとして公開し、審査に送る |
+| `internal` | 内部テストに公開する |
+| `none` | Play には送らず、Artifacts に置くだけ |
+
+リリースノートは `distribution/whatsnew/whatsnew-<言語>` の中身が使われます。出す前に書き換えて push してください。
+
 ## 出すたびにやること
 
 1. 必要なら `package.json` の `version` を上げて push。
-2. Actions で「Android release (signed AAB)」を実行。
-3. できた `.aab` を Play Console にアップロード。
+2. 必要なら `distribution/whatsnew/` のリリースノートを書き換えて push。
+3. Actions で「Android release (signed AAB)」を実行（`track` を選ぶ）。
+4. 自動アップロードを設定していない場合は、できた `.aab` を Play Console にアップロード。
