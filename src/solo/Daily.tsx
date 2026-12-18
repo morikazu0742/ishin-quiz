@@ -11,7 +11,7 @@ const untilMidnight = () => {
   return { h: Math.floor(min / 60), m: min % 60 };
 };
 
-export function DailyCard({ onPlay }: { onPlay: () => void }) {
+export function DailyCard({ fresh, onPlay }: { fresh?: boolean; onPlay: () => void }) {
   const { t, i18n } = useTranslation('daily');
   const { t: ts } = useTranslation('solo');
   const [day, setDay] = useState(dayNumber);
@@ -34,6 +34,7 @@ export function DailyCard({ onPlay }: { onPlay: () => void }) {
       <div className="body">
         <p className="lbl">
           {t('date', { date })}
+          {fresh && <i className="tag new">{t('ui:mode.new')}</i>}
           {streak >= 2 && <i className="tag streak">{t('streak', { n: streak })}</i>}
         </p>
         <h3>{t('title')}</h3>

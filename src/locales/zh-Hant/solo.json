@@ -3,14 +3,13 @@
   "back": "返回",
   "intro": "選一個角色，猜猜TA的真心話！",
   "start": "猜{{name}}的真心話（{{n}}題）",
-  "tutorialStart": "先和{{name}}玩一局吧！",
+  "tutorialStart": "先和{{name}}練習{{n}}題吧！",
   "coach": "提示裡有一條是場面話（假話）！看穿它，猜出真心話",
   "coachAfter": "蓋了章的就是假話提示。接下來要靠自己看穿喔！",
   "pick": "請選擇角色",
   "tapToStart": "點一下開始",
   "hard": "難題",
   "locked": "看廣告解鎖",
-  "best": "最佳：{{n}}分",
   "qno": "第{{n}}題 / {{total}}",
   "quit": "退出",
   "ask": "{{name}}選了什麼？",
@@ -1571,5 +1570,23 @@
     "charged": "已儲值{{n}}次！",
     "dismissed": "看完廣告才能領取。",
     "failed": "廣告載入失敗。請檢查網路後再試一次。"
+  },
+  "practiceDone": "練習到此結束！到正式遊戲裡猜猜其他角色的真心話吧",
+  "practiceGo": "選擇角色開始正式遊戲",
+  "records": {
+    "btn": "紀錄",
+    "title": "最佳紀錄",
+    "empty": "還沒有紀錄。玩過後，每個角色的最佳分數會顯示在這裡",
+    "legend": "的紀錄會帶有標記",
+    "close": "關閉"
+  },
+  "zshare": {
+    "btn": "分享{{name}}的頁面",
+    "busy": "正在產生圖片…",
+    "failed": "分享失敗，請再試一次。",
+    "complete": "COMPLETE!",
+    "all": "全部",
+    "text": "在默契問答的寶物圖鑑裡，收集了{{name}}的寶物{{n}}/{{total}}個（全部{{all}}/{{allTotal}}） {{url}}",
+    "textComplete": "在默契問答的寶物圖鑑裡，集齊了{{name}}的全部寶物！（全部{{all}}/{{allTotal}}） {{url}}"
   }
 }

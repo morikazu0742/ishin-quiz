@@ -3,14 +3,13 @@
   "back": "Back",
   "intro": "Pick one and guess their real answers!",
   "start": "Guess {{name}}'s answers ({{n}} Qs)",
-  "tutorialStart": "Let's try one round with {{name}}!",
+  "tutorialStart": "Let's practice {{n}} questions with {{name}}!",
   "coach": "One of the hints is a polite lie! Spot it and guess the real answer",
   "coachAfter": "The stamped hint was the lie. From now on, spot it yourself!",
   "pick": "Pick a character",
   "tapToStart": "Tap to start",
   "hard": "Hard",
   "locked": "Watch an ad",
-  "best": "Best: {{n}} pts",
   "qno": "Q{{n}} / {{total}}",
   "quit": "Quit",
   "ask": "What did {{name}} pick?",
@@ -1571,5 +1570,23 @@
     "charged": "Added {{n}} plays!",
     "dismissed": "Watch the ad to the end to get it.",
     "failed": "Couldn't load an ad. Check your connection and try again."
+  },
+  "practiceDone": "That's it for practice! Pick a character and read more true feelings in the real game.",
+  "practiceGo": "Pick a character and play",
+  "records": {
+    "btn": "Records",
+    "title": "Best records",
+    "empty": "No records yet. Your best score for each character will show up here.",
+    "legend": " records are marked.",
+    "close": "Close"
+  },
+  "zshare": {
+    "btn": "Share {{name}}'s page",
+    "busy": "Making image…",
+    "failed": "Couldn't share. Please try again.",
+    "complete": "COMPLETE!",
+    "all": "All",
+    "text": "I've collected {{n}}/{{total}} of {{name}}'s treasures in In Sync Quiz ({{all}}/{{allTotal}} total) #InSyncQuiz {{url}}",
+    "textComplete": "I completed {{name}}'s treasures in In Sync Quiz! ({{all}}/{{allTotal}} total) #InSyncQuiz {{url}}"
   }
 }
