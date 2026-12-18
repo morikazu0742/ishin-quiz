@@ -31,8 +31,8 @@ def foreground():
     img.paste(INK, (0, 0), edge)
     img.paste(WHITE, (0, 0), shape)
     # ヨミの顔は2倍（1マス = 2dp）にして小さい画面でも表情を読めるようにする
-    head = Image.open(root / 'src/assets/yomi.png').crop((12, 1, 36, 21))
-    img.alpha_composite(head.resize((48, 40), Image.NEAREST), (31, 30))
+    head = Image.open(root / 'src/assets/yomi.png').crop((12, 0, 36, 22))
+    img.alpha_composite(head.resize((48, 44), Image.NEAREST), (30, 28))
     return img
 
 
