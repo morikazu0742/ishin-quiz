@@ -26,12 +26,12 @@ ul{padding-left:1.3em}
 </nav>
 <section id="ja" lang="ja">
 <h1>以心伝心クイズ プライバシーポリシー</h1>
-<p class="date">制定日：2026年12月17日</p>
+<p class="date">制定日：2026年12月17日（12月18日改定）</p>
 
 <p>「以心伝心クイズ」（以下「本アプリ」）の開発者（以下「開発者」）は、本アプリを使う方の情報を次のとおり取り扱います。</p>
 
 <h2>1. 開発者が集める情報</h2>
-<p>本アプリにはアカウント登録やログインの機能はありません。開発者が名前・メールアドレス・電話番号などの個人情報を集めることはありません。</p>
+<p>本アプリにはアカウント登録やログインの機能はありません。開発者が名前・メールアドレス・電話番号などの個人情報を集めることはありません。サーバーに送るのは、「オンライン部屋」で遊ぶときに入力したニックネームと答えだけです（第4項）。</p>
 
 <h2>2. 端末の中だけに保存する情報</h2>
 <p>次の情報は、遊びやすくするために<strong>お使いの端末の中だけ</strong>に保存します。開発者や外部のサーバーには送信しません。</p>
@@ -39,6 +39,8 @@ ul{padding-left:1.3em}
 <li>入力したプレイヤー名（次回の入力を省くため）</li>
 <li>解放した問題パックの記録</li>
 <li>効果音のオン・オフや画面テーマなどの設定</li>
+<li>「ひとりで遊ぶ」のスコアと集めたお宝</li>
+<li>問題データの一時保存（通信を減らすため）</li>
 </ul>
 <p>クイズの答えや結果は保存も送信もしません。これらの情報は、アプリを削除するか、端末の設定でアプリのデータを消去すると削除されます。</p>
 
@@ -57,31 +59,42 @@ ul{padding-left:1.3em}
 </ul>
 <p>広告のカスタマイズは、端末の「設定」→「Google」→「広告」から、広告IDの削除やリセットによって止めることができます（表示される名前は端末によって異なります）。</p>
 
-<h2>4. 第三者への提供</h2>
-<p>開発者が、お使いの方の情報を第三者に販売・提供することはありません。ただし、前項の広告サービスによる情報の収集を除きます。</p>
+<h2>4. オンラインで遊ぶ場合（Google Firebase）</h2>
+<p>「みんなで遊ぶ → オンライン部屋」で部屋を作ったり参加したりした場合だけ、部屋の参加者どうしで画面を共有するために、Google LLC の「Firebase」（Authentication・Cloud Firestore）を使います。このとき次の情報がサーバーに保存されます。</p>
+<ul>
+<li>自動で作られる匿名のID（名前やメールアドレスとは結び付きません）</li>
+<li>入力したニックネーム（同じ部屋の参加者に表示されます）</li>
+<li>各問題で選んだ答え（答え合わせまでは本人以外には見えません）</li>
+</ul>
+<p>これらは部屋を作ってから約24時間後に自動で削除されます。また、Firebase の仕組みとして、不正利用の防止のためにIPアドレスや端末の種類などが Google に送られます。部屋に参加するときは、本名など個人を特定できるニックネームを使わないでください。</p>
+<p>問題データも Firebase から読み込みますが、このときに個人に関する情報は送りません。</p>
+<h2>5. 第三者への提供</h2>
+<p>開発者が、お使いの方の情報を第三者に販売・提供することはありません。ただし、第3項の広告サービスによる情報の収集と、第4項のオンライン機能のための Firebase の利用を除きます。</p>
 
-<h2>5. お子さまの利用について</h2>
+<h2>6. お子さまの利用について</h2>
 <p>本アプリは大人（カップル・夫婦など）向けに作られており、13歳未満のお子さまを対象としていません。</p>
 
-<h2>6. このポリシーの変更</h2>
+<h2>7. このポリシーの変更</h2>
 <p>アプリに機能を追加した場合など、このポリシーを変更することがあります。変更した場合はこのページでお知らせし、上部の日付を更新します。</p>
 
-<h2>7. お問い合わせ</h2>
+<h2>8. お問い合わせ</h2>
 <p>このポリシーや本アプリについてのお問い合わせは、次のメールアドレスまでお願いします。</p>
 <p>メール：<a href="mailto:morifantasy.lab@gmail.com">morifantasy.lab@gmail.com</a></p>
 </section>
 <section id="en" lang="en">
 <h1>In Sync Quiz Privacy Policy</h1>
-<p class="date">Effective: December 17, 2026</p>
+<p class="date">Effective: December 17, 2026 (updated December 18, 2026)</p>
 <p>This policy explains how the developer of "In Sync Quiz" (the "App") handles information about people who use it.</p>
 <h2>1. Information the developer collects</h2>
-<p>The App has no accounts or sign-in. The developer does not collect personal information such as your name, email address or phone number.</p>
+<p>The App has no accounts or sign-in. The developer does not collect personal information such as your name, email address or phone number. The only things sent to a server are the nickname and answers you enter when playing in an online room (Section 4).</p>
 <h2>2. Information stored only on your device</h2>
 <p>The following is saved <strong>only on your device</strong> to make the App easier to use. It is never sent to the developer or to any server.</p>
 <ul>
 <li>Player names you entered (so you don't have to type them again)</li>
 <li>Which question packs you have unlocked</li>
 <li>Settings such as sound effects and theme</li>
+<li>Your solo-play scores and the treasures you have collected</li>
+<li>A cached copy of the question data (to reduce data use)</li>
 </ul>
 <p>Quiz answers and results are neither saved nor sent. This information is deleted when you uninstall the App or clear its data in your device settings.</p>
 <h2>3. Advertising (Google AdMob)</h2>
@@ -98,28 +111,39 @@ ul{padding-left:1.3em}
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use its services</a></li>
 </ul>
 <p>You can stop personalized ads by deleting or resetting your advertising ID in your device's Settings → Google → Ads (names vary by device).</p>
-<h2>4. Sharing with third parties</h2>
-<p>The developer does not sell or give your information to third parties, other than the collection by the advertising service described above.</p>
-<h2>5. Children</h2>
+<h2>4. Playing online (Google Firebase)</h2>
+<p>Only when you create or join a room under "Play together → Online room", the App uses Firebase (Authentication and Cloud Firestore) from Google LLC so that everyone in the room sees the same screen. The following is stored on the server:</p>
+<ul>
+<li>An anonymous ID created automatically (not linked to your name or email address)</li>
+<li>The nickname you enter (shown to other players in the same room)</li>
+<li>The answer you choose for each question (hidden from others until the answers are revealed)</li>
+</ul>
+<p>This data is deleted automatically about 24 hours after the room is created. As part of how Firebase works, your IP address and device type are also sent to Google to prevent abuse. Please do not use your real name or any nickname that identifies you.</p>
+<p>The App also downloads question data from Firebase, but sends no information about you when doing so.</p>
+<h2>5. Sharing with third parties</h2>
+<p>The developer does not sell or give your information to third parties, other than the collection by the advertising service in Section 3 and the use of Firebase for online play in Section 4.</p>
+<h2>6. Children</h2>
 <p>The App is designed for adults (couples and married partners) and is not directed at children under 13.</p>
-<h2>6. Changes to this policy</h2>
+<h2>7. Changes to this policy</h2>
 <p>This policy may change, for example when features are added. Changes will be posted on this page and the date above will be updated.</p>
-<h2>7. Contact</h2>
+<h2>8. Contact</h2>
 <p>For questions about this policy or the App, please email:</p>
 <p>Email: <a href="mailto:morifantasy.lab@gmail.com">morifantasy.lab@gmail.com</a></p>
 </section>
 <section id="zh-Hans" lang="zh-Hans">
 <h1>默契问答 隐私政策</h1>
-<p class="date">生效日期：2026年12月17日</p>
+<p class="date">生效日期：2026年12月17日（12月18日修订）</p>
 <p>「默契问答」（以下简称“本应用”）的开发者（以下简称“开发者”）按以下方式处理用户的信息。</p>
 <h2>1. 开发者收集的信息</h2>
-<p>本应用没有账号注册或登录功能。开发者不会收集姓名、电子邮箱、电话号码等个人信息。</p>
+<p>本应用没有账号注册或登录功能。开发者不会收集姓名、电子邮箱、电话号码等个人信息。发送到服务器的只有“在线房间”游玩时输入的昵称和答案（第4条）。</p>
 <h2>2. 仅保存在设备上的信息</h2>
 <p>为方便使用，以下信息<strong>仅保存在您的设备上</strong>，不会发送给开发者或任何服务器。</p>
 <ul>
 <li>输入的玩家名字（免去下次重新输入）</li>
 <li>已解锁的题包记录</li>
 <li>音效、主题等设置</li>
+<li>“一个人玩”的分数和收集到的宝物</li>
+<li>题目数据的临时保存（用于减少流量）</li>
 </ul>
 <p>答题内容和结果既不保存也不发送。卸载本应用或在设备设置中清除应用数据后，这些信息将被删除。</p>
 <h2>3. 关于广告（Google AdMob）</h2>
@@ -136,28 +160,39 @@ ul{padding-left:1.3em}
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用来自使用其服务的网站或应用的信息</a></li>
 </ul>
 <p>您可以在设备的“设置”→“Google”→“广告”中删除或重置广告 ID，以停止个性化广告（名称因设备而异）。</p>
-<h2>4. 向第三方提供</h2>
-<p>除上述广告服务收集的信息外，开发者不会向第三方出售或提供用户的信息。</p>
-<h2>5. 关于儿童</h2>
+<h2>4. 在线游玩时（Google Firebase）</h2>
+<p>仅当您在“大家一起玩 → 在线房间”中创建或加入房间时，为了让房间内的玩家看到相同的画面，本应用会使用 Google LLC 的“Firebase”（Authentication、Cloud Firestore）。此时以下信息会保存在服务器上：</p>
+<ul>
+<li>自动生成的匿名 ID（不与姓名或电子邮箱关联）</li>
+<li>输入的昵称（会显示给同一房间的玩家）</li>
+<li>每道题选择的答案（在公布答案前，本人以外看不到）</li>
+</ul>
+<p>这些信息会在房间创建约24小时后自动删除。此外，根据 Firebase 的机制，为防止滥用，IP 地址和设备类型等会发送给 Google。请不要使用真实姓名等能识别个人身份的昵称。</p>
+<p>本应用也会从 Firebase 读取题目数据，但此时不会发送任何关于您的信息。</p>
+<h2>5. 向第三方提供</h2>
+<p>除第3条的广告服务收集的信息和第4条在线功能所使用的 Firebase 外，开发者不会向第三方出售或提供用户的信息。</p>
+<h2>6. 关于儿童</h2>
 <p>本应用面向成年人（情侣、夫妻等），不以 13 岁以下儿童为对象。</p>
-<h2>6. 本政策的变更</h2>
+<h2>7. 本政策的变更</h2>
 <p>在增加功能等情况下，本政策可能会变更。变更时将在本页公布，并更新上方的日期。</p>
-<h2>7. 联系方式</h2>
+<h2>8. 联系方式</h2>
 <p>如对本政策或本应用有任何疑问，请发送邮件至：</p>
 <p>邮箱：<a href="mailto:morifantasy.lab@gmail.com">morifantasy.lab@gmail.com</a></p>
 </section>
 <section id="zh-Hant" lang="zh-Hant">
 <h1>默契問答 隱私權政策</h1>
-<p class="date">生效日期：2026年12月17日</p>
+<p class="date">生效日期：2026年12月17日（12月18日修訂）</p>
 <p>「默契問答」（以下簡稱「本應用程式」）的開發者（以下簡稱「開發者」）依下列方式處理使用者的資訊。</p>
 <h2>1. 開發者收集的資訊</h2>
-<p>本應用程式沒有帳號註冊或登入功能。開發者不會收集姓名、電子郵件地址、電話號碼等個人資料。</p>
+<p>本應用程式沒有帳號註冊或登入功能。開發者不會收集姓名、電子郵件地址、電話號碼等個人資料。傳送到伺服器的只有「線上房間」遊玩時輸入的暱稱和答案（第4條）。</p>
 <h2>2. 僅儲存在裝置上的資訊</h2>
 <p>為方便使用，下列資訊<strong>僅儲存在您的裝置上</strong>，不會傳送給開發者或任何伺服器。</p>
 <ul>
 <li>輸入的玩家名字（省去下次重新輸入）</li>
 <li>已解鎖的題包紀錄</li>
 <li>音效、主題等設定</li>
+<li>「一個人玩」的分數和收集到的寶物</li>
+<li>題目資料的暫存（用於減少流量）</li>
 </ul>
 <p>答題內容和結果既不儲存也不傳送。解除安裝本應用程式，或在裝置設定中清除應用程式資料後，這些資訊將被刪除。</p>
 <h2>3. 關於廣告（Google AdMob）</h2>
@@ -174,13 +209,22 @@ ul{padding-left:1.3em}
 <li><a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何使用採用其服務的網站或應用程式所收集的資訊</a></li>
 </ul>
 <p>您可以在裝置的「設定」→「Google」→「廣告」中刪除或重設廣告 ID，以停止個人化廣告（名稱依裝置而異）。</p>
-<h2>4. 提供給第三方</h2>
-<p>除上述廣告服務收集的資訊外，開發者不會向第三方出售或提供使用者的資訊。</p>
-<h2>5. 關於兒童</h2>
+<h2>4. 線上遊玩時（Google Firebase）</h2>
+<p>僅當您在「大家一起玩 → 線上房間」中建立或加入房間時，為了讓房間內的玩家看到相同的畫面，本應用程式會使用 Google LLC 的「Firebase」（Authentication、Cloud Firestore）。此時下列資訊會儲存在伺服器上：</p>
+<ul>
+<li>自動產生的匿名 ID（不與姓名或電子郵件地址連結）</li>
+<li>輸入的暱稱（會顯示給同一房間的玩家）</li>
+<li>每題選擇的答案（在公布答案前，本人以外看不到）</li>
+</ul>
+<p>這些資訊會在房間建立約24小時後自動刪除。此外，依 Firebase 的機制，為防止濫用，IP 位址和裝置類型等會傳送給 Google。請不要使用真實姓名等可識別個人身分的暱稱。</p>
+<p>本應用程式也會從 Firebase 讀取題目資料，但此時不會傳送任何關於您的資訊。</p>
+<h2>5. 提供給第三方</h2>
+<p>除第3條的廣告服務收集的資訊和第4條線上功能所使用的 Firebase 外，開發者不會向第三方出售或提供使用者的資訊。</p>
+<h2>6. 關於兒童</h2>
 <p>本應用程式以成年人（情侶、夫妻等）為對象，不以未滿 13 歲的兒童為對象。</p>
-<h2>6. 本政策的變更</h2>
+<h2>7. 本政策的變更</h2>
 <p>在新增功能等情況下，本政策可能會變更。變更時將於本頁公告，並更新上方的日期。</p>
-<h2>7. 聯絡方式</h2>
+<h2>8. 聯絡方式</h2>
 <p>如對本政策或本應用程式有任何疑問，請寄送電子郵件至：</p>
 <p>電子郵件：<a href="mailto:morifantasy.lab@gmail.com">morifantasy.lab@gmail.com</a></p>
 </section>
