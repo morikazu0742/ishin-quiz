@@ -7,9 +7,11 @@ import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
 import { ANSWERS, CHARS, CHAR_COLORS, HARD, LOCKED, type CharId, type SoloQuestion } from './chars';
 
-const BEST_KEY = 'ishinSoloBestByChar';
+const BEST_KEY = 'ishinSoloScoreByChar';
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
+const LIMIT_S = 5;
+const TIME_UP = -1;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 
@@ -72,10 +74,14 @@ interface Round {
   /** 表示順 → 元の選択肢番号 */
   order: number[];
   pick: number | null;
+  points: number;
+  combo: number;
 }
 
 const newRounds = (): Round[] =>
-  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), pick: null }));
+  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), pick: null, points: 0, combo: 0 }));
+
+const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
 type Best = Partial<Record<CharId, number>>;
 const loadBest = (): Best => {
@@ -99,6 +105,29 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [asking, setAsking] = useState(false);
   const [ready, setReady] = useState(false);
   const played = useRef(0);
+  const shownAt = useRef(0);
+
+  const current = rounds && char && !ready && !done ? rounds[i] : null;
+  const waiting = current?.pick === null;
+
+  const pick = useCallback((k: number) => {
+    if (!char) return;
+    const left = Math.max(0, LIMIT_S - Math.floor((Date.now() - shownAt.current) / 1000));
+    setRounds((rs) => {
+      if (!rs || rs[i].pick !== null) return rs;
+      const hit = k === ANSWERS[rs[i].q][char];
+      (hit ? SE.ok : SE.ng)();
+      const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, points: hit ? pointsFor(left, combo) : 0 } : x));
+    });
+  }, [char, i]);
+
+  useEffect(() => {
+    if (!waiting) return;
+    shownAt.current = Date.now();
+    const id = setTimeout(() => pick(TIME_UP), LIMIT_S * 1000);
+    return () => clearTimeout(id);
+  }, [waiting, pick]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
   const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
@@ -146,7 +175,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           <button className="go" disabled={!char} onClick={start}>
             {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
           </button>
-          {charBest > 0 && <p className="wait">{t('best', { n: charBest, total: ANSWERS.length })}</p>}
+          {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
         </div>
         {adAsk}
       </section>
@@ -157,13 +186,15 @@ export default function Solo({ onExit }: { onExit: () => void }) {
 
   const isHit = (r: Round) => r.pick === ANSWERS[r.q][char];
   const hits = rounds.filter(isHit).length;
+  const score = rounds.reduce((a, r) => a + r.points, 0);
 
   if (done) {
     const total = rounds.length;
     return (
       <section id="res">
         <p className="lbl">{t('resultLabel')}</p>
-        <p className="pct">{t('score', { n: hits, total })}</p>
+        <p className="pct">{score}<small>{t('unit')}</small></p>
+        <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
         <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
         <div className="reveal">
           <Chibi id={char} label={name(char)} mood={hits >= 7 ? 'hit' : 'idle'} />
@@ -192,19 +223,15 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const answered = r.pick !== null;
   const ok = isHit(r);
 
-  const pick = (k: number) => {
-    if (answered) return;
-    if (k === answer) SE.ok(); else SE.ng();
-    setRounds(rounds.map((x, n) => (n === i ? { ...x, pick: k } : x)));
-  };
   const next = () => {
     SE.tap();
     if (i + 1 < rounds.length) { setI(i + 1); return; }
     setDone(true);
+    window.scrollTo(0, 0);
     played.current++;
     SE.fan((hits / rounds.length) * 100);
-    if (hits > (best[char] ?? 0)) {
-      const b = { ...best, [char]: hits };
+    if (score > (best[char] ?? 0)) {
+      const b = { ...best, [char]: score };
       localStorage.setItem(BEST_KEY, JSON.stringify(b));
       setBest(b);
     }
@@ -222,6 +249,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         <span>{t('qno', { n: i + 1, total: rounds.length })}</span>
         <div className="dots">{rounds.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>
         <button className="quit" onClick={quit}>{t('quit')}</button>
+      </div>
+      <div className="timer">
+        <div className="track">
+          <i key={i} style={{ animationDuration: `${LIMIT_S}s`, animationPlayState: answered ? 'paused' : 'running', background: CHAR_COLORS[char] }} />
+        </div>
+        <b>{t('score', { n: score })}</b>
       </div>
       <div className="card">
         <div className="speaker">
@@ -250,7 +283,11 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         </div>
         {answered && (
           <div style={{ marginTop: 16 }}>
-            <p className={`verdict ${ok ? 'ok' : 'ng'}`}>{t(ok ? 'hit' : 'miss')}</p>
+            <p className={`verdict ${ok ? 'ok' : 'ng'}`}>
+              {t(ok ? 'hit' : r.pick === TIME_UP ? 'timeUp' : 'miss')}
+              {ok && <span className="pts">{t('plus', { n: r.points })}</span>}
+              {r.combo >= 2 && <span className="combo">{t('combo', { n: r.combo })}</span>}
+            </p>
             <p className="answer">{t('theirAnswer', { name: name(char) })}<b>{qd.o[answer]}</b></p>
             <div className="reveal">
               <Chibi id={char} label={name(char)} mood={ok ? 'hit' : 'miss'} />

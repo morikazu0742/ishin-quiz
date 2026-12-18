@@ -104,7 +104,7 @@
     "solo": [
       "Pick a character",
       "Use their one-line hint in the speech bubble to guess what they secretly chose",
-      "After 10 questions, see how many you got right"
+      "5 seconds per question. Faster answers and streaks score more"
     ],
     "tipsTitle": "Tips",
     "tips": [
