@@ -12,6 +12,8 @@ import { ScoreRoll } from './ScoreRoll';
 import { CHEST_CLOSED } from './sprites';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
+import { DailyCard } from './Daily';
+import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
 import { ANSWERS, CHARS, CHAR_COLORS, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloScoreByChar';
@@ -64,7 +66,7 @@ function AdAsk({ lockedChar, onDone, onCancel }: { lockedChar?: CharId; onDone: 
   );
 }
 
-function Ready({ char, onGo }: { char: CharId; onGo: () => void }) {
+function Ready({ char, n, onGo }: { char: CharId; n: number; onGo: () => void }) {
   const { t } = useTranslation('solo');
   useEffect(() => {
     const id = setTimeout(onGo, READY_MS);
@@ -72,7 +74,7 @@ function Ready({ char, onGo }: { char: CharId; onGo: () => void }) {
   }, [onGo]);
   return (
     <section id="solo" className="ready" onClick={() => { SE.tap(); onGo(); }}>
-      <p className="lbl">{t('start', { name: t(`chars.${char}.name`), n: ANSWERS.length })}</p>
+      <p className="lbl">{t('start', { name: t(`chars.${char}.name`), n })}</p>
       <h2>{t('title')}</h2>
       <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.ready`)}</p>
       <Chibi id={char} label={t(`chars.${char}.name`)} mood="wave" />
@@ -83,6 +85,8 @@ function Ready({ char, onGo }: { char: CharId; onGo: () => void }) {
 
 interface Round {
   q: number;
+  /** キャラ専用問題（デイリー）のとき true */
+  own?: boolean;
   /** 表示順 → 元の選択肢番号 */
   order: number[];
   /** ヒントの表示順。はっきりしたヒント（2）はいつも最後で、ウソは1つ目か2つ目に混ざる */
@@ -102,6 +106,8 @@ const hintOrder = () => {
 const newRounds = (): Round[] =>
   shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), hints: hintOrder(), pick: null, points: 0, combo: 0 }));
 
+const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, points: 0, combo: 0 }));
+
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
 type Best = Partial<Record<CharId, number>>;
@@ -115,8 +121,18 @@ const loadChar = (): CharId | null => {
 
 export default function Solo({ onExit }: { onExit: () => void }) {
   const { t } = useTranslation('solo');
+  const { t: td } = useTranslation('daily');
   const questions = t('questions', { returnObjects: true }) as SoloQuestion[];
+  const own = td('own', { returnObjects: true }) as Partial<Record<CharId, OwnQuestion[]>>;
   const name = (c: CharId) => t(`chars.${c}.name`);
+  const item = (r: Round, c: CharId) => {
+    if (!r.own) {
+      const qd = questions[r.q];
+      return { q: qd.q, o: qd.o, hints: qd.hints[c], reason: qd.reasons[c], answer: ANSWERS[r.q][c] };
+    }
+    const qd = own[c]![r.q];
+    return { ...qd, answer: OWN_ANSWERS[c]![r.q] };
+  };
 
   const [rounds, setRounds] = useState<Round[] | null>(null);
   const [i, setI] = useState(0);
@@ -130,6 +146,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [chestOpen, setChestOpen] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
   const [shown, setShown] = useState(1);
+  const [daily, setDaily] = useState(false);
   const played = useRef(0);
   const shownAt = useRef(0);
 
@@ -150,7 +167,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     const left = Math.max(0, LIMIT_S - Math.floor((Date.now() - shownAt.current) / 1000));
     setRounds((rs) => {
       if (!rs || rs[i].pick !== null) return rs;
-      const hit = k === ANSWERS[rs[i].q][char];
+      const hit = k === item(rs[i], char).answer;
       (hit ? SE.ok : SE.ng)();
       const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
       return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, points: hit ? pointsFor(left, combo) : 0 } : x));
@@ -168,7 +185,9 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   }, [waiting, pick]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
-  const begin = () => { SE.start(); setAsking(false); setPrize(null); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
+  const begin = () => { SE.start(); setAsking(false); setPrize(null); setDaily(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
+  // デイリーは1日1回だけなので広告なしで遊べる
+  const beginDaily = () => { SE.start(); setChar(dailyChar()); setPrize(null); setDaily(true); setRounds(dailyGame()); setI(0); setDone(false); setReady(true); };
   const go = useCallback(() => setReady(false), []);
   const locked = char !== null && LOCKED.includes(char);
   // 1回目は無料。2回目以降と広告キャラは始める前に広告をお願いする
@@ -177,7 +196,11 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     else begin();
   };
   const adAsk = asking && <AdAsk lockedChar={locked ? char : undefined} onDone={begin} onCancel={() => setAsking(false)} />;
-  const quit = () => { SE.tap(); setRounds(null); };
+  const quit = () => {
+    SE.tap();
+    setRounds(null);
+    if (daily) { setDaily(false); setChar(loadChar()); }
+  };
 
   if (zukan) {
     return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => { setZukan(null); setRounds(null); }} />;
@@ -193,6 +216,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           <h2>{t('title')}</h2>
         </div>
         <div className="card">
+          <DailyCard onPlay={beginDaily} />
           <p className="desc">{t('intro')}</p>
           <div className="groups" role="tablist">
             {GROUPS.map((g) => (
@@ -242,20 +266,21 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     );
   }
 
-  if (ready) return <Ready char={char} onGo={go} />;
+  if (ready) return <Ready char={char} n={rounds.length} onGo={go} />;
 
-  const isHit = (r: Round) => r.pick === ANSWERS[r.q][char];
+  const isHit = (r: Round) => r.pick === item(r, char).answer;
   const hits = rounds.filter(isHit).length;
   const score = rounds.reduce((a, r) => a + r.points, 0);
 
   if (done) {
     const total = rounds.length;
+    const rate = hits / total;
     return (
       <section id="res">
         <p className="lbl">{t('resultLabel')}</p>
         <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
-        <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
+        <p className="msg">{t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
         {prize && !chestOpen && (
           <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
             <Pixel sprite={CHEST_CLOSED} size={40} />
@@ -263,16 +288,16 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           </button>
         )}
         <div className="reveal">
-          <Chibi id={char} label={name(char)} mood={hits >= 7 ? 'hit' : 'idle'} />
-          <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${hits >= 7 ? 'hit' : 'miss'}`)}</p>
+          <Chibi id={char} label={name(char)} mood={rate >= 0.7 ? 'hit' : 'idle'} />
+          <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${rate >= 0.7 ? 'hit' : 'miss'}`)}</p>
         </div>
         <ul className="log">
           {rounds.map((r, k) => {
-            const qd = questions[r.q];
+            const qd = item(r, char);
             return (
               <li key={k}>
                 <b>{qd.q}</b>
-                {t('log', { name: name(char), answer: qd.o[ANSWERS[r.q][char]] })}
+                {t('log', { name: name(char), answer: qd.o[qd.answer] })}
                 <span className={isHit(r) ? 'ok' : 'ng'}>{isHit(r) ? '○' : '×'}</span>
               </li>
             );
@@ -291,8 +316,8 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   }
 
   const r = rounds[i];
-  const qd = questions[r.q];
-  const answer = ANSWERS[r.q][char];
+  const qd = item(r, char);
+  const answer = qd.answer;
   const answered = r.pick !== null;
   const ok = isHit(r);
 
@@ -301,13 +326,14 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     if (i + 1 < rounds.length) { setShown(1); setI(i + 1); return; }
     setDone(true);
     window.scrollTo(0, 0);
-    played.current++;
+    if (daily) saveDaily(score, hits, rounds.length);
+    else played.current++;
     const col = loadCollection();
     const treasure = rollTreasure(col, char, hits, rounds.length);
     const { isNew, shards } = addTreasure(col, treasure);
     setPrize({ treasure, isNew, shards, perfect: hits === rounds.length });
     setChestOpen(false);
-    if (score > (best[char] ?? 0)) {
+    if (!daily && score > (best[char] ?? 0)) {
       const b = { ...best, [char]: score };
       localStorage.setItem(BEST_KEY, JSON.stringify(b));
       setBest(b);
@@ -345,13 +371,13 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         <div className="hints" key={`hints-${i}`}>
           {r.hints.map((h, k) => (
             <p key={h} className={`bubble${k ? ' more' : ''}${!answered && k >= shown ? ' wait' : ''}${answered && h === LIE ? ' lie' : ''}`} style={{ borderColor: CHAR_COLORS[char] }}>
-              {qd.hints[char][h]}
+              {qd.hints[h]}
               {answered && h === LIE && <span className="stamp">{t('lie')}</span>}
             </p>
           ))}
         </div>
         <p className="hint">{t('ask', { name: name(char) })}</p>
-        <h2 className="q">{qd.q}</h2>
+        <h2 className="q">{qd.q}{r.own && <i className="tag own">{td('ownTag')}</i>}</h2>
         <div className="opts" key={`opts-${i}`}>
           {r.order.map((k) => (
             <button
@@ -374,7 +400,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             <p className="answer">{t('theirAnswer', { name: name(char) })}<b>{qd.o[answer]}</b></p>
             <div className="reveal">
               <Chibi id={char} label={name(char)} mood={ok ? 'hit' : 'miss'} />
-              <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reasons[char]}</p>
+              <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reason}</p>
             </div>
             <button className="go auto" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
               <span className="fill" style={{ animationDuration: `${AUTO_NEXT_S}s` }} onAnimationEnd={next} />

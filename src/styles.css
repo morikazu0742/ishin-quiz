@@ -460,3 +460,14 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .mini .dup{position:absolute;top:2px;right:5px;font-style:normal;font-size:10px;font-weight:800}
 .mini.fresh::after{content:"NEW!";position:absolute;top:-9px;right:-4px;background:#ff4d6a;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
 .mode.album{background:linear-gradient(115deg,#7b55c7,#a687e8);color:#fff}
+.daily{display:flex;gap:12px;align-items:flex-start;border:3px solid;border-radius:16px;padding:12px 14px;margin:0 0 16px;background:linear-gradient(135deg,rgb(255 210 63 / .18),transparent 60%)}
+.daily .body{flex:1;min-width:0}
+.daily .lbl{display:flex;gap:8px;align-items:center;margin:0;font-size:13px;color:var(--mute)}
+.daily h3{margin:2px 0 0;font-size:20px}
+.daily .today{margin:2px 0 6px;font-weight:700}
+.daily .desc{margin:0 0 10px;font-size:14px}
+.daily .go{width:100%;margin:0}
+.daily .score{margin:0;font-weight:800}
+.daily .wait{text-align:left;margin:4px 0 0;font-size:14px}
+.daily .tag,.q .tag.own{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;color:#fff;background:#f39c32;vertical-align:middle}
+.q .tag.own{margin-left:8px;background:var(--a)}
