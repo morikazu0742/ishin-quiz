@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { playBgm } from '../lib/bgm';
 import { SE } from '../lib/sound';
 import { Pixel } from './Pixel';
 import { CHEST_CLOSED, CHEST_OPEN, ITEM_SPRITES } from './sprites';
@@ -26,7 +27,7 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
     if (!open) return;
     SE.don();
     const ids = Array.from({ length: r }, (_, k) => setTimeout(SE.tick, STAR_START_MS + k * STAR_STEP_MS));
-    ids.push(setTimeout(() => (r === 3 ? SE.fan(100) : SE.unlock()), STAR_START_MS + r * STAR_STEP_MS));
+    ids.push(setTimeout(() => playBgm(r === 3 ? 'fanfareBig' : 'fanfare'), STAR_START_MS + r * STAR_STEP_MS));
     return () => ids.forEach(clearTimeout);
   }, [open, r]);
 

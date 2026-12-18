@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import { shuffle } from '../lib/game';
+import { playBgm, setBgmRate, stopBgm } from '../lib/bgm';
 import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
@@ -19,6 +20,8 @@ const READY_MS = 2600;
 const LIMIT_S = 10;
 /** ヒントが出る秒。待つほどはっきりしたヒントが出るが、得点は減る */
 const HINT_AT_S = [0, 3, 6];
+/** ヒントが増えるごとに BGM を少しずつ速くして焦らせる */
+const RATE_BY_HINT = [1, 1.12, 1.25];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
@@ -123,6 +126,15 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const shownAt = useRef(0);
 
   const current = rounds && char && !ready && !done ? rounds[i] : null;
+  const playing = !!current;
+  const selecting = !rounds && !zukan;
+
+  useEffect(() => {
+    if (playing) playBgm('think');
+    else if (selecting) playBgm('title');
+    else stopBgm();
+  }, [playing, selecting]);
+  useEffect(() => () => stopBgm(), []);
   const waiting = current?.pick === null;
 
   const pick = useCallback((k: number) => {
@@ -141,7 +153,8 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     if (!waiting) return;
     shownAt.current = Date.now();
     setShown(1);
-    const ids = HINT_AT_S.slice(1).map((s, k) => setTimeout(() => { SE.pass(); setShown(k + 2); }, s * 1000));
+    setBgmRate(RATE_BY_HINT[0]);
+    const ids = HINT_AT_S.slice(1).map((s, k) => setTimeout(() => { SE.pass(); setShown(k + 2); setBgmRate(RATE_BY_HINT[k + 1]); }, s * 1000));
     ids.push(setTimeout(() => pick(TIME_UP), LIMIT_S * 1000));
     return () => ids.forEach(clearTimeout);
   }, [waiting, pick]);

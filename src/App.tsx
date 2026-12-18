@@ -7,6 +7,7 @@ import { answererOf, other, shuffle, type Game } from './lib/game';
 import {
   IAP_ENABLED, NATIVE, adInit, appVersionLabel, exitApp, loadPrices, onBackButton, restorePurchases, syncPurchases,
 } from './lib/native';
+import { playBgm, stopBgm } from './lib/bgm';
 import { SE, setMuted } from './lib/sound';
 import {
   loadMute, loadNames, loadPacks, loadTheme, saveMute, saveNames, savePacks, saveTheme, type Theme,
@@ -71,6 +72,12 @@ export function App() {
   }, [theme]);
 
   useEffect(() => { setMuted(muted); saveMute(muted); }, [muted]);
+  useEffect(() => {
+    // ひとりで遊ぶは画面ごとに曲を変えるので Solo 側に任せる
+    if (screen === 'solo') return;
+    if (!muted && (screen === 'mode' || screen === 'title' || screen === 'set' || screen === 'help')) playBgm('title');
+    else stopBgm();
+  }, [screen, muted]);
 
   useEffect(() => {
     if (!NATIVE) return;
