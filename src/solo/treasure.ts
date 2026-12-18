@@ -15,6 +15,11 @@ const IDS: Record<CharId, string[]> = {
   kid: ['pillbug', 'card', 'marble', 'recorder', 'pudding', 'test100', 'bugbook', 'timecapsule'],
   rei: ['fountainpen', 'magnifier', 'draft', 'catmark', 'blackcoffee', 'firstedition', 'key', 'lastchapter'],
   luna: ['tarot', 'croissant', 'planisphere', 'candle', 'luckycat', 'crystalball', 'moonstone', 'scroll'],
+  tokyo: ['okoshi', 'tenugui', 'chochin', 'melonpan', 'geta', 'kiriko', 'omamori', 'thankletter'],
+  kyoto: ['kanzashi', 'yatsuhashi', 'wagasa', 'matcha', 'kyouchiwa', 'takamakura', 'okobo', 'owaraiticket'],
+  osaka: ['ame', 'leopardpurse', 'takoyaki', 'harisen', 'kushikatsu', 'billiken', 'osakacastle', 'thankyou'],
+  hokkaido: ['milkbottle', 'potato', 'corn', 'boots', 'cowbell', 'bearcarving', 'lavender', 'collar'],
+  okinawa: ['sanshin', 'shisa', 'goya', 'andagi', 'starsand', 'tairyobata', 'ryukyuglass', 'pearl'],
 };
 const RARITY_BY_SLOT: Rarity[] = [1, 1, 1, 1, 1, 2, 2, 3];
 
