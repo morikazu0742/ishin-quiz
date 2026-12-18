@@ -199,8 +199,13 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
           </button>
           {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
-          <button className="sub2 zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
-            {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
+          <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
+            <Pixel sprite={CHEST_CLOSED} size={36} />
+            <span>
+              {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
+              <i style={{ width: `${(owned(col) / TREASURES.length) * 100}%` }} />
+            </span>
+            <b aria-hidden="true">›</b>
           </button>
         </div>
         {adAsk}

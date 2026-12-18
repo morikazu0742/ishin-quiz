@@ -239,7 +239,12 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 
 /* お宝集め */
 .cast .got{font-size:11px;font-weight:800;color:var(--a)}
-.zukanbtn{font-weight:800;color:var(--ink)}
+.zukanbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 16px;background:linear-gradient(#8a64d6,#6a45b8);color:#fff;text-align:left;box-shadow:0 4px 0 #4b2f8a;transition:transform .1s}
+.zukanbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #4b2f8a}
+.zukanbtn span{flex:1;display:grid;gap:6px;font-size:16px}
+.zukanbtn span::after{content:"";height:6px;border-radius:999px;background:rgb(255 255 255 / .25);grid-area:2/1}
+.zukanbtn span i{grid-area:2/1;z-index:1;height:6px;border-radius:999px;background:#ffd23f;min-width:6px}
+.zukanbtn>b{font-size:28px;line-height:1}
 .chestbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;width:100%;background:linear-gradient(#ffcf4a,#f39c32);color:#3a2300}
 .chestbtn svg{animation:rattle 1.2s ease-in-out infinite}
 @keyframes rattle{0%,60%,100%{transform:none}65%,75%,85%{transform:rotate(-8deg)}70%,80%,90%{transform:rotate(8deg)}}
