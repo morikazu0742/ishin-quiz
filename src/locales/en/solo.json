@@ -95,6 +95,41 @@
       "hit": "Oh my, you have the sight.",
       "miss": "Hmm, that's not what the stars say.",
       "ready": "Ask the stars what I really think, darling."
+    },
+    "tokyo": {
+      "name": "Riki",
+      "profile": "Rickshaw puller in Asakusa",
+      "hit": "Whoa, you saw right through me!",
+      "miss": "Nope, that ain't it!",
+      "ready": "Think you can read an Edo guy's mind?"
+    },
+    "kyoto": {
+      "name": "Mamegiku",
+      "profile": "Maiko in Kyoto",
+      "hit": "My, you understood me so well.",
+      "miss": "Hehe, that's not it, dear.",
+      "ready": "Won't you try guessing my true answer?"
+    },
+    "osaka": {
+      "name": "Auntie Yoshiko",
+      "profile": "Osaka auntie",
+      "hit": "You get me, hon!",
+      "miss": "Nah nah, wrong!",
+      "ready": "Guess Auntie's real answer! I'll give you candy."
+    },
+    "hokkaido": {
+      "name": "Daichi",
+      "profile": "Rancher in Hokkaido",
+      "hit": "Spot on, big time!",
+      "miss": "Welp, that's a miss.",
+      "ready": "Can you figure me out?"
+    },
+    "okinawa": {
+      "name": "Grandpa Gen",
+      "profile": "Okinawan fisherman",
+      "hit": "Excellent! You got it!",
+      "miss": "Nankurunaisa~ that's a miss.",
+      "ready": "Go on, guess my real answer~"
     }
   },
   "items": {
@@ -145,7 +180,47 @@
     "luckycat": "Lucky cat",
     "crystalball": "Her mentor's crystal ball",
     "moonstone": "Moon rock",
-    "scroll": "Scroll of Luna's own fate"
+    "scroll": "Scroll of Luna's own fate",
+    "okoshi": "Kaminari okoshi crackers",
+    "tenugui": "Polka-dot tenugui towel",
+    "chochin": "Paper lantern",
+    "melonpan": "Asakusa melon bread",
+    "geta": "Geta sandals",
+    "kiriko": "Edo kiriko glass",
+    "omamori": "Senso-ji charm",
+    "thankletter": "Thank-you letter from a lost child",
+    "kanzashi": "Flower hairpin",
+    "yatsuhashi": "Yatsuhashi sweets",
+    "wagasa": "Paper umbrella",
+    "matcha": "Matcha bowl",
+    "kyouchiwa": "Kyoto round fan",
+    "takamakura": "Tall maiko pillow",
+    "okobo": "Okobo clogs",
+    "owaraiticket": "Comedy show ticket",
+    "ame": "Candy",
+    "leopardpurse": "Leopard-print purse",
+    "takoyaki": "Takoyaki",
+    "harisen": "Harisen paper fan",
+    "kushikatsu": "Kushikatsu",
+    "billiken": "Billiken statue",
+    "osakacastle": "Osaka Castle figurine",
+    "thankyou": "Thank-you certificate from an orphanage",
+    "milkbottle": "Milk bottle",
+    "potato": "Potato",
+    "corn": "Corn",
+    "boots": "Rubber boots",
+    "cowbell": "Cowbell",
+    "bearcarving": "Carved wooden bear",
+    "lavender": "Lavender bouquet",
+    "collar": "Hanako's collar",
+    "sanshin": "Sanshin",
+    "shisa": "Shisa lion",
+    "goya": "Bitter melon",
+    "andagi": "Sata andagi donut",
+    "starsand": "Star sand",
+    "tairyobata": "Big-catch flag",
+    "ryukyuglass": "Ryukyu glass",
+    "pearl": "Pearl from a sea turtle"
   },
   "secrets": {
     "oji": "Truth is, I wanted to be a manga artist. I still secretly doodle my team during meetings.",
@@ -153,7 +228,20 @@
     "baa": "The real secret ingredient? Every year I tell the jar stories about Grandpa.",
     "kid": "In my time capsule letter I wrote: \"When I grow up, I'll learn to make pickled plums from Granny.\"",
     "rei": "The culprit in the final chapter... is you, the reader. I've been watching your answers all along.",
-    "luna": "Honestly, my fortunes are mostly guesses. But I truly did foresee you making it this far."
+    "luna": "Honestly, my fortunes are mostly guesses. But I truly did foresee you making it this far.",
+    "tokyo": "I used to be bad at running. Then I carried a lost kid home in my rickshaw and they smiled. I've run every day since.",
+    "kyoto": "I'm quiet at parties, but I secretly love Osaka comedy. Someday I want to talk like Auntie Yoshiko.",
+    "osaka": "Every yen I haggle off, I secretly donate to an orphanage. Keep it a secret!",
+    "hokkaido": "I've named every one of my 120 cows. My favorite is Hanako, the very first one born.",
+    "okinawa": "When I was young, a sea turtle saved me in a storm. I still visit the same beach every year to see it."
+  },
+  "lie": "Lie (just being polite)",
+  "groups": {
+    "worker": "Office workers",
+    "student": "Students",
+    "elder": "Seniors",
+    "local": "Local heroes",
+    "mystery": "Mysterious"
   },
   "questions": [
     {
@@ -194,6 +282,31 @@
           "On my breakfast table, there's something shaped like the night sky.",
           "A fortune teller eats nothing in the morning. It dulls the senses.",
           "My morning ritual begins with something shaped like a crescent moon."
+        ],
+        "tokyo": [
+          "Asakusa's got a famous round, sweet treat, you know.",
+          "An Edo guy eats white rice and miso soup in the morning!",
+          "Fresh-baked melon bread from Nakamise. Can't run without it!"
+        ],
+        "kyoto": [
+          "Kyoto folks secretly love modern things.",
+          "As a maiko, I have rice porridge and white rice.",
+          "Kyoto eats more bread than anywhere else in Japan, you know."
+        ],
+        "osaka": [
+          "Gotta eat proper in the morning or you can't do business!",
+          "I keep it fancy with coffee and toast.",
+          "Fresh rice and miso soup, that's the best!"
+        ],
+        "hokkaido": [
+          "I get crazy hungry. I'm up at 4 caring for cows.",
+          "Too busy, so I just drink milk.",
+          "A big bowl of our own new-crop rice every morning!"
+        ],
+        "okinawa": [
+          "A soup with fluffy white stuff in it is good~",
+          "I put luncheon meat in bread~",
+          "Yushi tofu miso soup and rice, that's plenty~"
         ]
       },
       "reasons": {
@@ -202,7 +315,12 @@
         "baa": "I love the smell of toast. That's why I have bread, dear.",
         "kid": "I like making stuff myself, so cereal! You just pour milk!",
         "rei": "An empty stomach keeps my head sharp, so I skip breakfast.",
-        "luna": "I greet the moon with a crescent-shaped croissant."
+        "luna": "I greet the moon with a crescent-shaped croissant.",
+        "tokyo": "I love Asakusa's famous melon bread. Breakfast is toast for me!",
+        "kyoto": "Kyoto has many old bakeries, so I like bread in the morning.",
+        "osaka": "Rice is best in the morning. No energy, no haggling!",
+        "hokkaido": "Hokkaido rice is super tasty. Rice and miso soup for me!",
+        "okinawa": "I love yushi tofu, so rice and miso soup in the morning~"
       }
     },
     {
@@ -243,6 +361,31 @@
           "Something that adds more stars with every page.",
           "No crystal ball? Then my phone and a fortune app.",
           "I'd bring an old friend, so I never forget how to read the stars."
+        ],
+        "tokyo": [
+          "The thing my customers ask me to use is the most useful.",
+          "An Edo guy would survive with just a knife!",
+          "I'm always snapping souvenir photos for customers. Can't let it go."
+        ],
+        "kyoto": [
+          "Sleeping is the hardest part with our hairstyle.",
+          "As a maiko, I'd bring my practice books.",
+          "I sleep on a tall box thing so my hair doesn't get crushed."
+        ],
+        "osaka": [
+          "Auntie'd die without someone to talk to!",
+          "A knife to clean the island fish.",
+          "No signal? I'm fine just recording myself talking."
+        ],
+        "hokkaido": [
+          "On a ranch, you take care of your own tools.",
+          "I'd read a book to kill time.",
+          "Snowy mountains or ranch, one blade on my belt handles it."
+        ],
+        "okinawa": [
+          "Even on a desert island, I don't panic~",
+          "A knife to clean fish. I'm a fisherman~",
+          "A nice nap in the shade, that's all I need~"
         ]
       },
       "reasons": {
@@ -251,7 +394,12 @@
         "baa": "I love sleeping more than anything, so my own pillow, dear.",
         "kid": "I love field guides, so I'd bring a book!",
         "rei": "I find ideas in my dreams, so a pillow is all I need.",
-        "luna": "With a book on the constellations, I can tell fortunes even on an island."
+        "luna": "With a book on the constellations, I can tell fortunes even on an island.",
+        "tokyo": "Taking tourists' photos is my daily job. Phone, even on an island!",
+        "kyoto": "I sleep on a special tall pillow to keep my hair. I'd need it!",
+        "osaka": "I just love to talk. I'll chat to my phone!",
+        "hokkaido": "On a ranch I do everything myself. One knife and I'll live.",
+        "okinawa": "I love napping, nankurunaisa~ A pillow is enough~"
       }
     },
     {
@@ -292,6 +440,31 @@
           "Luck goes bad if you hoard it.",
           "I'd save it to build my fortune-telling palace.",
           "Money is like luck. Hold it too tight and it slips away."
+        ],
+        "tokyo": [
+          "Edo guys get restless holding on to money.",
+          "I'd save it all for retirement.",
+          "Never keep money overnight! I'd hand it all out!"
+        ],
+        "kyoto": [
+          "I'm always envious of the foreign stories I hear at parties.",
+          "I'd save up to own my own teahouse someday.",
+          "I want to see Paris and New York with my own eyes."
+        ],
+        "osaka": [
+          "Finding the shop that's one yen cheaper is my life's purpose!",
+          "I'd share it with the neighbors and take everyone drinking!",
+          "Grinning at my bankbook is the best!"
+        ],
+        "hokkaido": [
+          "Since the new machine came, the monthly payments are brutal.",
+          "I'd travel to ranches all over the world.",
+          "Still 10 years left to pay on that tractor."
+        ],
+        "okinawa": [
+          "On the island, helping each other matters most~",
+          "I'd save to buy a new boat~",
+          "Yuimaaru~ share it with everyone on the island~"
         ]
       },
       "reasons": {
@@ -300,7 +473,12 @@
         "baa": "I love my grandkids' smiles, so I'd give it all away.",
         "kid": "I love watching money grow, so I'd save it all!",
         "rei": "I want to see the world and find a setting for my next book.",
-        "luna": "Luck should keep moving, so I give it away."
+        "luna": "Luck should keep moving, so I give it away.",
+        "tokyo": "Edo guys don't keep money overnight. I'd give it away!",
+        "kyoto": "I love customers' stories of abroad. I want to tour the world.",
+        "osaka": "I love watching money grow. All in savings, obviously!",
+        "hokkaido": "I bought a huge tractor, so I'd pay off that loan first.",
+        "okinawa": "The spirit of helping each other matters. I'd share it~"
       }
     },
     {
@@ -341,6 +519,31 @@
           "When the sky is clearest and the nights start growing long.",
           "Winter, when the most constellations are visible.",
           "My season is when the moon looks its loveliest all year."
+        ],
+        "tokyo": [
+          "When the Sumida River turns pink, business booms.",
+          "Summer fireworks season earns me the most!",
+          "Running a rickshaw under full cherry blossoms is the best!"
+        ],
+        "kyoto": [
+          "When temple gardens turn red and yellow.",
+          "Summer, with the Gion Festival, is our season.",
+          "The autumn leaves in Arashiyama calm my heart."
+        ],
+        "osaka": [
+          "The season with festivals on boats, I can't resist!",
+          "Winter's all about pufferfish hot pot!",
+          "Beer under the Tenjin Festival fireworks is the best!"
+        ],
+        "hokkaido": [
+          "That season is short here, so we treasure it big time.",
+          "Winter! The Snow Festival is awesome!",
+          "The season when the lavender fields turn purple, that's the one."
+        ],
+        "okinawa": [
+          "The season when the sea is bluest~",
+          "Cool winter is nice~",
+          "Beaches open and I can dive every day, the best~"
         ]
       },
       "reasons": {
@@ -349,7 +552,12 @@
         "baa": "I love cherry blossoms and birdsong. That's why it's spring.",
         "kid": "I love sweet potatoes and acorns, so fall!",
         "rei": "Long nights and footprints that stay put. Winter is perfect mystery weather.",
-        "luna": "Harvest moon season. Fall is my favorite."
+        "luna": "Harvest moon season. Fall is my favorite.",
+        "tokyo": "Asakusa in cherry blossom season is the best. Spring for me!",
+        "kyoto": "Kyoto is loveliest with autumn leaves, so I love fall.",
+        "osaka": "I love the Tenjin Festival. Summer's the liveliest!",
+        "hokkaido": "Hokkaido summer is short and feels great. I love summer.",
+        "okinawa": "I love the sea, so summer is my favorite~"
       }
     },
     {
@@ -390,6 +598,31 @@
           "I miss the sound of the needle dropping on a record.",
           "Anime songs? Oh yes, magical girl songs are my specialty.",
           "Songs that were popular before I became “Luna.”"
+        ],
+        "tokyo": [
+          "My blood boils when carrying the festival shrine.",
+          "I'd sing an old enka ballad, soulful-like.",
+          "Forget the mic, I'm on chants and calls!"
+        ],
+        "kyoto": [
+          "I have a hobby I keep secret from customers.",
+          "I can sing party songs all night.",
+          "I secretly love songs from magical girl anime."
+        ],
+        "osaka": [
+          "Back in the day, I ruled the disco.",
+          "Auntie's on hand claps.",
+          "Pop songs from those days? I know every dance move!"
+        ],
+        "hokkaido": [
+          "My daughter taught me the new stuff.",
+          "One old enka song, with all the vibrato.",
+          "The viral songs from videos, I even play them for the cows."
+        ],
+        "okinawa": [
+          "I bring my sanshin~",
+          "I sing the newest songs young people like~",
+          "Old island songs and nostalgic pop~"
         ]
       },
       "reasons": {
@@ -398,7 +631,12 @@
         "baa": "I love listening to everyone sing, so I just cheer.",
         "kid": "I love Sunday-morning cartoons, so anime songs!",
         "rei": "I don't sing. Watching everyone is more fun.",
-        "luna": "The oldies I listened to when I was young."
+        "luna": "The oldies I listened to when I was young.",
+        "tokyo": "I'm a festival guy. Hyping people up with chants suits me.",
+        "kyoto": "I actually love anime, so singing anime songs is my fun.",
+        "osaka": "Showa-era pop was my youth. I sing AND dance!",
+        "hokkaido": "Singing the latest hits my daughter taught me is fun.",
+        "okinawa": "I love singing old songs while playing my sanshin~"
       }
     },
     {
@@ -439,6 +677,31 @@
           "I want one whose eyes can see in the dark.",
           "The snake is a symbol of wisdom. Fitting for me.",
           "My best assistant is the one whose eyes glow at night."
+        ],
+        "tokyo": [
+          "I want a buddy who can run with me.",
+          "Cats are carefree, kinda like an Edo guy.",
+          "One that runs alongside while I pull the rickshaw."
+        ],
+        "kyoto": [
+          "Our teahouse has a fickle little mascot too.",
+          "Listening to birdsong is so elegant.",
+          "I love the ones that curl up napping on the veranda."
+        ],
+        "osaka": [
+          "I want one that'll chat with me.",
+          "A guard dog would make me feel safe.",
+          "I want one that learns to say 'Thanks for coming!'"
+        ],
+        "hokkaido": [
+          "I want a reliable coworker to round up the cows.",
+          "A cat to keep the mice away.",
+          "One that runs around the big ranch chasing cows."
+        ],
+        "okinawa": [
+          "On the island, they're everywhere~",
+          "I want to keep an Okinawa rail~",
+          "The ones waiting at the port for fish scraps are so cute~"
         ]
       },
       "reasons": {
@@ -447,7 +710,12 @@
         "baa": "I love a good chat, so a bird that talks back.",
         "kid": "I love cool creatures, so a lizard or snake!",
         "rei": "I'd teach a parrot my lines, so a bird.",
-        "luna": "A black cat sees in the dark. Every fortune teller needs one."
+        "luna": "A black cat sees in the dark. Every fortune teller needs one.",
+        "tokyo": "I want a running buddy, so a dog for sure.",
+        "kyoto": "Kyoto's alleys are full of cats, and I love them.",
+        "osaka": "I love to talk, so a bird that learns words!",
+        "hokkaido": "A sheepdog rounds up the cows, so a dog for me.",
+        "okinawa": "The fishing port has lots of cats. I love cats~"
       }
     },
     {
@@ -488,6 +756,31 @@
           "On a day off, I go wherever the stars are kind.",
           "I'd sleep all day, bathing in moonlight.",
           "My lucky direction for the day is never inside the house."
+        ],
+        "tokyo": [
+          "If I sit still, my legs start itching.",
+          "On a rare day off, sleeping all day is the way!",
+          "Even on days off, I walk around the town I usually run."
+        ],
+        "kyoto": [
+          "Practice and parties every day. I'm truly tired.",
+          "On days off, I tour temples.",
+          "I want to sleep until noon without an alarm."
+        ],
+        "osaka": [
+          "I'm weak to the words 'today only'!",
+          "I'd tidy up at home nice and slow.",
+          "Department store sale! I'm in line first thing!"
+        ],
+        "hokkaido": [
+          "I'm up at 4 every day. I want to take it easy for once.",
+          "I'd go for a drive.",
+          "My dream is to turn off the alarm and sleep till noon."
+        ],
+        "okinawa": [
+          "When the weather's nice, I can't sit still~",
+          "I'd nap at home~",
+          "Take the boat out and fish in the beautiful sea~"
         ]
       },
       "reasons": {
@@ -496,7 +789,12 @@
         "baa": "I love a tidy house, so I tidy up.",
         "kid": "I love games, so games, obviously!",
         "rei": "Tidying my room tidies my thoughts too.",
-        "luna": "I always head out toward my lucky direction."
+        "luna": "I always head out toward my lucky direction.",
+        "tokyo": "I can't sit still. I go out even on my days off!",
+        "kyoto": "Maiko are so busy. On a day off I want to sleep all day.",
+        "osaka": "I love sales. Of course I'm going out!",
+        "hokkaido": "Ranch mornings are early, so I'd just sleep.",
+        "okinawa": "Even on days off I want to go to the sea~"
       }
     },
     {
@@ -537,6 +835,31 @@
           "My morning begins with a tiny red sun.",
           "Kelp, a gift from the sea, brings good luck.",
           "A little red, sour charm, one every morning."
+        ],
+        "tokyo": [
+          "The pink grilled fish is the best!",
+          "Edo guys want sour plums!",
+          "That classic, like morning grilled salmon!"
+        ],
+        "kyoto": [
+          "Something rich that I keep secret from customers.",
+          "I'm from Kyoto, so simmered kelp.",
+          "I end up buying the one with white sauce at the convenience store."
+        ],
+        "osaka": [
+          "Osaka broth can't start without this.",
+          "Classic salmon, of course.",
+          "The dark, sweet-salty one goes so well with rice!"
+        ],
+        "hokkaido": [
+          "The fish from back home that swims upriver.",
+          "Kelp's a Hokkaido specialty too.",
+          "Hokkaido's autumn flavor, the pink meat is the best."
+        ],
+        "okinawa": [
+          "Okinawa eats the most of a certain canned food in Japan~",
+          "Okinawan pickled plums are sour~",
+          "Canned fish mixed with white sauce~"
         ]
       },
       "reasons": {
@@ -545,7 +868,12 @@
         "baa": "I love the plums I pickle myself, so pickled plum.",
         "kid": "I like fish without bones, so salmon!",
         "rei": "After an all-nighter, rich tuna mayo hits the spot.",
-        "luna": "Pickled plums ward off evil. I eat one each morning."
+        "luna": "Pickled plums ward off evil. I eat one each morning.",
+        "tokyo": "I love classic salmon. Rice balls mean salmon!",
+        "kyoto": "I actually love tuna mayo and buy it in secret.",
+        "osaka": "Osaka is a town of kelp broth, so kelp for me!",
+        "hokkaido": "Hokkaido salmon is super tasty, so salmon it is.",
+        "okinawa": "Okinawa eats lots of canned tuna, so tuna mayo for me~"
       }
     },
     {
@@ -586,6 +914,31 @@
           "I want to watch the rest of this life once more.",
           "A free-spirited cat would suit me.",
           "I've already seen the whole future. I want to check my answers."
+        ],
+        "tokyo": [
+          "I think this job is my true calling.",
+          "I wanna be a bird and fly over Tokyo!",
+          "Even reborn, I wanna pull a rickshaw in Asakusa again."
+        ],
+        "kyoto": [
+          "I'd like to be something free from all the rules.",
+          "Super rich, partying every day.",
+          "I want to spread my wings and fly over the Kamo River."
+        ],
+        "osaka": [
+          "I wanna shop without looking at price tags.",
+          "I'd be born an auntie again!",
+          "A life where I win the lottery jackpot!"
+        ],
+        "hokkaido": [
+          "I want to look down on this huge land from above.",
+          "A cat sleeping by the stove sounds good.",
+          "I want to fly the big sky like a red-crowned crane."
+        ],
+        "okinawa": [
+          "Island life is the happiest~",
+          "A bird flying from island to island~",
+          "Born a fisherman again, catching fish in the same sea~"
         ]
       },
       "reasons": {
@@ -594,7 +947,12 @@
         "baa": "I love my husband dearly, so I'd be me again.",
         "kid": "I want to fly, so a bird!",
         "rei": "As a cat, I could sneak in anywhere and observe.",
-        "luna": "I want to live it again and see if my visions come true."
+        "luna": "I want to live it again and see if my visions come true.",
+        "tokyo": "I love rickshaw work, so I'd be me again.",
+        "kyoto": "My days are full of rules, so a bird that flies free.",
+        "osaka": "I wanna live without money worries, so super rich!",
+        "hokkaido": "I want to see Hokkaido from the sky, so a bird.",
+        "okinawa": "I love island life, so I'd be me again~"
       }
     },
     {
@@ -635,6 +993,31 @@
           "These days I gaze into a camera lens more than my crystal ball.",
           "I grow herbs in my garden by the phases of the moon.",
           "A thousand guests visit me through my crystal ball every night."
+        ],
+        "tokyo": [
+          "I run with people every day. My body's my capital.",
+          "I'm cheering on my fave idol!",
+          "200 squats every night so I can climb hills!"
+        ],
+        "kyoto": [
+          "On days off I secretly travel to faraway venues.",
+          "I'm absorbed in growing moss and flowers in the garden.",
+          "I hide my idol fan sign in my kimono sleeve."
+        ],
+        "osaka": [
+          "People all over Japan listen to Auntie's chatter.",
+          "I'm growing tomatoes on the balcony.",
+          "I taught haggling on camera and got 10,000 subscribers!"
+        ],
+        "hokkaido": [
+          "Not just cows. The field veggies are cute too.",
+          "I work out all winter.",
+          "I grow potatoes and corn in my own field."
+        ],
+        "okinawa": [
+          "I'm growing a green veggie, bitter but healthy~",
+          "My grandkid taught me to stream videos~",
+          "The bitter melons in my garden did great this year~"
         ]
       },
       "reasons": {
@@ -643,9 +1026,13 @@
         "baa": "I love trying new things, so streaming videos.",
         "kid": "I love pro wrestling, so working out!",
         "rei": "Writing takes stamina, so I train with dumbbells.",
-        "luna": "I do a live fortune-telling stream every night."
+        "luna": "I do a live fortune-telling stream every night.",
+        "tokyo": "Pulling a rickshaw takes stamina, so I'm into working out.",
+        "kyoto": "I actually love idols. Supporting my fave is my joy.",
+        "osaka": "I love to chat, so I'm into streaming videos.",
+        "hokkaido": "Growing veggies in my own field is fun. I'm into gardening.",
+        "okinawa": "Growing bitter melons in my garden is fun~ I'm into gardening~"
       }
     }
-  ],
-  "lie": "Lie (just being polite)"
+  ]
 }

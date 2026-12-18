@@ -12,7 +12,7 @@ import { ScoreRoll } from './ScoreRoll';
 import { CHEST_CLOSED } from './sprites';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
-import { ANSWERS, CHARS, CHAR_COLORS, HARD, LIE, LOCKED, type CharId, type SoloQuestion } from './chars';
+import { ANSWERS, CHARS, CHAR_COLORS, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloScoreByChar';
 const CHAR_KEY = 'ishinSoloChar';
@@ -116,6 +116,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [done, setDone] = useState(false);
   const [best, setBest] = useState(loadBest);
   const [char, setChar] = useState(loadChar);
+  const [group, setGroup] = useState<GroupId>(() => (char ? groupOf(char) : GROUPS[0].id));
   const [asking, setAsking] = useState(false);
   const [ready, setReady] = useState(false);
   const [prize, setPrize] = useState<Prize | null>(null);
@@ -186,8 +187,16 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         </div>
         <div className="card">
           <p className="desc">{t('intro')}</p>
+          <div className="groups" role="tablist">
+            {GROUPS.map((g) => (
+              <button key={g.id} role="tab" aria-selected={g.id === group} onClick={() => { SE.tap(); setGroup(g.id); }}>
+                {t(`groups.${g.id}`)}
+                {g.id === 'local' && <i className="tag new">NEW</i>}
+              </button>
+            ))}
+          </div>
           <div className="cast" role="radiogroup" aria-label={t('pick')}>
-            {CHARS.map((c) => (
+            {GROUPS.find((g) => g.id === group)!.chars.map((c) => (
               <button
                 key={c}
                 role="radio"
