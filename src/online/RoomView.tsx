@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { renderSVG } from 'uqr';
+import { CardReward } from '../cards/CardReward';
 import { COLORS } from '../lib/game';
 import { NATIVE, showAd } from '../lib/native';
 import { StoreCard } from './StoreCard';
@@ -262,6 +263,10 @@ function Final({ room, uid, players, onExit }: { room: Room; uid: string; player
   const read = rows.filter((r) => r.asked).sort((a, b) => b.read / b.asked - a.read / a.asked);
   const pair = bestPair(room, players);
 
+  const rounds = Object.keys(room.reveals).length;
+  const mine = rows.find((r) => r.player.id === uid);
+  const pct = rounds && mine ? Math.round((mine.hits / rounds) * 100) : 0;
+
   useEffect(() => { SE.fan(80); }, []);
 
   let place = 0;
@@ -301,6 +306,7 @@ function Final({ room, uid, players, onExit }: { room: Room; uid: string; player
           </ul>
         </>
       )}
+      {mine && <CardReward pct={pct} />}
       {!NATIVE && <StoreCard title={t('online.storeTitle')} />}
       <button className="go" onClick={onExit}>{t('online.exit')}</button>
     </section>

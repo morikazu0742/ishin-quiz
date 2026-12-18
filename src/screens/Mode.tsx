@@ -7,6 +7,7 @@ interface Props {
   onLocal: () => void;
   onOnline: () => void;
   onSolo: () => void;
+  onAlbum: () => void;
   onHelp: () => void;
   onSettings: () => void;
 }
@@ -41,6 +42,10 @@ export function Mode(p: Props) {
             <button className="mode on" onClick={p.onOnline}>
               <b>{t('mode.online')}<span className="tag">{t('mode.demo')}</span></b>
               <small>{t('mode.onlineDesc')}</small>
+            </button>
+            <button className="mode album" onClick={p.onAlbum}>
+              <b>{`🎴 ${t('mode.album')}`}<span className="tag">{t('mode.new')}</span></b>
+              <small>{t('mode.albumDesc')}</small>
             </button>
           </div>
         )}

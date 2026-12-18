@@ -167,7 +167,9 @@
     "onlineDesc": "每人用自己的手機，最多10人",
     "demo": "試玩版",
     "group": "大家一起玩",
-    "groupDesc": "和朋友、家人對答案"
+    "groupDesc": "和朋友、家人對答案",
+    "album": "卡冊",
+    "albumDesc": "查看靠默契度獲得的卡"
   },
   "online": {
     "title": "線上房間",

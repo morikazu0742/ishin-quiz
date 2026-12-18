@@ -12,6 +12,7 @@ import { SE, setMuted } from './lib/sound';
 import {
   loadMute, loadNames, loadPacks, loadTheme, saveMute, saveNames, savePacks, saveTheme, type Theme,
 } from './lib/storage';
+import { Album } from './cards/Album';
 import { Help } from './screens/Help';
 import { Mode } from './screens/Mode';
 import { Pass } from './screens/Pass';
@@ -25,7 +26,7 @@ const Solo = lazy(() => import('./solo/Solo'));
 // ブラウザで招待リンク（?room=XXXXXX）から開いたら、そのまま参加画面へ
 const inviteCode = new URLSearchParams(location.search).get('room') ?? '';
 
-type Screen = 'mode' | 'online' | 'solo' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
+type Screen = 'mode' | 'online' | 'solo' | 'album' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
 type Modal =
   | { type: 'msg'; title: string; text: string }
   | { type: 'pack'; pack: Pack }
@@ -50,6 +51,7 @@ export function App() {
   const [game, setGame] = useState<Game | null>(null);
   const [passTo, setPassTo] = useState<{ p: 0 | 1; sub: string }>({ p: 0, sub: '' });
 
+  const [albumFresh, setAlbumFresh] = useState<string>();
   const [modal, setModal] = useState<Modal>(null);
   const [toast, setToast] = useState<string | null>(null);
   const busy = useRef(false);
@@ -75,7 +77,7 @@ export function App() {
   useEffect(() => {
     // ひとりで遊ぶは画面ごとに曲を変えるので Solo 側に任せる
     if (screen === 'solo') return;
-    if (!muted && (screen === 'mode' || screen === 'title' || screen === 'set' || screen === 'help')) playBgm('title');
+    if (!muted && (screen === 'mode' || screen === 'title' || screen === 'set' || screen === 'help' || screen === 'album')) playBgm('title');
     else stopBgm();
   }, [screen, muted]);
 
@@ -192,6 +194,7 @@ export function App() {
       return;
     }
     if (screen === 'set' || screen === 'help') { closeSub(); return; }
+    if (screen === 'album') { toMode(); return; }
     if (screen === 'res') { SE.tap(); setScreen('title'); return; }
     if (screen === 'title') { toMode(); return; }
     exitApp();
@@ -208,6 +211,7 @@ export function App() {
           onLocal={() => { SE.tap(); setScreen('title'); }}
           onOnline={() => { SE.tap(); setScreen('online'); }}
           onSolo={() => { SE.tap(); setScreen('solo'); }}
+          onAlbum={() => { SE.tap(); setAlbumFresh(undefined); setScreen('album'); }}
           onHelp={() => openHelp('mode')}
           onSettings={openSettings}
         />
@@ -243,7 +247,14 @@ export function App() {
         <Pass name={game.names[passTo.p]} player={passTo.p} sub={passTo.sub} onGot={() => { SE.tap(); setScreen('play'); }} />
       )}
       {screen === 'play' && game && <Play game={game} onPick={pick} onNext={next} onQuit={toTitle} />}
-      {screen === 'res' && game && <Result game={game} onAgain={() => { SE.tap(); setScreen('title'); }} />}
+      {screen === 'res' && game && (
+        <Result
+          game={game}
+          onAgain={() => { SE.tap(); setScreen('title'); }}
+          onAlbum={(fresh) => { setAlbumFresh(fresh); setScreen('album'); }}
+        />
+      )}
+      {screen === 'album' && <Album fresh={albumFresh} onBack={toMode} />}
       {screen === 'set' && (
         <Settings
           muted={muted}

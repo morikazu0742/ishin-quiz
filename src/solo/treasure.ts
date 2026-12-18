@@ -1,3 +1,4 @@
+import { NATIVE } from '../lib/native';
 import { CHARS, type CharId } from './chars';
 
 export type Rarity = 1 | 2 | 3;
@@ -45,6 +46,15 @@ export const loadCollection = (): Collection => {
   }
 };
 const save = (c: Collection) => { localStorage.setItem(KEY, JSON.stringify(c)); return c; };
+
+// かけら交換を試せるよう、テスト用のAPK（ストア版・Web以外）にだけ1回だけ配る
+const TEST_SHARDS = 100;
+const TEST_SHARDS_KEY = 'ishinTestShardsGiven';
+if (NATIVE && import.meta.env.MODE !== 'release' && !localStorage.getItem(TEST_SHARDS_KEY)) {
+  const c = loadCollection();
+  save({ ...c, shards: c.shards + TEST_SHARDS });
+  localStorage.setItem(TEST_SHARDS_KEY, '1');
+}
 
 export const owned = (c: Collection, char?: CharId) =>
   TREASURES.filter((t) => (!char || t.char === char) && c.have[t.id]).length;
