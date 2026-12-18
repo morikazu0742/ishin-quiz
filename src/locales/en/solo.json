@@ -132,6 +132,41 @@
       "hit": "Excellent! You got it!",
       "miss": "Nankurunaisa~ that's a miss.",
       "ready": "Go on, guess my real answer~"
+    },
+    "eng": {
+      "name": "Kenji",
+      "profile": "29, software engineer",
+      "hit": "Nice, works as specified!",
+      "miss": "Hmm, that's a bug.",
+      "ready": "Try debugging my true answer."
+    },
+    "ol": {
+      "name": "Yui",
+      "profile": "24, office worker",
+      "hit": "Wow! How did you know?",
+      "miss": "Aw, so close! That's not it~",
+      "ready": "Can you guess my true answer?"
+    },
+    "univ": {
+      "name": "Takumi",
+      "profile": "20, college student",
+      "hit": "No way, you got it!",
+      "miss": "Nah, not that one~",
+      "ready": "Think you can read me?"
+    },
+    "tetsu": {
+      "name": "Grandpa Tetsu",
+      "profile": "81, retired carpenter",
+      "hit": "Hoh, you have a good eye.",
+      "miss": "Nope, nope. Not yet, kid.",
+      "ready": "Go on, guess my true answer."
+    },
+    "shizue": {
+      "name": "Shizue",
+      "profile": "72, loves ballroom dance",
+      "hit": "Lovely, we're perfectly in step!",
+      "miss": "Oh dear, you missed a step.",
+      "ready": "Guess my true answer, as if we're dancing together."
     }
   },
   "items": {
@@ -222,7 +257,47 @@
     "starsand": "Star sand",
     "tairyobata": "Big-catch flag",
     "ryukyuglass": "Ryukyu glass",
-    "pearl": "Pearl from a sea turtle"
+    "pearl": "Pearl from a sea turtle",
+    "energy": "Energy Drink",
+    "keyboard": "Glowing Keyboard",
+    "rubberduck": "Rubber Duck",
+    "gamepad": "Gamepad",
+    "catphoto": "Cat Photo",
+    "firstcode": "First Program",
+    "mvpbadge": "Company MVP Badge",
+    "indiegame": "Unfinished Indie Game",
+    "latte": "Café Latte",
+    "planner": "Cute Planner",
+    "compact": "Compact Mirror",
+    "pumps": "Work Pumps",
+    "idolticket": "Concert Ticket",
+    "passport": "Passport",
+    "watch": "First-Paycheck Watch",
+    "mentornote": "Senior's Handwritten Note",
+    "cupnoodle": "Cup Noodles",
+    "pick": "Guitar Pick",
+    "shift": "Shift Schedule",
+    "dumbbell": "Dumbbell",
+    "gecko": "Pet Gecko Photo",
+    "oldcd": "Dad's Old Rock CD",
+    "tent": "Camping Club Tent",
+    "setlist": "First Gig Setlist",
+    "kanna": "Well-Worn Plane",
+    "koma": "Shogi Piece",
+    "bonsai": "Prized Bonsai",
+    "tokkuri": "Sake Flask",
+    "carpenterpencil": "Carpenter's Pencil",
+    "sumitsubo": "Ink Line Reel",
+    "birdcage": "Birdcage",
+    "firsthouse": "Photo of First House",
+    "danceshoes": "Dance Shoes",
+    "featherfan": "Feather Fan",
+    "pearls": "Pearl Necklace",
+    "rouge": "Red Lipstick",
+    "selfiestick": "Selfie Stick from Grandkid",
+    "cruise": "Cruise Brochure",
+    "dancemedal": "Dance Contest Medal",
+    "waltzphoto": "Waltz Photo with Late Husband"
   },
   "memos": {
     "golf": "Sunday mornings are for this. Don't ask about my score.",
@@ -312,7 +387,47 @@
     "starsand": "Sand shaped like stars. A tiny treasure of the sea.",
     "tairyobata": "On a big-catch day, I fly this home. Feels great!",
     "ryukyuglass": "Just like the sea's color. Cool just to look at.",
-    "pearl": "The sea turtle gave it to me that day. My lifelong treasure."
+    "pearl": "The sea turtle gave it to me that day. My lifelong treasure.",
+    "energy": "My partner the night before deadlines. Don't drink too many.",
+    "keyboard": "When it glows, I feel like I type faster.",
+    "rubberduck": "When I'm stuck, I explain it to this guy and it gets solved.",
+    "gamepad": "Weekends with this in my hands are my happiest.",
+    "catphoto": "Her name is Bug. Only good things since she came home.",
+    "firstcode": "It just printed \"Hello\" and I was so moved.",
+    "mvpbadge": "The day the CEO called my name, I cried a little.",
+    "indiegame": "Someday I want people all over the world to play it.",
+    "latte": "My morning cup finally switches me into work mode.",
+    "planner": "Decorating plans with stickers keeps me going at work.",
+    "compact": "Checking my bangs in the restroom. Basic adult skills.",
+    "pumps": "They still give me blisters, but I feel a little more grown-up.",
+    "idolticket": "When I saw the winning email, I squealed at the office.",
+    "passport": "Which country's stamp should be next?",
+    "watch": "A reward to myself. It reminds me to keep trying.",
+    "mentornote": "It says \"It's okay to make mistakes.\" It's my lucky charm.",
+    "cupnoodle": "My staple before payday. I can practice a song in the 3-minute wait.",
+    "pick": "Drop it once and it's gone forever.",
+    "shift": "This sheet decides my whole week.",
+    "dumbbell": "My room's tiny, so I train my whole body with this.",
+    "gecko": "Her name is Niko. She always looks like she's smiling.",
+    "oldcd": "Listening to this made me decide to start guitar.",
+    "tent": "The first time I pitched it myself, I was seriously moved.",
+    "setlist": "My hands shook and I forgot the lyrics, but it was the best night.",
+    "kanna": "Passed down from my master. I sharpen it every day.",
+    "koma": "When I was young, we played at the site during lunch.",
+    "bonsai": "It took thirty years to reach this shape.",
+    "tokkuri": "One bottle after work. It keeps me going for tomorrow.",
+    "carpenterpencil": "Tucking it behind your ear is the mark of a craftsman.",
+    "sumitsubo": "Drawing a straight line is the hardest thing of all.",
+    "birdcage": "His name is Chun. Every morning he's up before me.",
+    "firsthouse": "I built it to live in with my wife. Not a single leak to this day.",
+    "danceshoes": "When I wear these, my back straightens all by itself.",
+    "featherfan": "When I flick it open, I'm the star of the ball.",
+    "pearls": "Ever since my wedding day, I wear it on every special day.",
+    "rouge": "This color takes ten years off me.",
+    "selfiestick": "They say it makes your face look smaller in photos.",
+    "cruise": "My dream is to dance on this ship someday.",
+    "dancemedal": "I won it for the first time at seventy. It's never too late.",
+    "waltzphoto": "Dancing with him was where everything began."
   },
   "secrets": {
     "oji": "Truth is, I wanted to be a manga artist. I still secretly doodle my team during meetings.",
@@ -325,7 +440,12 @@
     "kyoto": "I'm quiet at parties, but I secretly love Osaka comedy. Someday I want to talk like Auntie Yoshiko.",
     "osaka": "Every yen I haggle off, I secretly donate to an orphanage. Keep it a secret!",
     "hokkaido": "I've named every one of my 120 cows. My favorite is Hanako, the very first one born.",
-    "okinawa": "When I was young, a sea turtle saved me in a storm. I still visit the same beach every year to see it."
+    "okinawa": "When I was young, a sea turtle saved me in a storm. I still visit the same beach every year to see it.",
+    "eng": "I'm actually shy, so my camera is always off in meetings. But in my game, I let the hero talk as much as he wants.",
+    "ol": "On my first day, I was so nervous I wore my name tag upside down. I still keep the note from the senior who quietly fixed it, tucked in my planner.",
+    "univ": "I stand out in the band, but I've never really talked with my dad. I've learned every song on his CDs so we can play together someday.",
+    "tetsu": "I may talk rough, but I actually love writing letters. Every year I write my wife a love letter and hide it inside a pillar. That's fifty now.",
+    "shizue": "After my husband passed, I stayed shut in at home. When my grandkid took me to a dance class and I waltzed again, it felt like he said, \"You finally came.\""
   },
   "lie": "Lie (just being polite)",
   "groups": {
@@ -399,6 +519,31 @@
           "A soup with fluffy white stuff in it is good~",
           "I like grilled canned pork tucked into something soft and fluffy~",
           "Yushi tofu miso soup and rice, that's plenty~"
+        ],
+        "eng": [
+          "My mornings start with a meeting right after I wake up.",
+          "On days off, something crispy and toasted with butter.",
+          "Just coffee, then nothing until lunch."
+        ],
+        "ol": [
+          "On days off, I look forward to a nice café in the morning.",
+          "On days off, I want to wake up to the smell of broth.",
+          "I line up at the bakery by the station when it's fresh out of the oven."
+        ],
+        "univ": [
+          "On days with first period, it's time to leave the moment I wake up.",
+          "I can't get going without fresh rice in the morning.",
+          "After a night shift, I can't eat anything till afternoon."
+        ],
+        "tetsu": [
+          "For sixty years, the same rice bowl and soup bowl every morning.",
+          "The fluffy stuff my grandkids buy isn't bad either.",
+          "Fresh white rice and a hearty soup."
+        ],
+        "shizue": [
+          "I like my mornings a little fancy, like a hotel breakfast.",
+          "Mornings mean fresh rice and miso soup, of course.",
+          "Something fresh-baked with jam, and a pot of tea."
         ]
       },
       "reasons": {
@@ -412,7 +557,12 @@
         "kyoto": "Kyoto has many old bakeries, so I like bread in the morning.",
         "osaka": "Rice is best in the morning. No energy, no haggling!",
         "hokkaido": "Hokkaido rice is super tasty. Rice and miso soup for me!",
-        "okinawa": "I love yushi tofu, so rice and miso soup in the morning~"
+        "okinawa": "I love yushi tofu, so rice and miso soup in the morning~",
+        "eng": "I go straight to my PC. Breakfast feels like a waste of time.",
+        "ol": "Bread! Fresh bakery bread on days off is my treat.",
+        "univ": "I skip it. I always oversleep and run straight to class.",
+        "tetsu": "Rice and miso soup. That's what gets me through the day.",
+        "shizue": "Bread. I start my day with a croissant and tea."
       }
     },
     {
@@ -478,6 +628,31 @@
           "Even on a desert island, I don't panic~",
           "A fisherman cleans his catch right on the spot~",
           "A pillow~ A nap in the shade is all I need~"
+        ],
+        "eng": [
+          "There's a pile I've been meaning to get through someday.",
+          "Even with no signal, I have offline games on it.",
+          "It's my chance to finish the tech book I started."
+        ],
+        "ol": [
+          "A beautiful view feels lonely if I can't show anyone.",
+          "Even on an island, I'd want to cook properly.",
+          "Even without signal, I can still take photos and videos."
+        ],
+        "univ": [
+          "My club is all about making everything yourself.",
+          "Even on a desert island, I'd want to film my guitar playing.",
+          "Campfire, fish, I can handle it all with one blade."
+        ],
+        "tetsu": [
+          "With one tool, I'll build you a hut at least.",
+          "The print's too small for me, but I'd read something to pass the time.",
+          "I'll carve wood and build a house and a boat."
+        ],
+        "shizue": [
+          "I video-chat with my grandkids every day.",
+          "I'd love to reread the romance novels from my youth.",
+          "Even without signal, I can still film my dancing."
         ]
       },
       "reasons": {
@@ -491,7 +666,12 @@
         "kyoto": "I sleep on a special tall pillow to keep my hair. I'd need it!",
         "osaka": "I just love to talk. I'll chat to my phone!",
         "hokkaido": "On a ranch I do everything myself. One knife and I'll live.",
-        "okinawa": "I love napping, nankurunaisa~ A pillow is enough~"
+        "okinawa": "I love napping, nankurunaisa~ A pillow is enough~",
+        "eng": "I have 30 unread books. On an island, I could finally read them all.",
+        "ol": "My phone. I have to photograph a desert-island sunset.",
+        "univ": "A knife. I know how to use one from my camping club.",
+        "tetsu": "A knife. With a blade, I can make anything.",
+        "shizue": "My phone. I'd want to send videos from the island to my grandkids."
       }
     },
     {
@@ -557,6 +737,31 @@
           "On the island, helping each other matters most~",
           "My boat is getting old~",
           "Yuimaaru~ share it with everyone on the island~"
+        ],
+        "eng": [
+          "I love watching my monthly investments grow.",
+          "I want to walk through every country that has been a game setting.",
+          "I'd put it all in index funds and leave it."
+        ],
+        "ol": [
+          "My passport has only two stamps so far.",
+          "I still have 10 years of student loans left...",
+          "My list of countries to visit fills three planner pages."
+        ],
+        "univ": [
+          "After graduation, the monthly payments begin.",
+          "I'd take one guitar and play on streets all over the world.",
+          "I haven't paid back a single yen of what I borrowed for college."
+        ],
+        "tetsu": [
+          "The old shrine in town has a badly damaged roof.",
+          "I'd like to buy all-new tools for myself.",
+          "I can't think of any use for it at my age."
+        ],
+        "shizue": [
+          "Every night in a gown, dancing on the sea.",
+          "Maybe I'll split it all among my grandkids.",
+          "I want to visit ports around the world on a luxury ship."
         ]
       },
       "reasons": {
@@ -570,7 +775,12 @@
         "kyoto": "I love customers' stories of abroad. I want to tour the world.",
         "osaka": "I love watching money grow. All in savings, obviously!",
         "hokkaido": "I bought a huge tractor, so I'd pay off that loan first.",
-        "okinawa": "The spirit of helping each other matters. I'd share it~"
+        "okinawa": "The spirit of helping each other matters. I'd share it~",
+        "eng": "I'd save it all for the future. Watching numbers go up is the best.",
+        "ol": "A trip around the world! I want to visit every country on my list.",
+        "univ": "Paying off my student loans. I don't want to burden my parents.",
+        "tetsu": "Give it away. For repairing the shrine and training young carpenters.",
+        "shizue": "A world tour. Dance parties every night on a luxury cruise."
       }
     },
     {
@@ -636,6 +846,31 @@
           "The season when the sea is bluest~",
           "I like it when the wind cools down and life gets easy~",
           "Beaches open and I can dive every day, the best~"
+        ],
+        "eng": [
+          "I like the season that gives me an excuse not to go out.",
+          "Even I want to go out in festival and fireworks season.",
+          "Gaming under the kotatsu and nobody says a word."
+        ],
+        "ol": [
+          "I love the season when I can wear new office outfits.",
+          "The season when bonuses come and I can travel is the best.",
+          "New beginnings and cherry blossoms. It makes my heart race every year."
+        ],
+        "univ": [
+          "Watching huge outdoor stages is my favorite thing all year.",
+          "Camping among the autumn leaves calms me the most.",
+          "Jumping around arm in arm with strangers, drenched in sweat, is the best."
+        ],
+        "tetsu": [
+          "I love nights setting up shogi pieces alone by the charcoal fire.",
+          "Eating a bento under the cherry blossoms never gets old.",
+          "With warm sake and shogi, I don't mind the snow outside."
+        ],
+        "shizue": [
+          "The season of the dance recital is what I look forward to most.",
+          "Dancing under the cherry blossoms is lovely too, but...",
+          "The season when deep-colored gowns look best."
         ]
       },
       "reasons": {
@@ -649,7 +884,12 @@
         "kyoto": "Kyoto is loveliest with autumn leaves, so I love fall.",
         "osaka": "I love the Tenjin Festival. Summer's the liveliest!",
         "hokkaido": "Hokkaido summer is short and feels great. I love summer.",
-        "okinawa": "I love the sea, so summer is my favorite~"
+        "okinawa": "I love the sea, so summer is my favorite~",
+        "eng": "Winter. The cold gives me a perfect reason to stay in.",
+        "ol": "Spring! I joined the company then, so I feel renewed every year.",
+        "univ": "Summer! I work part-time just to go to festivals.",
+        "tetsu": "Winter. Warm sake under the kotatsu and a game of shogi.",
+        "shizue": "Autumn. I wear a chic gown to the dance party."
       }
     },
     {
@@ -715,6 +955,31 @@
           "I bring my sanshin~",
           "I sing the new songs my grandkid taught me~",
           "Showa pop and island songs~ The nostalgic ones are best~"
+        ],
+        "eng": [
+          "I look forward to a certain 30 minutes late every week.",
+          "I know most new hits from my work playlist.",
+          "I can sing the whole transformation-scene song."
+        ],
+        "ol": [
+          "At after-parties with my coworkers, I usually sing first.",
+          "I'm on tambourine duty, hyping everyone up.",
+          "I learned the viral songs, dance moves and all."
+        ],
+        "univ": [
+          "I was most influenced by my dad's CD rack.",
+          "I'm good at playing the latest hits on guitar while singing.",
+          "Classics from before I was born hit me harder somehow."
+        ],
+        "tetsu": [
+          "The songs that always played on the radio at work sites when I was young.",
+          "I'll clap along. Singing is for the young.",
+          "The songs from back then I played until the records wore out."
+        ],
+        "shizue": [
+          "My grandkids teach me a new song every week.",
+          "The pop songs from my youth still touch my heart the most.",
+          "I already learned the dance that's trending in videos."
         ]
       },
       "reasons": {
@@ -728,7 +993,12 @@
         "kyoto": "I actually love anime, so singing anime songs is my fun.",
         "osaka": "Showa-era pop was my youth. I sing AND dance!",
         "hokkaido": "Singing the latest hits my daughter taught me is fun.",
-        "okinawa": "I love singing old songs while playing my sanshin~"
+        "okinawa": "I love singing old songs while playing my sanshin~",
+        "eng": "Anime songs, no question. I can sing full openings.",
+        "ol": "The latest hits. I can do the trending dance moves too.",
+        "univ": "Old Showa classics. I grew up on my dad's records.",
+        "tetsu": "Showa classics. We all sang them together on the job.",
+        "shizue": "The latest hits. I can sing them with the moves."
       }
     },
     {
@@ -794,6 +1064,31 @@
           "On the island, they're everywhere~",
           "I want a bird that can't fly, one you only meet in the forest~",
           "The ones waiting at the port for fish scraps are so cute~"
+        ],
+        "eng": [
+          "My little one loves to sleep on my keyboard.",
+          "A pet that drags me out for walks might get me outdoors.",
+          "Working from home, it stays on my lap all day."
+        ],
+        "ol": [
+          "One I can walk in the park with on days off.",
+          "I live alone, so a low-maintenance free spirit might be best.",
+          "One that wags its tail and greets me at the door."
+        ],
+        "univ": [
+          "A quiet one that makes no noise, for my studio apartment.",
+          "A big one that can be my walking buddy.",
+          "The moment our eyes meet through the glass gets me every time."
+        ],
+        "tetsu": [
+          "One that wakes me first thing with a lovely voice.",
+          "One that guards my workshop while I'm out.",
+          "It hops onto my hand and toddles around so cutely."
+        ],
+        "shizue": [
+          "One that walks along the river with me every morning.",
+          "One that curls up on my lap would be nice.",
+          "When I call its name, it comes running with its tail wagging."
         ]
       },
       "reasons": {
@@ -807,7 +1102,12 @@
         "kyoto": "Kyoto's alleys are full of cats, and I love them.",
         "osaka": "I love to talk, so a bird that learns words!",
         "hokkaido": "A sheepdog rounds up the cows, so a dog for me.",
-        "okinawa": "The fishing port has lots of cats. I love cats~"
+        "okinawa": "The fishing port has lots of cats. I love cats~",
+        "eng": "A cat. I love it when it climbs on my keyboard while I work.",
+        "ol": "A dog! I want to go to cafés with a toy poodle.",
+        "univ": "A leopard gecko. It looks like it's smiling, so cute.",
+        "tetsu": "A bird. A Java sparrow perched on my hand is the best.",
+        "shizue": "A dog. Walking with my dachshund is my daily routine."
       }
     },
     {
@@ -873,6 +1173,31 @@
           "When the weather's nice, I can't sit still~",
           "I'd lounge on the veranda all day~",
           "I'd go out~ Take the boat out and fish at sea~"
+        ],
+        "eng": [
+          "I want to clear my backlog, one by one.",
+          "I really need to tidy up the cables in my room.",
+          "I still haven't beaten the boss in the new game."
+        ],
+        "ol": [
+          "A weekday off feels special because everywhere is empty.",
+          "Sometimes I want to lounge in bed all day.",
+          "The café I've wanted to try has no line on weekdays."
+        ],
+        "univ": [
+          "Between work and my club, I'm always short on sleep.",
+          "I want to pull an all-nighter on the new game.",
+          "I'd turn off every alarm and sleep until evening."
+        ],
+        "tetsu": [
+          "A craftsman spends the day caring for his tools.",
+          "Maybe I'll take a trip to a far-off hot spring with the grandkids.",
+          "Sharpen the blades and clean every corner of the workshop."
+        ],
+        "shizue": [
+          "When I sit still, my feet start wanting to dance.",
+          "Sometimes I want to make every corner of the house sparkle.",
+          "I dress up and go to lunch with friends."
         ]
       },
       "reasons": {
@@ -886,7 +1211,12 @@
         "kyoto": "Maiko are so busy. On a day off I want to sleep all day.",
         "osaka": "I love sales. Of course I'm going out!",
         "hokkaido": "Ranch mornings are early, so I'd just sleep.",
-        "okinawa": "Even on days off I want to go to the sea~"
+        "okinawa": "Even on days off I want to go to the sea~",
+        "eng": "Games, obviously. A day to clear my backlog.",
+        "ol": "Go out! A weekday off is my chance to visit trendy shops.",
+        "univ": "Sleep. I can't survive without catching up.",
+        "tetsu": "Tidying. I can't relax unless my tools are cared for.",
+        "shizue": "I'd go out. Lunch and shopping with my dance friends."
       }
     },
     {
@@ -952,6 +1282,31 @@
           "Okinawa eats the most of a certain canned food in Japan~",
           "Okinawa's red sour ones taste different~",
           "Tuna mayo~ Canned tuna mixed with mayo~"
+        ],
+        "eng": [
+          "When I hesitate at the convenience store, it's always the same white one.",
+          "My checkup said so, so I pick the sour one now.",
+          "Something with mayo I can eat while typing one-handed."
+        ],
+        "ol": [
+          "I'm on a diet, so something light and refreshing.",
+          "The one with white sauce, of course. Forget the calories!",
+          "I heard the sour red one helps with puffiness."
+        ],
+        "univ": [
+          "I always end up back at the orange classic.",
+          "If there's mayo on it, I just can't resist.",
+          "I work out, so protein from fish matters."
+        ],
+        "tetsu": [
+          "I like the plain ones that taste better the more you chew.",
+          "I suppose the orange grilled fish one.",
+          "That black, sweet-and-salty simmered one is the best."
+        ],
+        "shizue": [
+          "I got completely hooked after my grandkid showed me.",
+          "I like the old-fashioned black, sweet-and-salty one.",
+          "The mild one with white sauce is surprisingly tasty."
         ]
       },
       "reasons": {
@@ -965,7 +1320,12 @@
         "kyoto": "I actually love tuna mayo and buy it in secret.",
         "osaka": "Osaka is a town of kelp broth, so kelp for me!",
         "hokkaido": "Hokkaido salmon is super tasty, so salmon it is.",
-        "okinawa": "Okinawa eats lots of canned tuna, so tuna mayo for me~"
+        "okinawa": "Okinawa eats lots of canned tuna, so tuna mayo for me~",
+        "eng": "Tuna mayo. My go-to whenever I'm unsure.",
+        "ol": "Pickled plum. Light and perfect while dieting.",
+        "univ": "Salmon. The classic is the tastiest in the end.",
+        "tetsu": "Kombu. Plain, but tastier the more you chew.",
+        "shizue": "Tuna mayo. I want to eat the same as my grandkids."
       }
     },
     {
@@ -1031,6 +1391,31 @@
           "Island life is the happiest~",
           "I'd like to ride the wind from island to island~",
           "Born a fisherman again, catching fish in the same sea~"
+        ],
+        "eng": [
+          "A creature that sleeps all day and nobody gets mad.",
+          "From the sky, maybe I could spot the cause of every bug.",
+          "I want to be the one curled up on the keyboard, getting petted."
+        ],
+        "ol": [
+          "Just once, I'd like to shop without looking at price tags.",
+          "Flying freely through the sky and traveling every day would be amazing.",
+          "I want every brand-name bag, in every color."
+        ],
+        "univ": [
+          "I want to start the band again with these same members.",
+          "I want to be rich enough to buy every game and every outfit.",
+          "I want to meet the same people at the same college again."
+        ],
+        "tetsu": [
+          "I built half the houses in this town.",
+          "I'd like to fly and see the roofs I built from above.",
+          "I want to hold a plane again and walk the same path."
+        ],
+        "shizue": [
+          "I want to float lightly anywhere I please.",
+          "I'd like to dance with the same person in the same life again.",
+          "I want to spread my wings and twirl through the sky."
         ]
       },
       "reasons": {
@@ -1044,7 +1429,12 @@
         "kyoto": "My days are full of rules, so a bird that flies free.",
         "osaka": "I wanna live without money worries, so super rich!",
         "hokkaido": "I want to see Hokkaido from the sky, so a bird.",
-        "okinawa": "I love island life, so I'd be me again~"
+        "okinawa": "I love island life, so I'd be me again~",
+        "eng": "A cat. I want to be loved without working.",
+        "ol": "Super rich! I want to buy whatever I want.",
+        "univ": "Me again. I want to meet my friends all over again.",
+        "tetsu": "Me again. I'd be a carpenter and build houses again.",
+        "shizue": "A bird. I want to dance through the sky like a waltz."
       }
     },
     {
@@ -1110,6 +1500,31 @@
           "I'm growing a green veggie, bitter but healthy~",
           "My grandkid taught me, and now I sing in front of a camera~",
           "The bitter melons in my garden did great this year~"
+        ],
+        "eng": [
+          "Night after night, I chat with strangers while gaming.",
+          "Working from home made me lazy, so I started with dumbbells.",
+          "My gameplay channel finally hit 500 subscribers."
+        ],
+        "ol": [
+          "On payday, I always spend on my fave first.",
+          "I started going to the gym. It's only day three.",
+          "Half my planner is filled with my fave's concert dates."
+        ],
+        "univ": [
+          "I want bigger arms so I look good on stage.",
+          "I play and sing on camera to grow my subscribers.",
+          "I push myself at the gym for an hour before my shift."
+        ],
+        "tetsu": [
+          "Every morning I trim a little tree while talking to it.",
+          "I never skip morning push-ups so I don't lose to the young folks.",
+          "I'm building a tiny mountain in a pot."
+        ],
+        "shizue": [
+          "My grandkid taught me how to film, and I post every week.",
+          "Growing herbs on my balcony is so much fun.",
+          "People from countries I've never been to comment on my dance videos."
         ]
       },
       "reasons": {
@@ -1123,7 +1538,12 @@
         "kyoto": "I actually love idols. Supporting my fave is my joy.",
         "osaka": "I love to chat, so I'm into streaming videos.",
         "hokkaido": "Growing veggies in my own field is fun. I'm into gardening.",
-        "okinawa": "Growing bitter melons in my garden is fun~ I'm into gardening~"
+        "okinawa": "Growing bitter melons in my garden is fun~ I'm into gardening~",
+        "eng": "Streaming my gameplay. I'm in front of the camera every night.",
+        "ol": "Supporting my fave! My whole bonus goes to concert trips.",
+        "univ": "Working out. I'm aiming for a body I'm not embarrassed to show on stage.",
+        "tetsu": "Bonsai and my garden plot. Growing trees is like building a house.",
+        "shizue": "Video streaming. I post ballroom dance videos every week."
       }
     }
   ]
