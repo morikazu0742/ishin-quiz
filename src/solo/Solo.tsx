@@ -11,12 +11,14 @@ import { ScoreRoll } from './ScoreRoll';
 import { CHEST_CLOSED } from './sprites';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
-import { ANSWERS, CHARS, CHAR_COLORS, HARD, LOCKED, type CharId, type SoloQuestion } from './chars';
+import { ANSWERS, CHARS, CHAR_COLORS, HARD, LIE, LOCKED, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloScoreByChar';
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
-const LIMIT_S = 5;
+const LIMIT_S = 8;
+/** ヒントが出る秒。待つほどはっきりしたヒントが出るが、得点は減る */
+const HINT_AT_S = [0, 2.5, 5];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
@@ -80,13 +82,15 @@ interface Round {
   q: number;
   /** 表示順 → 元の選択肢番号 */
   order: number[];
+  /** ヒントの表示順。はっきりしたヒント（2）はいつも最後で、ウソは1つ目か2つ目に混ざる */
+  hints: number[];
   pick: number | null;
   points: number;
   combo: number;
 }
 
 const newRounds = (): Round[] =>
-  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), pick: null, points: 0, combo: 0 }));
+  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), hints: [...shuffle([0, 1]), 2], pick: null, points: 0, combo: 0 }));
 
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
@@ -114,6 +118,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [prize, setPrize] = useState<Prize | null>(null);
   const [chestOpen, setChestOpen] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
+  const [shown, setShown] = useState(1);
   const played = useRef(0);
   const shownAt = useRef(0);
 
@@ -135,8 +140,10 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   useEffect(() => {
     if (!waiting) return;
     shownAt.current = Date.now();
-    const id = setTimeout(() => pick(TIME_UP), LIMIT_S * 1000);
-    return () => clearTimeout(id);
+    setShown(1);
+    const ids = HINT_AT_S.slice(1).map((s, k) => setTimeout(() => { SE.pass(); setShown(k + 2); }, s * 1000));
+    ids.push(setTimeout(() => pick(TIME_UP), LIMIT_S * 1000));
+    return () => ids.forEach(clearTimeout);
   }, [waiting, pick]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
@@ -288,21 +295,27 @@ export default function Solo({ onExit }: { onExit: () => void }) {
       </div>
       <div className="timer">
         <div className="track">
+          {HINT_AT_S.slice(1).map((s) => <b key={s} className="tick" style={{ left: `${(s / LIMIT_S) * 100}%` }} />)}
           <i key={i} style={{ animationDuration: `${LIMIT_S}s`, animationPlayState: answered ? 'paused' : 'running', background: CHAR_COLORS[char] }} />
         </div>
         <b>{t('score', { n: score })}</b>
       </div>
       <div className="card">
         <div className="speaker">
-          <Avatar id={char} label={name(char)} />
+          <Avatar id={char} label={name(char)} size={52} />
           <div>
             <b>{name(char)}</b>
             <small>{t(`chars.${char}.profile`)}</small>
           </div>
         </div>
-        <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }} key={`${i}-${answered}`}>
-          {answered ? t(`chars.${char}.${ok ? 'hit' : 'miss'}`) : qd.hints[char]}
-        </p>
+        <div className="hints" key={i}>
+          {r.hints.map((h, k) => (
+            <p key={h} className={`bubble${k ? ' more' : ''}${!answered && k >= shown ? ' wait' : ''}${answered && h === LIE ? ' lie' : ''}`} style={{ borderColor: CHAR_COLORS[char] }}>
+              {qd.hints[char][h]}
+              {answered && h === LIE && <span className="stamp">{t('lie')}</span>}
+            </p>
+          ))}
+        </div>
         <p className="hint">{t('ask', { name: name(char) })}</p>
         <h2 className="q">{qd.q}</h2>
         <div className="opts" key={i}>

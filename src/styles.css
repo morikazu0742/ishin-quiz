@@ -152,7 +152,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .cast .tag{font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;color:#fff;background:var(--b)}
 .cast .tag.ad{background:var(--a)}
 .timer{display:flex;align-items:center;gap:10px;margin:-6px 0 12px;font-weight:800}
-.timer .track{flex:1;height:10px;border-radius:999px;background:rgb(0 0 0 / .12);overflow:hidden}
+.timer .track{position:relative;flex:1;height:10px;border-radius:999px;background:rgb(0 0 0 / .12);overflow:hidden}
 .timer .track i{display:block;height:100%;border-radius:inherit;transform-origin:left;animation:drain linear forwards}
 .timer b{min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
 @keyframes drain{to{transform:scaleX(0)}}
@@ -306,3 +306,14 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #zukan .help{margin:10px 0 0;font-size:12px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.chest *,.chest{animation-duration:.01s!important;animation-iteration-count:1!important}}
 .chest .go{background:linear-gradient(#ffcf4a,#f39c32);color:#3a2300}
+
+/* ヒントが順に出る。答え合わせでウソ（タテマエ）にハンコを押す */
+.hints{margin:12px 0 10px;display:grid;gap:8px}
+.hints .bubble{margin:0;padding:8px 12px;font-size:15px;line-height:1.45;border-radius:16px}
+.hints .bubble.wait{visibility:hidden}
+#solo .hints~.hint{margin:0 0 2px;font-size:13px}
+.hints .bubble.more::before,.hints .bubble.more::after{display:none}
+.hints .bubble.lie{color:var(--mute);background:repeating-linear-gradient(-45deg,var(--card) 0 8px,#f4f1f8 8px 16px);text-decoration:line-through 2px rgb(224 64 79 / .6)}
+.hints .stamp{position:absolute;right:8px;top:-10px;transform:rotate(8deg);background:#fff;color:#e0404f;border:3px solid #e0404f;border-radius:8px;padding:0 8px;font-size:13px;text-decoration:none;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) .2s both}
+@keyframes stamp{from{transform:scale(2.4) rotate(-10deg);opacity:0}}
+.timer .track .tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgb(255 255 255 / .9);z-index:1}
