@@ -5,7 +5,12 @@ import { shuffle } from '../lib/game';
 import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
+import { Chest, type Prize } from './Chest';
+import { Pixel } from './Pixel';
 import { ScoreRoll } from './ScoreRoll';
+import { CHEST_CLOSED } from './sprites';
+import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
+import { Zukan } from './Zukan';
 import { ANSWERS, CHARS, CHAR_COLORS, HARD, LOCKED, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloScoreByChar';
@@ -106,6 +111,9 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [char, setChar] = useState(loadChar);
   const [asking, setAsking] = useState(false);
   const [ready, setReady] = useState(false);
+  const [prize, setPrize] = useState<Prize | null>(null);
+  const [chestOpen, setChestOpen] = useState(false);
+  const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
   const played = useRef(0);
   const shownAt = useRef(0);
 
@@ -132,7 +140,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   }, [waiting, pick]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
-  const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
+  const begin = () => { SE.start(); setAsking(false); setPrize(null); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
   const go = useCallback(() => setReady(false), []);
   const locked = char !== null && LOCKED.includes(char);
   // 1回目は無料。2回目以降と広告キャラは始める前に広告をお願いする
@@ -143,7 +151,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const adAsk = asking && <AdAsk lockedChar={locked ? char : undefined} onDone={begin} onCancel={() => setAsking(false)} />;
   const quit = () => { SE.tap(); setRounds(null); };
 
+  if (zukan) {
+    return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => setZukan(null)} />;
+  }
+
   if (!rounds || !char) {
+    const col = loadCollection();
     const charBest = char ? best[char] ?? 0 : 0;
     return (
       <section id="solo">
@@ -165,6 +178,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
                 <Avatar id={c} size={56} />
                 <b>{name(c)}</b>
                 <small>{t(`chars.${c}.profile`)}</small>
+                <small className="got">{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</small>
                 {(HARD.includes(c) || (ASK_AD && LOCKED.includes(c))) && (
                   <span className="tags">
                     {HARD.includes(c) && <i className="tag hard">{t('hard')}</i>}
@@ -178,6 +192,9 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
           </button>
           {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
+          <button className="sub2 zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
+            {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
+          </button>
         </div>
         {adAsk}
       </section>
@@ -198,6 +215,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
         <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
+        {prize && !chestOpen && (
+          <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
+            <Pixel sprite={CHEST_CLOSED} size={40} />
+            {t('chestBtn')}
+          </button>
+        )}
         <div className="reveal">
           <Chibi id={char} label={name(char)} mood={hits >= 7 ? 'hit' : 'idle'} />
           <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${hits >= 7 ? 'hit' : 'miss'}`)}</p>
@@ -215,6 +238,13 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           })}
         </ul>
         <button className="go" onClick={quit}>{t('again')}</button>
+        {prize && chestOpen && (
+          <Chest
+            prize={prize}
+            onClose={() => setPrize(null)}
+            onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); }}
+          />
+        )}
       </section>
     );
   }
@@ -231,6 +261,11 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     setDone(true);
     window.scrollTo(0, 0);
     played.current++;
+    const col = loadCollection();
+    const treasure = rollTreasure(col, char, hits, rounds.length);
+    const { isNew, shards } = addTreasure(col, treasure);
+    setPrize({ treasure, isNew, shards, perfect: hits === rounds.length });
+    setChestOpen(false);
     if (score > (best[char] ?? 0)) {
       const b = { ...best, [char]: score };
       localStorage.setItem(BEST_KEY, JSON.stringify(b));
