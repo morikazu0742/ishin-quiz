@@ -1,10 +1,24 @@
 {
-  "meta": { "title": "In Sync Quiz for Couples" },
+  "meta": {
+    "title": "In Sync Quiz for Couples"
+  },
   "packs": {
-    "base": { "name": "Basic Pack", "desc": "40 easy questions" },
-    "memo": { "name": "Memories Pack", "desc": "20 questions about your story" },
-    "honne": { "name": "Honest Pack", "desc": "20 things you rarely say" },
-    "moshi": { "name": "What-If Pack", "desc": "20 wild what-ifs" }
+    "base": {
+      "name": "Basic Pack",
+      "desc": "40 easy questions"
+    },
+    "memo": {
+      "name": "Memories Pack",
+      "desc": "20 questions about your story"
+    },
+    "honne": {
+      "name": "Honest Pack",
+      "desc": "20 things you rarely say"
+    },
+    "moshi": {
+      "name": "What-If Pack",
+      "desc": "20 wild what-ifs"
+    }
   },
   "title": {
     "help": "How to play",
@@ -89,9 +103,18 @@
     ],
     "packsTitle": "Packs",
     "packs": [
-      ["Basic Pack", ": 40 easy questions, free from the start"],
-      ["Memories Pack", ": unlock it by watching a short ad"],
-      ["Honest and What-If Packs", ": coming soon"]
+      [
+        "Basic Pack",
+        ": 40 easy questions, free from the start"
+      ],
+      [
+        "Memories Pack",
+        ": unlock it by watching a short ad"
+      ],
+      [
+        "Honest and What-If Packs",
+        ": coming soon"
+      ]
     ],
     "onlineTitle": "Online room (preview)",
     "online": [
@@ -142,7 +165,9 @@
     "localDesc": "Pass the phone between two",
     "online": "Online room",
     "onlineDesc": "Up to 10 people, each on their own phone",
-    "demo": "Preview"
+    "demo": "Preview",
+    "group": "Play together",
+    "groupDesc": "Match answers with friends and family"
   },
   "online": {
     "title": "Online room",

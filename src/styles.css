@@ -322,3 +322,10 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .hints .stamp{position:absolute;right:8px;top:-10px;transform:rotate(8deg);background:#fff;color:#e0404f;border:3px solid #e0404f;border-radius:8px;padding:0 8px;font-size:13px;text-decoration:none;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) .2s both}
 @keyframes stamp{from{transform:scale(2.4) rotate(-10deg);opacity:0}}
 .timer .track .tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgb(255 255 255 / .9);z-index:1}
+
+.mode.group{position:relative;padding-right:48px}
+.mode.group::after{content:"›";position:absolute;right:22px;top:50%;font-size:30px;font-weight:800;line-height:1;transform:translateY(-50%);transition:transform .2s}
+.mode.group[aria-expanded=true]::after{transform:translateY(-50%) rotate(90deg)}
+.submodes{display:grid;gap:10px;padding-left:18px;border-left:4px solid rgb(0 0 0 / .12);margin-left:10px;animation:pop .25s ease-out}
+.submodes .mode{padding:16px 20px}
+.submodes .mode b{font-size:18px}
