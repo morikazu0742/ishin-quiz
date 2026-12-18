@@ -28,6 +28,8 @@ const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
+/** 初めての人が最初に遊ぶキャラ。ヒントが素直で、ウソとの違いが分かりやすい */
+const TUTORIAL_CHAR: CharId = 'oji';
 
 function AdAsk({ char, onDone, onCancel }: { char: CharId; onDone: () => void; onCancel: () => void }) {
   const { t } = useTranslation('solo');
@@ -60,7 +62,7 @@ function AdAsk({ char, onDone, onCancel }: { char: CharId; onDone: () => void; o
   );
 }
 
-function Ready({ char, onGo }: { char: CharId; onGo: () => void }) {
+function Ready({ char, first, onGo }: { char: CharId; first: boolean; onGo: () => void }) {
   const { t } = useTranslation('solo');
   useEffect(() => {
     const id = setTimeout(onGo, READY_MS);
@@ -68,7 +70,7 @@ function Ready({ char, onGo }: { char: CharId; onGo: () => void }) {
   }, [onGo]);
   return (
     <section id="solo" className="ready" onClick={() => { SE.tap(); onGo(); }}>
-      <p className="lbl">{t('start', { name: t(`chars.${char}.name`), n: ANSWERS.length })}</p>
+      <p className="lbl">{t(first ? 'tutorialStart' : 'start', { name: t(`chars.${char}.name`), n: ANSWERS.length })}</p>
       <h2>{t('title')}</h2>
       <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.ready`)}</p>
       <Chibi id={char} label={t(`chars.${char}.name`)} mood="wave" />
@@ -95,8 +97,16 @@ const hintOrder = () => {
   return order;
 };
 
-const newRounds = (): Round[] =>
-  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), hints: hintOrder(), pick: null, points: 0, combo: 0 }));
+/** tutorial では1問目のウソを真ん中に固定し、ぼんやり→ウソ→はっきりの食い違いを体験させる */
+const newRounds = (tutorial = false): Round[] =>
+  shuffle(ANSWERS.map((_, q) => q)).map((q, n) => ({
+    q,
+    order: shuffle([0, 1, 2, 3]),
+    hints: tutorial && n === 0 ? [0, LIE, 2] : hintOrder(),
+    pick: null,
+    points: 0,
+    combo: 0,
+  }));
 
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
@@ -111,19 +121,20 @@ const loadChar = (): CharId | null => {
   return CHARS.find((x) => x === c) ?? null;
 };
 
-export default function Solo({ onExit }: { onExit: () => void }) {
+export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean; onExit: () => void }) {
   const { t } = useTranslation('solo');
   const questions = t('questions', { returnObjects: true }) as SoloQuestion[];
   const name = (c: CharId) => t(`chars.${c}.name`);
 
-  const [rounds, setRounds] = useState<Round[] | null>(null);
+  const [rounds, setRounds] = useState<Round[] | null>(() => (tutorial ? newRounds(true) : null));
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
   const [best, setBest] = useState(loadBest);
-  const [char, setChar] = useState(loadChar);
+  const [char, setChar] = useState(() => (tutorial ? TUTORIAL_CHAR : loadChar()));
   const [group, setGroup] = useState<GroupId>(() => (char ? groupOf(char) : GROUPS[0].id));
   const [asking, setAsking] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(tutorial);
+  const [coachOn, setCoachOn] = useState(tutorial);
   const [prize, setPrize] = useState<Prize | null>(null);
   const [chestOpen, setChestOpen] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
@@ -188,6 +199,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     setBoost(used);
     setArmed(NO_BOOST);
     setNote('');
+    setCoachOn(false);
     setAsking(false); setPrize(null); setRounds(newRounds()); setI(0); setDone(false); setReady(true);
   };
   const go = useCallback(() => setReady(false), []);
@@ -228,7 +240,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     setPrize({ treasure, isNew, shards, perfect: false });
     setGiftOpen(true);
   });
-  const quit = () => { SE.tap(); setRounds(null); };
+  const quit = () => { SE.tap(); setCoachOn(false); setRounds(null); };
 
   if (zukan) {
     return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => { setZukan(null); setRounds(null); }} />;
@@ -321,7 +333,9 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     );
   }
 
-  if (ready) return <Ready char={char} onGo={go} />;
+  const coaching = coachOn && i === 0;
+
+  if (ready) return <Ready char={char} first={coaching} onGo={go} />;
 
   const isHit = (r: Round) => r.pick === ANSWERS[r.q][char];
   const hits = rounds.filter(isHit).length;
@@ -423,6 +437,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             <small>{t(`chars.${char}.profile`)}</small>
           </div>
         </div>
+        {coaching && <p className={`coach${answered ? ' after' : ''}`}>{t(answered ? 'coachAfter' : 'coach')}</p>}
         <div className="hints" key={`hints-${i}`}>
           {r.hints.map((h, k) => (
             <p key={h} className={`bubble${k ? ' more' : ''}${!answered && k >= shown ? ' wait' : ''}${answered && h === LIE ? ' lie' : ''}`} style={{ borderColor: CHAR_COLORS[char] }}>
@@ -458,7 +473,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
               <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reasons[char]}</p>
             </div>
             <button className="go auto" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
-              <span className="fill" style={{ animationDuration: `${AUTO_NEXT_S}s` }} onAnimationEnd={next} />
+              {!coaching && <span className="fill" style={{ animationDuration: `${AUTO_NEXT_S}s` }} onAnimationEnd={next} />}
               {t(i + 1 < rounds.length ? 'next' : 'seeResult')}
             </button>
           </div>

@@ -39,3 +39,8 @@ export const loadTheme = (): Theme => {
   return t === 'light' || t === 'dark' ? t : 'auto';
 };
 export const saveTheme = (t: Theme) => set('ishinTheme', t);
+
+// 旧版から更新した人は初めてではないので、遊んだ形跡が1つでもあれば済みとみなす
+const PLAYED_KEYS = ['ishinOnboarded', 'ishin', 'ishinPacks', 'ishinSoloChar', 'ishinSoloTreasure', 'ishinSoloScoreByChar', 'ishinCards'];
+export const isFirstRun = () => PLAYED_KEYS.every((k) => get(k) === null);
+export const saveOnboarded = () => set('ishinOnboarded', '1');
