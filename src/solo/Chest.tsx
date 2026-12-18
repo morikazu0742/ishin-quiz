@@ -56,7 +56,7 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
                 <i key={k} className="spark" style={{ '--a': `${(360 / SPARKS) * k}deg`, animationDelay: `${1 + (k % 5) * 0.18}s` } as CSSProperties}>✦</i>
               ))}
             </div>
-            <Chibi id={treasure.char} mood="hit" />
+            <Chibi id={treasure.char} mood="hold" />
           </div>
         )}
       </div>
