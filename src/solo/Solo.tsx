@@ -92,8 +92,15 @@ interface Round {
   combo: number;
 }
 
+/** ぼんやり→はっきりの順は保ち、ウソはどこにでも入る（最後が本当と決まっていると見抜けるため） */
+const hintOrder = () => {
+  const order = [0, 2];
+  order.splice(Math.floor(Math.random() * 3), 0, LIE);
+  return order;
+};
+
 const newRounds = (): Round[] =>
-  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), hints: [...shuffle([0, 1]), 2], pick: null, points: 0, combo: 0 }));
+  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), hints: hintOrder(), pick: null, points: 0, combo: 0 }));
 
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 

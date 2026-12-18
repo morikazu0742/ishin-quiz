@@ -167,7 +167,9 @@
     "onlineDesc": "Up to 10 people, each on their own phone",
     "demo": "Preview",
     "group": "Play together",
-    "groupDesc": "Match answers with friends and family"
+    "groupDesc": "Match answers with friends and family",
+    "album": "Card Album",
+    "albumDesc": "See the cards you earned by syncing"
   },
   "online": {
     "title": "Online room",
