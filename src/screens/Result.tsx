@@ -41,7 +41,7 @@ export function Result({ game, onAgain, onAlbum }: Props) {
           </div>
         ))}
       </div>
-      <CardReward pct={pct} onAlbum={onAlbum} />
+      <CardReward pct={pct} who={`${names[0]} & ${names[1]}`} message={t(resultMessage(pct))} onAlbum={onAlbum} />
       <ul className="log" id="log">
         {log.map((l, k) => (
           <li key={k}>
