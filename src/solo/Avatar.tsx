@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import sheet from '../assets/chars.png';
+import yomiSheet from '../assets/yomi.png';
 import { CHAR_COLORS, CHARS, type CharId } from './chars';
 
 /** chars.png（scripts/chars-sprite.py で作る）: 1行 = 1キャラ、1コマ 40×48 */
@@ -28,11 +29,14 @@ export function Avatar({ id, label, size = 72 }: { id: CharId; label?: string; s
 export type Mood = 'idle' | 'hit' | 'miss' | 'wave' | 'hold';
 
 /** ドット絵の全身。mood ごとのコマ送りは CSS の .chibi.* */
-export function Chibi({ id, label, mood = 'idle' }: { id: CharId; label?: string; mood?: Mood }) {
+export function Chibi({ id, label, mood = 'idle' }: { id: CharId | 'yomi'; label?: string; mood?: Mood }) {
+  const style = id === 'yomi'
+    ? { '--sheet': `url(${yomiSheet})`, '--rows': 1, '--y': '0%' }
+    : { '--sheet': `url(${sheet})`, '--rows': CHARS.length, '--y': `${(row(id) * 100) / (CHARS.length - 1)}%` };
   return (
     <span
       className={`chibi ${mood}`}
-      style={{ '--sheet': `url(${sheet})`, '--row': row(id) } as CSSProperties}
+      style={style as CSSProperties}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={!label}

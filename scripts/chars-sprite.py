@@ -1,4 +1,4 @@
-"""キャラのドット絵スプライトシートを作る: python3 scripts/chars-sprite.py → src/assets/chars.png
+"""キャラのドット絵スプライトシートを作る: python3 scripts/chars-sprite.py → src/assets/chars.png と yomi.png
 部位（頭・髪・服など）を形で置き、左上からの光で自動に陰影を付け、表情だけ手でドットを置く。"""
 import math
 import sys
@@ -207,6 +207,9 @@ def headwear(f, s, cx, cy):
         for ox in (-9, 8):
             for dx, dy, c in ((0, 0, 'pink0'), (-1, 0, 'pink1'), (1, 0, 'pink1'), (0, -1, 'pink1'), (0, 1, 'pink2'), (1, 1, 'pink2'), (0, 2, 'gold1')):
                 f.dot(int(cx + ox + dx), int(cy - 10 + dy), c)
+    elif kind == 'kanzashi':
+        for dx, dy, c in ((0, 0, 'gold1'), (1, 1, 'gold2'), (2, 2, 'gold2'), (-1, -1, 'red1'), (-2, -1, 'red0'), (-1, -2, 'red0'), (-2, -2, 'red1')):
+            f.dot(int(cx + 9 + dx), int(cy - 8 + dy), c)
     elif kind == 'circlet':
         for x in range(int(cx - 7), int(cx + 7)):
             f.dot(x, int(cy - 5), 'gold1' if x < cx + 2 else 'gold2')
@@ -347,6 +350,17 @@ def outfit(f, s, top, cx):
         for dy in (3, 5, 10):
             T(-2, dy, 'choco', 1)
             T(2, dy, 'choco', 1)
+    elif kind == 'samue':
+        for i in range(8):
+            T(-3 + i // 2, i, 'white', 1)
+            T(3 - i // 2, i, 'white', 2)
+            for dx in range(-2 + i // 2, 3 - i // 2):
+                T(dx, i, s.get('skin', 'skin') if i < 2 else 'char', None if i < 2 else 1)
+        for dy in (8, 9):
+            for dx in range(-6, 7):
+                T(dx, dy, 'choco', 1 if dx < 2 else 2)
+        T(4, 8, 'gold', 1)
+        T(4, 9, 'gold', 2)
     elif kind == 'robe':
         for (dx, dy, c) in ((2, 4, 1), (3, 5, 1), (3, 6, 1), (3, 7, 1), (2, 8, 1), (1, 5, 2), (1, 7, 2), (-4, 12, 0), (5, 14, 0), (-2, 15, 1)):
             T(dx, dy, 'gold', c)
@@ -584,15 +598,20 @@ CHARS = {
 }
 
 
-def sheet():
-    out = np.zeros((H * len(CHARS), W * len(POSES), 4), np.uint8)
-    for r, s in enumerate(CHARS.values()):
+# 主人公。相談者ではないので chars.png とは別の yomi.png に1行だけ出す
+YOMI = dict(hair=('bob', 'navy'), hat='kanzashi', top='samue', body='green', legs='pant', mouth='small', lash=True)
+
+
+def sheet(rows):
+    out = np.zeros((H * len(rows), W * len(POSES), 4), np.uint8)
+    for r, s in enumerate(rows):
         for c, p in enumerate(POSES):
             out[r * H:(r + 1) * H, c * W:(c + 1) * W] = build(s, **p).render()
     return Image.fromarray(out)
 
 
 if __name__ == '__main__':
-    dest = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent / 'src/assets/chars.png')
-    sheet().save(dest)
-    print(dest, list(CHARS))
+    dest = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent / 'src/assets')
+    sheet(list(CHARS.values())).save(dest / 'chars.png')
+    sheet([YOMI]).save(dest / 'yomi.png')
+    print(dest, list(CHARS), 'yomi')

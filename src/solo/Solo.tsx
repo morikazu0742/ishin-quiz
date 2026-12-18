@@ -27,6 +27,8 @@ const HINT_AT_S = [0, 3, 6];
 const RATE_BY_HINT = [1, 1.12, 1.25];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
+/** タテマエ（ウソのヒント）を答える前に見抜いたときのボーナス */
+const SPOT_BONUS = 50;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 /** 初めての人が最初に遊ぶキャラ。ヒントが素直で、ウソとの違いが分かりやすい */
@@ -71,7 +73,7 @@ function Ready({ char, n, first, onGo }: { char: CharId; n: number; first: boole
   }, [onGo]);
   return (
     <section id="solo" className="ready" onClick={() => { SE.tap(); onGo(); }}>
-      <p className="lbl">{t(first ? 'tutorialStart' : 'start', { name: t(`chars.${char}.name`), n })}</p>
+      <p className="lbl">{t(first ? 'tutorialStart' : 'arrive', { name: t(`chars.${char}.name`), n })}</p>
       <h2>{t('title')}</h2>
       <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.ready`)}</p>
       <Chibi id={char} label={t(`chars.${char}.name`)} mood="wave" />
@@ -89,7 +91,10 @@ interface Round {
   /** ヒントの表示順。はっきりしたヒント（2）はいつも最後で、ウソは1つ目か2つ目に混ざる */
   hints: number[];
   pick: number | null;
+  /** ハンコを押したヒント（hints の値）。1問に1回だけ押せる */
+  spot: number | null;
   points: number;
+  bonus: number;
   combo: number;
 }
 
@@ -107,11 +112,13 @@ const newRounds = (tutorial = false): Round[] =>
     order: shuffle([0, 1, 2, 3]),
     hints: tutorial && n === 0 ? [0, LIE, 2] : hintOrder(),
     pick: null,
+    spot: null,
     points: 0,
+    bonus: 0,
     combo: 0,
   }));
 
-const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, points: 0, combo: 0 }));
+const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, spot: null, points: 0, bonus: 0, combo: 0 }));
 
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
@@ -190,6 +197,18 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, points: hit ? Math.round(pointsFor(left, combo) * mult) : 0 } : x));
     });
   }, [char, i, limit, boost.score]);
+
+  const spotLie = (k: number) => {
+    const h = rounds?.[i].hints[k];
+    if (h === undefined || k >= shown) return;
+    const mult = boost.score ? SCORE_MULT : 1;
+    setRounds((rs) => {
+      if (!rs || rs[i].pick !== null || rs[i].spot !== null) return rs;
+      const caught = h === LIE;
+      (caught ? SE.ok : SE.ng)();
+      return rs.map((x, n) => (n === i ? { ...x, spot: h, bonus: caught ? Math.round(SPOT_BONUS * mult) : 0 } : x));
+    });
+  };
 
   useEffect(() => {
     if (!waiting) return;
@@ -369,7 +388,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
 
   const isHit = (r: Round) => r.pick === item(r, char).answer;
   const hits = rounds.filter(isHit).length;
-  const score = rounds.reduce((a, r) => a + r.points, 0);
+  const score = rounds.reduce((a, r) => a + r.points + r.bonus, 0);
+  const spotted = rounds.filter((r) => r.spot === LIE).length;
 
   if (done) {
     const total = rounds.length;
@@ -379,6 +399,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         <p className="lbl">{t('resultLabel')}</p>
         <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
+        <p className="sum spots">{t('spotSummary', { n: spotted, total })}</p>
         <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
         {prize && !chestOpen && (
           <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
@@ -471,13 +492,30 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         {coaching && <p className={`coach${answered ? ' after' : ''}`}>{t(answered ? 'coachAfter' : 'coach')}</p>}
         <div className="hints" key={`hints-${i}`}>
-          {r.hints.map((h, k) => (
-            <p key={h} className={`bubble${k ? ' more' : ''}${!answered && k >= shown ? ' wait' : ''}${answered && h === LIE ? ' lie' : ''}`} style={{ borderColor: CHAR_COLORS[char] }}>
-              {qd.hints[h]}
-              {answered && h === LIE && <span className="stamp">{t('lie')}</span>}
-            </p>
-          ))}
+          {r.hints.map((h, k) => {
+            const tappable = !answered && r.spot === null && k < shown;
+            const mine = r.spot === h;
+            const cls = ['bubble', k && 'more', !answered && k >= shown && 'wait', tappable && 'tap', mine && 'spotted', mine && h !== LIE && 'wrong', (answered || r.spot === LIE) && h === LIE && 'lie'];
+            return (
+              <p
+                key={h}
+                className={cls.filter(Boolean).join(' ')}
+                style={{ borderColor: CHAR_COLORS[char] }}
+                role={tappable ? 'button' : undefined}
+                tabIndex={tappable ? 0 : undefined}
+                onClick={tappable ? () => spotLie(k) : undefined}
+                onKeyDown={tappable ? (e) => { if (e.key === 'Enter' || e.key === ' ') spotLie(k); } : undefined}
+              >
+                {qd.hints[h]}
+                {mine && h === LIE && <span className="stamp slam">{t('lie')}</span>}
+                {mine && h !== LIE && <span className="stamp miss">{t('spotMiss')}</span>}
+                {!mine && answered && h === LIE && <span className="stamp">{t('lie')}</span>}
+                {mine && h === LIE && <span className="spotpts">{t('spotHit', { n: r.bonus })}</span>}
+              </p>
+            );
+          })}
         </div>
+        {!answered && <p className="spothelp" style={r.spot === null ? undefined : { visibility: 'hidden' }}>{t('spotHelp')}</p>}
         <p className="hint">{t('ask', { name: name(char) })}</p>
         <h2 className="q">{qd.q}{r.own && <i className="tag own">{td('ownTag')}</i>}</h2>
         <div className="opts" key={`opts-${i}`}>

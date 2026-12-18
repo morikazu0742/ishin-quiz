@@ -201,7 +201,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .verdict.ok{color:var(--a)}.verdict.ng{color:var(--b)}
 .answer{font-size:17px;margin:0 0 8px}.answer b{font-weight:800}
 .reveal{display:flex;align-items:flex-end;gap:10px;margin:4px 0 16px}
-.chibi{flex:none;display:block;width:120px;height:144px;image-rendering:pixelated;background:var(--sheet) 0 calc(var(--row) * 100% / 15)/1900% 1600% no-repeat,radial-gradient(closest-side,rgb(0 0 0 / .15) 96%,transparent) 50% 93.5%/40% 5% no-repeat;animation:hop .5s ease-out}
+.chibi{flex:none;display:block;width:120px;height:144px;image-rendering:pixelated;background:var(--sheet) 0 var(--y)/1900% calc(var(--rows) * 100%) no-repeat,radial-gradient(closest-side,rgb(0 0 0 / .15) 96%,transparent) 50% 93.5%/40% 5% no-repeat;animation:hop .5s ease-out}
 .chibi.idle{animation:hop .5s ease-out,chibiIdle 1.94s step-end infinite}
 .chibi.hit{animation:hop .5s ease-out,chibiJoy 0.56s step-end 3,chibiIdle 1.94s step-end 1.68s infinite}
 .chibi.miss{animation:hop .5s ease-out,chibiSad 1.52s step-end infinite}
@@ -322,6 +322,17 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .hints .bubble.lie{color:var(--mute);background:repeating-linear-gradient(-45deg,var(--card) 0 8px,#f4f1f8 8px 16px);text-decoration:line-through 2px rgb(224 64 79 / .6)}
 .hints .stamp{position:absolute;right:8px;top:-10px;transform:rotate(8deg);background:#fff;color:#e0404f;border:3px solid #e0404f;border-radius:8px;padding:0 8px;font-size:13px;text-decoration:none;animation:stamp .35s cubic-bezier(.3,1.6,.5,1) .2s both}
 @keyframes stamp{from{transform:scale(2.4) rotate(-10deg);opacity:0}}
+.hints .bubble.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.hints .bubble.tap:active{transform:scale(.97)}
+.hints .bubble.spotted{animation:jolt .35s ease-out}
+.hints .stamp.slam{top:-14px;font-size:16px;padding:1px 10px;border-width:4px;box-shadow:0 2px 0 rgb(224 64 79 / .25);animation:slam .32s cubic-bezier(.2,1.8,.5,1) both}
+.hints .stamp.miss{color:#6b7a99;border-color:#6b7a99;transform:rotate(-6deg);animation:slam .32s cubic-bezier(.2,1.8,.5,1) both}
+.hints .bubble.wrong{opacity:.85}
+.hints .spotpts{position:absolute;right:12px;bottom:-6px;font-size:14px;color:#fff;background:#e0404f;border-radius:999px;padding:1px 10px;pointer-events:none;animation:spotUp 1.4s ease-out .15s both}
+.spothelp{margin:0 0 6px;text-align:center;font-size:13px;font-weight:700;color:#e0404f;animation:pop .3s ease-out}
+@keyframes slam{0%{transform:scale(3) rotate(-18deg);opacity:0}60%{transform:scale(.92) rotate(9deg);opacity:1}100%{transform:scale(1) rotate(8deg)}}
+@keyframes jolt{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-1px)}60%{transform:translate(-2px,1px)}80%{transform:translate(1px,0)}}
+@keyframes spotUp{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(0) scale(1.1)}80%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:.9;transform:translateY(-4px)}}
 .coach{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#fff4c2;color:#6b4e00;font-size:14px;font-weight:700;line-height:1.45;animation:pop .3s ease-out}
 .coach.after{background:#ffe3e6;color:#a3202e}
 .timer .track .tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgb(255 255 255 / .9);z-index:1}
@@ -510,3 +521,19 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #modal .records .legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;font-size:12px;margin:0 0 12px}
 .records .legend span{display:inline-flex;align-items:center;gap:2px}
 #zukan .sharebtn{margin:14px 0 0}
+
+.shop{position:relative;width:100%;max-width:384px;aspect-ratio:4/3;margin:0 auto 10px;container-type:inline-size}
+.shop img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.shop .sign,.shop .mon{position:absolute;display:grid;place-items:center;font-weight:800;line-height:1;white-space:nowrap}
+.shop .sign{left:31.25%;width:37.5%;top:3.1%;height:14.6%;color:#3e241c;font-size:var(--fs);letter-spacing:.04em}
+.shop .mon{left:43.4%;width:13.3%;top:46.5%;height:15.6%;color:#2a365e;font-size:clamp(10px,4.6cqw,18px)}
+.shop .who{position:absolute;bottom:11.5%;width:31.25%;display:grid;justify-items:center}
+.shop .who .chibi{width:100%;height:auto;aspect-ratio:40/48;animation:none}
+.shop .who .chibi.idle{animation:chibiIdle 1.94s step-end infinite}
+.shop .who .chibi.wave{animation:chibiWave .72s step-end 4,chibiIdle 1.94s step-end 2.9s infinite}
+.shop .yomi{left:4%}
+.shop .guest{right:-2%;animation:walkIn 1.1s steps(6) .3s both}
+.shop .say{position:absolute;bottom:96%;width:max-content;max-width:45cqw;margin:0;padding:5px 9px;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;font-size:clamp(10px,3.3cqw,13px);font-weight:800;line-height:1.35;text-wrap:balance;animation:pop .3s ease-out both}
+.shop .yomi .say{left:6%;border-color:#3f9e6a;animation-delay:.2s}
+.shop .guest .say{right:6%;animation-delay:1.6s}
+@keyframes walkIn{from{transform:translateX(70%);opacity:0}30%{opacity:1}}

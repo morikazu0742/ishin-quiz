@@ -1,18 +1,18 @@
 {
   "title": "What's Their Real Answer?",
   "back": "Back",
-  "intro": "Pick one and guess their real answers!",
-  "start": "Guess {{name}}'s answers ({{n}} Qs)",
+  "intro": "Another visitor came by today. Listen in and read their true feelings.",
+  "start": "Hear {{name}} out ({{n}} Qs)",
   "tutorialStart": "Let's practice {{n}} questions with {{name}}!",
-  "coach": "One of the hints is a polite lie! Spot it and guess the real answer",
-  "coachAfter": "The stamped hint was the lie. From now on, spot it yourself!",
-  "pick": "Pick a character",
+  "coach": "One hint is a polite lie! Tap the bubble you think is fake to stamp it.",
+  "coachAfter": "The stamped hint was the polite lie. Spot it before you answer for a bonus!",
+  "pick": "Pick a visitor",
   "tapToStart": "Tap to start",
   "hard": "Hard",
   "locked": "Watch an ad",
   "qno": "Q{{n}} / {{total}}",
   "quit": "Quit",
-  "ask": "What did {{name}} pick?",
+  "ask": "What does {{name}} really think?",
   "hit": "Nailed it!",
   "miss": "So close…",
   "timeUp": "Time's up…",
@@ -26,147 +26,147 @@
   "unit": " pts",
   "summary": "{{n}}/{{total}} correct · best streak {{combo}}",
   "msg9": "Basically a mind reader. You can see right through {{name}}!",
-  "msg7": "Great listener. You really get {{name}}.",
-  "msg4": "Not bad. Try reading between the lines.",
+  "msg7": "A true listener. {{name}} is glad they talked to you.",
+  "msg4": "Not bad. Try reading past the polite words.",
   "msg0": "{{name}} is harder to read than you thought…?",
   "log": "{{name}} picked: {{answer}} ",
-  "again": "Play again",
+  "again": "Welcome the next visitor",
   "adLoading": "Loading the ad…",
   "adDismissed": "Watch the ad to the end to start the next game.",
   "adPlay": "Watch ad and play",
   "adCancel": "Not now",
   "adTitleLock": "Play with {{name}}",
   "adTextLock": "Watch a short ad to play with {{name}}.",
-  "chestBtn": "Open the treasure chest",
+  "chestBtn": "Accept the thank-you gift",
   "chestTap": "Tap to open",
   "chestPerfect": "Perfect bonus!",
   "new": "NEW!",
   "dup": "Already have it! +{{n}} shards",
-  "zukan": "Treasure Book",
-  "zukanBtn": "Treasure Book {{n}}/{{total}}",
-  "got": "Treasures {{n}}/{{total}}",
+  "zukan": "Visitor Log",
+  "zukanBtn": "Visitor Log {{n}}/{{total}}",
+  "got": "Gifts {{n}}/{{total}}",
   "shards": "Shards {{n}}",
   "trade": "Trade {{n}} shards",
   "unknown": "???",
-  "secretTitle": "{{name}}'s secret",
-  "secretLocked": "Collect {{n}} more to read {{name}}'s secret",
+  "secretTitle": "What {{name}} finally confessed",
+  "secretLocked": "{{n}} more gifts and {{name}} will tell you what's really on their mind",
   "close": "Close",
-  "toZukan": "See Treasure Book",
-  "shardHelp": "Duplicates turn into shards. Trade shards for treasures you don't have yet.",
-  "memoHint": "Tap a treasure to hear {{name}} talk about it.",
-  "memoLocked": "Haven't found this one yet. Where could it be?",
+  "toZukan": "See Visitor Log",
+  "shardHelp": "Duplicate gifts turn into shards. Trade shards for gifts you don't have yet.",
+  "memoHint": "Tap a gift to hear {{name}} talk about it.",
+  "memoLocked": "No one has given you this one yet. Maybe someday?",
   "chars": {
     "oji": {
       "name": "President Tanaka",
       "profile": "52, company president",
       "hit": "Oh ho, you get me!",
       "miss": "Hmm, not quite, kid.",
-      "ready": "Think you can read my mind? Let's see."
+      "ready": "Got a minute? Being the boss isn't as easy as it looks."
     },
     "jk": {
       "name": "Misaki",
       "profile": "High school junior",
       "hit": "Wait, are you psychic?",
       "miss": "Totally not it~",
-      "ready": "Bet you can't guess what I'm really thinking~"
+      "ready": "Hey, listen~ I kinda need advice."
     },
     "baa": {
       "name": "Granny Ume",
       "profile": "78",
       "hit": "My, my, you guessed it!",
       "miss": "Hehe, wrong one, dear.",
-      "ready": "Go on, dear. Guess what I really think."
+      "ready": "Hello, dear. Would you hear an old woman out?"
     },
     "kid": {
       "name": "Sota",
       "profile": "4th grader",
       "hit": "Whoa! Correct!",
       "miss": "Bzzzt! Nope!",
-      "ready": "Guess my real answers! Bet you can't!"
+      "ready": "Hey hey, listen to this!"
     },
     "rei": {
       "name": "Rei",
       "profile": "Mystery novelist",
       "hit": "Brilliant deduction.",
       "miss": "Sorry. That was a red herring.",
-      "ready": "Go on. Deduce what I'm really thinking."
+      "ready": "Advice? No. I came to test you."
     },
     "luna": {
       "name": "Madame Luna",
       "profile": "Fortune teller",
       "hit": "Oh my, you have the sight.",
       "miss": "Hmm, that's not what the stars say.",
-      "ready": "Ask the stars what I really think, darling."
+      "ready": "The stars led me to your shop, darling. Will you listen?"
     },
     "tokyo": {
       "name": "Riki",
       "profile": "Rickshaw puller in Asakusa",
       "hit": "Whoa, you saw right through me!",
       "miss": "Nope, that ain't it!",
-      "ready": "Think you can read an Edo guy's mind?"
+      "ready": "Oi! Lend me your ear a sec!"
     },
     "kyoto": {
       "name": "Mamegiku",
       "profile": "Maiko in Kyoto",
       "hit": "My, you understood me so well.",
       "miss": "Hehe, that's not it, dear.",
-      "ready": "Won't you try guessing my true answer?"
+      "ready": "Thank you kindly. There's somethin' I'd like you to hear."
     },
     "osaka": {
       "name": "Auntie Yoshiko",
       "profile": "Osaka auntie",
       "hit": "You get me, hon!",
       "miss": "Nah nah, wrong!",
-      "ready": "Guess Auntie's real answer! I'll give you candy."
+      "ready": "Listen, listen! I'll give you candy."
     },
     "hokkaido": {
       "name": "Daichi",
       "profile": "Rancher in Hokkaido",
       "hit": "Spot on, big time!",
       "miss": "Welp, that's a miss.",
-      "ready": "Can you figure me out?"
+      "ready": "No rush, but would you hear me out?"
     },
     "okinawa": {
       "name": "Grandpa Gen",
       "profile": "Okinawan fisherman",
       "hit": "Excellent! You got it!",
       "miss": "Nankurunaisa~ that's a miss.",
-      "ready": "Go on, guess my real answer~"
+      "ready": "Haisai~ Got time to listen a bit?"
     },
     "eng": {
       "name": "Kenji",
       "profile": "29, software engineer",
       "hit": "Nice, works as specified!",
       "miss": "Hmm, that's a bug.",
-      "ready": "Try debugging my true answer."
+      "ready": "Um… can I ask for advice? Not about specs."
     },
     "ol": {
       "name": "Yui",
       "profile": "24, office worker",
       "hit": "Wow! How did you know?",
       "miss": "Aw, so close! That's not it~",
-      "ready": "Can you guess my true answer?"
+      "ready": "Excuse me, could you help me with something…!"
     },
     "univ": {
       "name": "Takumi",
       "profile": "20, college student",
       "hit": "No way, you got it!",
       "miss": "Nah, not that one~",
-      "ready": "Think you can read me?"
+      "ready": "Got a sec? I need to vent."
     },
     "tetsu": {
       "name": "Grandpa Tetsu",
       "profile": "81, retired carpenter",
       "hit": "Hoh, you have a good eye.",
       "miss": "Nope, nope. Not yet, kid.",
-      "ready": "Go on, guess my true answer."
+      "ready": "Mind if I come in? Hear me out."
     },
     "shizue": {
       "name": "Shizue",
       "profile": "72, loves ballroom dance",
       "hit": "Lovely, we're perfectly in step!",
       "miss": "Oh dear, you missed a step.",
-      "ready": "Guess my true answer, as if we're dancing together."
+      "ready": "Good day. Would you lend me your ear for a moment?"
     }
   },
   "items": {
@@ -447,7 +447,7 @@
     "tetsu": "I may talk rough, but I actually love writing letters. Every year I write my wife a love letter and hide it inside a pillar. That's fifty now.",
     "shizue": "After my husband passed, I stayed shut in at home. When my grandkid took me to a dance class and I waltzed again, it felt like he said, \"You finally came.\""
   },
-  "lie": "Lie (just being polite)",
+  "lie": "Polite lie!",
   "groups": {
     "worker": "Office workers",
     "student": "Students",
@@ -1549,10 +1549,10 @@
   ],
   "bag": {
     "title": "Items",
-    "gift": "Today's treasure",
-    "giftDesc": "An ad gives you a new treasure (1/day)",
+    "gift": "Today's gift",
+    "giftDesc": "An ad gets you a new thank-you gift (1/day)",
     "giftWait": "Claimed\nBack in {{n}}h",
-    "giftAll": "You've got every treasure on offer!",
+    "giftAll": "You've got every gift on offer!",
     "watch": "Watch ad",
     "time": "Double time",
     "timeDesc": "Next game's time limit ×2",
@@ -1571,8 +1571,8 @@
     "dismissed": "Watch the ad to the end to get it.",
     "failed": "Couldn't load an ad. Check your connection and try again."
   },
-  "practiceDone": "That's it for practice! Pick a character and read more true feelings in the real game.",
-  "practiceGo": "Pick a character and play",
+  "practiceDone": "That's it for practice! All kinds of visitors will drop by from now on.",
+  "practiceGo": "Pick a visitor and play",
   "records": {
     "btn": "Records",
     "title": "Best records",
@@ -1586,7 +1586,12 @@
     "failed": "Couldn't share. Please try again.",
     "complete": "COMPLETE!",
     "all": "All",
-    "text": "I've collected {{n}}/{{total}} of {{name}}'s treasures in In Sync Quiz ({{all}}/{{allTotal}} total) #InSyncQuiz {{url}}",
-    "textComplete": "I completed {{name}}'s treasures in In Sync Quiz! ({{all}}/{{allTotal}} total) #InSyncQuiz {{url}}"
-  }
+    "text": "I've received {{n}}/{{total}} thank-you gifts from {{name}} in In Sync Quiz ({{all}}/{{allTotal}} total) #InSyncQuiz {{url}}",
+    "textComplete": "I got every thank-you gift from {{name}} in In Sync Quiz! ({{all}}/{{allTotal}} total) #InSyncQuiz {{url}}"
+  },
+  "arrive": "{{name}} stopped by",
+  "spotHelp": "Tap the bubble you think is a lie!",
+  "spotMiss": "It was true",
+  "spotHit": "Spotted +{{n}}",
+  "spotSummary": "Spotted the polite lie {{n}}/{{total}} times"
 }

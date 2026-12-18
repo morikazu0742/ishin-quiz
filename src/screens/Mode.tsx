@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { GearIcon, HelpIcon, Hero } from '../components/icons';
+import { GearIcon, HelpIcon } from '../components/icons';
 import { SE } from '../lib/sound';
 import { DailyCard } from '../solo/Daily';
+import { Shop } from './Shop';
 
 interface Props {
   onLocal: () => void;
@@ -23,9 +24,9 @@ export function Mode(p: Props) {
         <button className="ib" aria-label={t('title.help')} onClick={p.onHelp}><HelpIcon /></button>
         <button className="ib" aria-label={t('title.settings')} onClick={p.onSettings}><GearIcon /></button>
       </div>
-      <Hero label={t('title.heroAlt')} />
+      <Shop />
       <h1>{t('title.heading')}</h1>
-      <p className="sub">{t('title.sub')}</p>
+      <p className="sub">{t('mode.sub')}</p>
       <div className="modes">
         <button className="mode solo" onClick={p.onSolo}>
           <b>{t('mode.solo')}</b>
