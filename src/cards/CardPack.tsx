@@ -91,7 +91,9 @@ export function CardPack({ pull, pct, opened, onClose, onAlbum }: Props) {
           ))}
         </div>
         <div className="pack" style={{ '--tear': tear } as CSSProperties} onPointerDown={down} onPointerMove={move} onPointerUp={up}>
-          <div className="pk-top"><i className="pk-cut" /></div>
+          <div className="pk-top" />
+          <div className="pk-flap" />
+          <i className="pk-glow" />
           <div className="pk-body">
             <div className="tb-logo"><i /><i /><b>♥</b></div>
             <b>{t('packName')}</b>
