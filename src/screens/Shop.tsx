@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import shop from '../assets/shop.png';
+import shopFront from '../assets/shop-front.png';
 import { Chibi } from '../solo/Avatar';
 import { CHAR_COLORS } from '../solo/chars';
 import { dailyChar } from '../solo/daily';
 
-/** トップの店先。看板とのれんの文字は言語ごとに重ねる（絵は scripts/shop-sprite.py） */
+/** トップの店先。ヨミは窓の奥のカウンターに立ち、今日の相談者が扉の前に来る（絵は scripts/shop-sprite.py） */
 export function Shop() {
   const { t } = useTranslation();
   const { t: ts } = useTranslation('solo');
@@ -16,16 +17,12 @@ export function Shop() {
   return (
     <div className="shop" role="img" aria-label={t('mode.shopAlt')}>
       <img src={shop} alt="" />
-      <b className="sign" style={{ '--fs': `min(5.4cqw, ${(31 / ems).toFixed(2)}cqw)` } as CSSProperties}>{sign}</b>
-      <b className="mon">{t('mode.mon')}</b>
-      <div className="who yomi">
-        <p className="say">{t('mode.yomi')}</p>
-        <Chibi id="yomi" />
-      </div>
-      <div className="who guest">
-        <p className="say" style={{ borderColor: CHAR_COLORS[guest] }}>{ts(`chars.${guest}.ready`)}</p>
-        <Chibi id={guest} mood="wave" />
-      </div>
+      <div className="who y"><Chibi id="yomi" /></div>
+      <img src={shopFront} alt="" />
+      <div className="who g"><Chibi id={guest} mood="wave" /></div>
+      <b className="sign" style={{ '--fs': `min(3.6cqw, ${(19 / ems).toFixed(2)}cqw)` } as CSSProperties}>{sign}</b>
+      <p className="say yomi">{t('mode.yomi')}</p>
+      <p className="say guest" style={{ borderColor: CHAR_COLORS[guest] }}>{ts(`chars.${guest}.ready`)}</p>
     </div>
   );
 }

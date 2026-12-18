@@ -31,8 +31,8 @@ export function Story({ char, part, onDone }: { char: CharId; part: 'intro' | 't
     <section id="story" onClick={next}>
       <div className="stage">
         <img src={room} alt="" />
-        <div className={`actor yomi${who === 'yomi' ? ' talk' : ''}`}><Chibi id="yomi" /></div>
-        {!alone && <div className={`actor guest${guestTalks ? ' talk' : ''}`}><Chibi id={char} mood={guestMood} /></div>}
+        <div className={`actor y${who === 'yomi' ? ' talk' : ''}`}><Chibi id="yomi" /></div>
+        {!alone && <div className={`actor g${guestTalks ? ' talk' : ''}`}><Chibi id={char} mood={guestMood} /></div>}
         <img className="front" src={roomFront} alt="" />
         {k === 0 && part === 'intro' && (
           <p className="file">

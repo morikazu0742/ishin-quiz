@@ -24,14 +24,15 @@ def foreground():
     """白い吹き出しの中にヨミの顔。吹き出しは本体としっぽを1つの形にしてから縁取る"""
     shape = Image.new('L', (N, N))
     d = ImageDraw.Draw(shape)
-    d.rounded_rectangle((31, 31, 77, 70), radius=11, fill=255)
-    d.polygon([(42, 68), (38, 78), (53, 68)], fill=255)
+    d.rounded_rectangle((26, 26, 82, 74), radius=13, fill=255)
+    d.polygon([(38, 72), (34, 82), (50, 72)], fill=255)
     edge = shape.filter(ImageFilter.MaxFilter(5))
     img = Image.new('RGBA', (N, N))
     img.paste(INK, (0, 0), edge)
     img.paste(WHITE, (0, 0), shape)
-    head = Image.open(root / 'src/assets/yomi.png').crop((3, 0, 37, 27))
-    img.alpha_composite(head, (37, 38))
+    # ヨミの顔は2倍（1マス = 2dp）にして小さい画面でも表情を読めるようにする
+    head = Image.open(root / 'src/assets/yomi.png').crop((12, 1, 36, 21))
+    img.alpha_composite(head.resize((48, 40), Image.NEAREST), (31, 30))
     return img
 
 

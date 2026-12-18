@@ -35,7 +35,7 @@ export function Chibi({ id, label, mood = 'idle' }: { id: CharId | 'yomi'; label
     : { '--sheet': `url(${sheet})`, '--rows': CHARS.length, '--y': `${(row(id) * 100) / (CHARS.length - 1)}%` };
   return (
     <span
-      className={`chibi ${mood}`}
+      className={`chibi ${mood}${id === 'yomi' ? ' tall' : ''}`}
       style={style as CSSProperties}
       role={label ? 'img' : undefined}
       aria-label={label}
