@@ -29,8 +29,6 @@
   "msg0": "{{name}} is harder to read than you thought…?",
   "log": "{{name}} picked: {{answer}} ",
   "again": "Play again",
-  "adTitle": "Play again",
-  "adText": "To help keep this app running, please watch a short ad.",
   "adLoading": "Loading the ad…",
   "adDismissed": "Watch the ad to the end to start the next game.",
   "adPlay": "Watch ad and play",
@@ -1546,5 +1544,29 @@
         "shizue": "Video streaming. I post ballroom dance videos every week."
       }
     }
-  ]
+  ],
+  "bag": {
+    "title": "Items",
+    "gift": "Today's treasure",
+    "giftDesc": "An ad gives you a new treasure (1/day)",
+    "giftWait": "Claimed\nBack in {{n}}h",
+    "giftAll": "You've got every treasure on offer!",
+    "watch": "Watch ad",
+    "time": "Double time",
+    "timeDesc": "Next game's time limit ×2",
+    "score": "Score ×1.5",
+    "scoreDesc": "Next game's points ×1.5",
+    "use": "Use",
+    "using": "Use ✓",
+    "refill": "+1 with ad",
+    "timeOn": "⏳ Double time",
+    "scoreOn": "⭐ Score ×1.5",
+    "left": "{{n}} plays left",
+    "lockedFree": "This character needs an ad every game",
+    "empty": "You're out of plays",
+    "charge": "Watch an ad for {{n}} plays",
+    "charged": "Added {{n}} plays!",
+    "dismissed": "Watch the ad to the end to get it.",
+    "failed": "Couldn't load an ad. Check your connection and try again."
+  }
 }

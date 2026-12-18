@@ -3,9 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import { shuffle } from '../lib/game';
 import { playBgm, setBgmRate, stopBgm } from '../lib/bgm';
-import { NATIVE, showAd } from '../lib/native';
+import { NATIVE } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
+import { Bag } from './Bag';
+import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, loadBag, pickGift, saveBag, watchAd, type Boost } from './bag';
 import { Chest, type Prize } from './Chest';
 import { Pixel } from './Pixel';
 import { ScoreRoll } from './ScoreRoll';
@@ -27,27 +29,21 @@ const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 
-function AdAsk({ lockedChar, onDone, onCancel }: { lockedChar?: CharId; onDone: () => void; onCancel: () => void }) {
+function AdAsk({ char, onDone, onCancel }: { char: CharId; onDone: () => void; onCancel: () => void }) {
   const { t } = useTranslation('solo');
-  const name = lockedChar && t(`chars.${lockedChar}.name`);
-  const [text, setText] = useState(name ? t('adTextLock', { name }) : t('adText'));
+  const name = t(`chars.${char}.name`);
+  const [text, setText] = useState(t('adTextLock', { name }));
   const [busy, setBusy] = useState(false);
 
   const play = async () => {
     SE.tap();
     setBusy(true);
     setText(t('adLoading'));
-    try {
-      if (NATIVE) await showAd();
-      else await new Promise((r) => setTimeout(r, 1500));
-    } catch (e) {
-      // 読み込めないとき（在庫なし・オフライン）は遊べなくしない。途中で閉じたときだけ止める
-      if ((e as Error)?.message === 'dismissed') {
-        setText(t('adDismissed'));
-        setBusy(false);
-        return;
-      }
-      console.warn('ad', e);
+    // 読み込めないとき（在庫なし・オフライン）は遊べなくしない。途中で閉じたときだけ止める
+    if ((await watchAd()) === 'dismissed') {
+      setText(t('adDismissed'));
+      setBusy(false);
+      return;
     }
     onDone();
   };
@@ -55,7 +51,7 @@ function AdAsk({ lockedChar, onDone, onCancel }: { lockedChar?: CharId; onDone: 
   return (
     <div id="modal" role="dialog" aria-modal="true" aria-labelledby="adT">
       <div className="card">
-        <h2 id="adT">{name ? t('adTitleLock', { name }) : t('adTitle')}</h2>
+        <h2 id="adT">{t('adTitleLock', { name })}</h2>
         <p>{text}</p>
         <button className="go" autoFocus disabled={busy} onClick={() => void play()}>{t('adPlay')}</button>
         {!busy && <button className="sub2" onClick={() => { SE.tap(); onCancel(); }}>{t('adCancel')}</button>}
@@ -104,6 +100,8 @@ const newRounds = (): Round[] =>
 
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
+const NO_BOOST: Record<Boost, boolean> = { time: false, score: false };
+
 type Best = Partial<Record<CharId, number>>;
 const loadBest = (): Best => {
   try { return JSON.parse(localStorage.getItem(BEST_KEY) ?? '{}') as Best; } catch { return {}; }
@@ -130,8 +128,14 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [chestOpen, setChestOpen] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
   const [shown, setShown] = useState(1);
-  const played = useRef(0);
+  const [bag, setBag] = useState(loadBag);
+  const [armed, setArmed] = useState(NO_BOOST);
+  const [boost, setBoost] = useState(NO_BOOST);
+  const [adBusy, setAdBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const [giftOpen, setGiftOpen] = useState(false);
   const shownAt = useRef(0);
+  const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
 
   const current = rounds && char && !ready && !done ? rounds[i] : null;
   const playing = !!current;
@@ -147,15 +151,17 @@ export default function Solo({ onExit }: { onExit: () => void }) {
 
   const pick = useCallback((k: number) => {
     if (!char) return;
-    const left = Math.max(0, LIMIT_S - Math.floor((Date.now() - shownAt.current) / 1000));
+    // 時間を延ばしても、早く答えたときの点は普段と同じ割合にする
+    const left = Math.max(0, limit - Math.floor((Date.now() - shownAt.current) / 1000)) / (limit / LIMIT_S);
+    const mult = boost.score ? SCORE_MULT : 1;
     setRounds((rs) => {
       if (!rs || rs[i].pick !== null) return rs;
       const hit = k === ANSWERS[rs[i].q][char];
       (hit ? SE.ok : SE.ng)();
       const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
-      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, points: hit ? pointsFor(left, combo) : 0 } : x));
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, points: hit ? Math.round(pointsFor(left, combo) * mult) : 0 } : x));
     });
-  }, [char, i]);
+  }, [char, i, limit, boost.score]);
 
   useEffect(() => {
     if (!waiting) return;
@@ -163,20 +169,65 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     setShown(1);
     setBgmRate(RATE_BY_HINT[0]);
     const ids = HINT_AT_S.slice(1).map((s, k) => setTimeout(() => { SE.pass(); setShown(k + 2); setBgmRate(RATE_BY_HINT[k + 1]); }, s * 1000));
-    ids.push(setTimeout(() => pick(TIME_UP), LIMIT_S * 1000));
+    ids.push(setTimeout(() => pick(TIME_UP), limit * 1000));
     return () => ids.forEach(clearTimeout);
-  }, [waiting, pick]);
+  }, [waiting, pick, limit]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
-  const begin = () => { SE.start(); setAsking(false); setPrize(null); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
-  const go = useCallback(() => setReady(false), []);
   const locked = char !== null && LOCKED.includes(char);
-  // 1回目は無料。2回目以降と広告キャラは始める前に広告をお願いする
+  const counted = ASK_AD && !locked;
+  const begin = () => {
+    SE.start();
+    const used = { time: armed.time && bag.time > 0, score: armed.score && bag.score > 0 };
+    setBag(saveBag({
+      ...bag,
+      plays: counted ? bag.plays - 1 : bag.plays,
+      time: bag.time - (used.time ? 1 : 0),
+      score: bag.score - (used.score ? 1 : 0),
+    }));
+    setBoost(used);
+    setArmed(NO_BOOST);
+    setNote('');
+    setAsking(false); setPrize(null); setRounds(newRounds()); setI(0); setDone(false); setReady(true);
+  };
+  const go = useCallback(() => setReady(false), []);
+  // マダム・ルナは回数と関係なく毎回広告。ほかのキャラは広告1回で3ゲーム遊べる
   const start = () => {
-    if (ASK_AD && (played.current > 0 || locked)) { SE.tap(); setAsking(true); }
+    if (ASK_AD && locked) { SE.tap(); setAsking(true); }
     else begin();
   };
-  const adAsk = asking && <AdAsk lockedChar={locked ? char : undefined} onDone={begin} onCancel={() => setAsking(false)} />;
+  const adAsk = asking && char && <AdAsk char={char} onDone={begin} onCancel={() => setAsking(false)} />;
+
+  const withAd = async (fail: string, reward: () => void, rewardOnFail = false) => {
+    setAdBusy(true);
+    setNote(t('adLoading'));
+    const r = await watchAd();
+    setAdBusy(false);
+    if (r === 'dismissed') { setNote(t('bag.dismissed')); return; }
+    // チャージは遊べなくしないよう読み込み失敗でも渡す。アイテムは広告の見返りなので渡さない
+    if (r === 'failed' && !rewardOnFail) { setNote(fail); return; }
+    setNote('');
+    reward();
+  };
+  const charge = () => withAd('', () => {
+    SE.ok();
+    setBag((b) => saveBag({ ...b, plays: b.plays + PLAYS_PER_AD }));
+    setNote(t('bag.charged', { n: PLAYS_PER_AD }));
+  }, true);
+  const refill = (b: Boost) => withAd(t('bag.failed'), () => {
+    SE.ok();
+    setBag((x) => saveBag({ ...x, [b]: Math.min(BOOST_MAX, x[b] + 1) }));
+    setArmed((a) => ({ ...a, [b]: true }));
+  });
+  const gift = () => withAd(t('bag.failed'), () => {
+    const col = loadCollection();
+    const treasure = pickGift(col, char);
+    setBag((b) => claimGift(b));
+    if (!treasure) return;
+    const { isNew, shards } = addTreasure(col, treasure);
+    setPrize({ treasure, isNew, shards, perfect: false });
+    setGiftOpen(true);
+  });
   const quit = () => { SE.tap(); setRounds(null); };
 
   if (zukan) {
@@ -224,9 +275,30 @@ export default function Solo({ onExit }: { onExit: () => void }) {
               </button>
             ))}
           </div>
-          <button className="go startbtn" disabled={!char} onClick={start}>
-            {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
-          </button>
+          {ASK_AD && (
+            <Bag
+              bag={bag}
+              armed={armed}
+              busy={adBusy}
+              giftLeft={pickGift(col, char) !== null}
+              onArm={(b) => setArmed((a) => ({ ...a, [b]: !a[b] }))}
+              onRefill={(b) => void refill(b)}
+              onGift={() => void gift()}
+            />
+          )}
+          {note && <p className="note" role="status">{note}</p>}
+          {counted && char && bag.plays <= 0 ? (
+            <button className="go startbtn charge" disabled={adBusy} onClick={() => { SE.tap(); void charge(); }}>
+              {t('bag.charge', { n: PLAYS_PER_AD })}
+              <small>{t('bag.empty')}</small>
+            </button>
+          ) : (
+            <button className="go startbtn" disabled={!char} onClick={start}>
+              {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
+              {char && counted && <small>{t('bag.left', { n: bag.plays })}</small>}
+              {char && ASK_AD && locked && <small>{t('bag.lockedFree')}</small>}
+            </button>
+          )}
           {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
           <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
             <Pixel sprite={CHEST_CLOSED} size={36} />
@@ -238,6 +310,13 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           </button>
         </div>
         {adAsk}
+        {prize && giftOpen && (
+          <Chest
+            prize={prize}
+            onClose={() => { setPrize(null); setGiftOpen(false); }}
+            onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); setGiftOpen(false); }}
+          />
+        )}
       </section>
     );
   }
@@ -301,7 +380,6 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     if (i + 1 < rounds.length) { setShown(1); setI(i + 1); return; }
     setDone(true);
     window.scrollTo(0, 0);
-    played.current++;
     const col = loadCollection();
     const treasure = rollTreasure(col, char, hits, rounds.length);
     const { isNew, shards } = addTreasure(col, treasure);
@@ -329,11 +407,14 @@ export default function Solo({ onExit }: { onExit: () => void }) {
       </div>
       <div className="timer">
         <div className="track">
-          {HINT_AT_S.slice(1).map((s) => <b key={s} className="tick" style={{ left: `${(s / LIMIT_S) * 100}%` }} />)}
-          <i key={i} style={{ animationDuration: `${LIMIT_S}s`, animationPlayState: answered ? 'paused' : 'running', background: CHAR_COLORS[char] }} />
+          {HINT_AT_S.slice(1).map((s) => <b key={s} className="tick" style={{ left: `${(s / limit) * 100}%` }} />)}
+          <i key={i} style={{ animationDuration: `${limit}s`, animationPlayState: answered ? 'paused' : 'running', background: CHAR_COLORS[char] }} />
         </div>
         <b>{t('score', { n: score })}</b>
       </div>
+      {BOOSTS.some((b) => boost[b]) && (
+        <p className="boosts">{BOOSTS.filter((b) => boost[b]).map((b) => <span key={b}>{t(`bag.${b}On`)}</span>)}</p>
+      )}
       <div className="card">
         <div className="speaker">
           <Avatar id={char} label={name(char)} size={52} />
