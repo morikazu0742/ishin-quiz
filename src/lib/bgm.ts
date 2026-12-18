@@ -65,6 +65,15 @@ export const SONGS = {
       { voice: 'drum', vol: 0.1, notes: rep('k:1 h:1 s:1 h:1', 8) },
     ],
   },
+  suspense: {
+    bpm: 300,
+    loop: false,
+    tracks: [
+      { voice: 'pulse12', vol: 0.07, notes: 'C5:1 C#5:1 D5:1 D#5:1 E5:1 F5:1 F#5:1 G5:1 G#5:1 A5:1 A#5:1 B5:1 C6:1' },
+      { voice: 'tri', vol: 0.2, notes: 'C3:2 C3:2 C3:2 C3:2 C3:2 G2:3' },
+      { voice: 'drum', vol: 0.1, notes: 's:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 k:1' },
+    ],
+  },
   fanfare: {
     bpm: 180,
     loop: false,
