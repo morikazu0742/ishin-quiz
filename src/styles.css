@@ -152,6 +152,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .bubble::after{content:"";position:absolute;left:28px;top:-8px;border:7px solid transparent;border-bottom:9px solid var(--card);border-top:0}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
 #solo .q{margin-top:0}
+#solo .go{scroll-margin-bottom:24px}
 .mode.solo .tag{background:var(--a)}
 .rank li .avatar{margin:-4px 0}
 .verdict{font-size:24px;font-weight:800;margin:0 0 4px}

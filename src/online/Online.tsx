@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import type { Pack, Question } from '../data/packs';
@@ -31,6 +31,10 @@ export default function Online({ initialCode, packs, onExit }: Props) {
   const [len, setLen] = useState(10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const errRef = useRef<HTMLParagraphElement>(null);
+
+  // 下の「参加する」から押すとエラーが画面外になるので見える位置まで戻す
+  useEffect(() => { if (error) errRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, [error]);
 
   if (room) return <RoomView code={room} onExit={() => { setRoom(null); onExit(); }} />;
 
@@ -114,7 +118,7 @@ export default function Online({ initialCode, packs, onExit }: Props) {
         <label className="field">{t('online.name')}
           <input value={name} maxLength={10} autoComplete="nickname" onChange={(e) => setName(e.target.value)} />
         </label>
-        {error && <p className="err" role="alert">{error}</p>}
+        {error && <p ref={errRef} className="err" role="alert">{error}</p>}
       </div>
       {(initialCode || !CAN_HOST) && joinCard}
       {createCard}

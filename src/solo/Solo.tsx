@@ -219,7 +219,9 @@ export default function Solo({ onExit }: { onExit: () => void }) {
               <Chibi id={r.char} label={name(r.char)} />
               <p className="bubble side" style={{ borderColor: CHAR_COLORS[r.char] }}>{qd.reasons[r.char]}</p>
             </div>
-            <button className="go" onClick={next}>{t(i + 1 < rounds.length ? 'next' : 'seeResult')}</button>
+            <button className="go" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
+              {t(i + 1 < rounds.length ? 'next' : 'seeResult')}
+            </button>
           </div>
         )}
       </div>
