@@ -6,7 +6,7 @@ import { HOURGLASS, STAR_UP } from './bagSprites';
 import { Pixel } from './Pixel';
 import { CHEST_CLOSED } from './sprites';
 
-const ICONS = { time: HOURGLASS, score: STAR_UP } as const;
+export const ICONS = { time: HOURGLASS, score: STAR_UP } as const;
 const HOUR = 3600_000;
 
 function useNow() {

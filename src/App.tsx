@@ -37,6 +37,7 @@ type Modal =
 export function App() {
   const { t } = useTranslation();
   const [screen, setScreen] = useState<Screen>(inviteCode ? 'online' : firstRun ? 'solo' : 'mode');
+  const [soloDaily, setSoloDaily] = useState(false);
   const [helpFrom, setHelpFrom] = useState<'mode' | 'set'>('mode');
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
@@ -213,7 +214,8 @@ export function App() {
         <Mode
           onLocal={() => { SE.tap(); setScreen('title'); }}
           onOnline={() => { SE.tap(); setScreen('online'); }}
-          onSolo={() => { SE.tap(); setScreen('solo'); }}
+          onSolo={() => { SE.tap(); setSoloDaily(false); setScreen('solo'); }}
+          onDaily={() => { setSoloDaily(true); setScreen('solo'); }}
           onAlbum={() => { SE.tap(); setAlbumFresh(undefined); setScreen('album'); }}
           onHelp={() => openHelp('mode')}
           onSettings={openSettings}
@@ -226,7 +228,7 @@ export function App() {
       )}
       {screen === 'solo' && (
         <Suspense>
-          <Solo tutorial={firstRun} onExit={() => setScreen('mode')} />
+          <Solo tutorial={firstRun && !soloDaily} daily={soloDaily} onExit={() => setScreen('mode')} />
         </Suspense>
       )}
       {screen === 'title' && (

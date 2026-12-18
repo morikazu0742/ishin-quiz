@@ -124,7 +124,7 @@
         ": coming soon"
       ]
     ],
-    "onlineTitle": "Online room (preview)",
+    "onlineTitle": "Online room",
     "online": [
       "The host taps “Create room” and invites everyone with a QR code or link",
       "Players join from their phone's browser, no app needed",
@@ -174,7 +174,6 @@
     "localDesc": "Pass the phone between two",
     "online": "Online room",
     "onlineDesc": "Up to 10 people on their own phones (50 on streams)",
-    "demo": "Preview",
     "group": "Play together",
     "groupDesc": "Match answers with friends, family, or stream viewers",
     "album": "Card Album",

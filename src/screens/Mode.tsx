@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GearIcon, HelpIcon, Hero } from '../components/icons';
 import { SE } from '../lib/sound';
+import { DailyCard } from '../solo/Daily';
 
 interface Props {
   onLocal: () => void;
   onOnline: () => void;
   onSolo: () => void;
+  onDaily: () => void;
   onAlbum: () => void;
   onHelp: () => void;
   onSettings: () => void;
@@ -26,7 +28,7 @@ export function Mode(p: Props) {
       <p className="sub">{t('title.sub')}</p>
       <div className="modes">
         <button className="mode solo" onClick={p.onSolo}>
-          <b>{t('mode.solo')}<span className="tag">{t('mode.new')}</span></b>
+          <b>{t('mode.solo')}</b>
           <small>{t('mode.soloDesc')}</small>
         </button>
         <button className="mode group" aria-expanded={group} onClick={() => { SE.tap(); setGroup(!group); }}>
@@ -40,16 +42,17 @@ export function Mode(p: Props) {
               <small>{t('mode.localDesc')}</small>
             </button>
             <button className="mode on" onClick={p.onOnline}>
-              <b>{t('mode.online')}<span className="tag">{t('mode.demo')}</span></b>
+              <b>{t('mode.online')}</b>
               <small>{t('mode.onlineDesc')}</small>
             </button>
             <button className="mode album" onClick={p.onAlbum}>
-              <b>{`🎴 ${t('mode.album')}`}<span className="tag">{t('mode.new')}</span></b>
+              <b>{`🎴 ${t('mode.album')}`}</b>
               <small>{t('mode.albumDesc')}</small>
             </button>
           </div>
         )}
       </div>
+      <DailyCard fresh onPlay={p.onDaily} />
     </section>
   );
 }

@@ -10,15 +10,14 @@ import { Bag } from './Bag';
 import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, loadBag, pickGift, saveBag, watchAd, type Boost } from './bag';
 import { Chest, type Prize } from './Chest';
 import { Pixel } from './Pixel';
+import { Records, loadBest, saveBest } from './Records';
 import { ScoreRoll } from './ScoreRoll';
 import { CHEST_CLOSED } from './sprites';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
-import { DailyCard } from './Daily';
 import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
 import { ANSWERS, CHARS, CHAR_COLORS, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type SoloQuestion } from './chars';
 
-const BEST_KEY = 'ishinSoloScoreByChar';
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
 const LIMIT_S = 10;
@@ -118,16 +117,15 @@ const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1)
 
 const NO_BOOST: Record<Boost, boolean> = { time: false, score: false };
 
-type Best = Partial<Record<CharId, number>>;
-const loadBest = (): Best => {
-  try { return JSON.parse(localStorage.getItem(BEST_KEY) ?? '{}') as Best; } catch { return {}; }
-};
 const loadChar = (): CharId | null => {
   const c = localStorage.getItem(CHAR_KEY);
   return CHARS.find((x) => x === c) ?? null;
 };
 
-export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean; onExit: () => void }) {
+/** 初めての練習は短く切り上げて本編へ誘う */
+const PRACTICE_N = 3;
+
+export default function Solo({ tutorial = false, daily: startDaily = false, onExit }: { tutorial?: boolean; daily?: boolean; onExit: () => void }) {
   const { t } = useTranslation('solo');
   const { t: td } = useTranslation('daily');
   const questions = t('questions', { returnObjects: true }) as SoloQuestion[];
@@ -142,15 +140,16 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
     return { ...qd, answer: OWN_ANSWERS[c]![r.q] };
   };
 
-  const [rounds, setRounds] = useState<Round[] | null>(() => (tutorial ? newRounds(true) : null));
+  const [rounds, setRounds] = useState<Round[] | null>(() => (startDaily ? dailyGame() : tutorial ? newRounds(true).slice(0, PRACTICE_N) : null));
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
   const [best, setBest] = useState(loadBest);
-  const [char, setChar] = useState(() => (tutorial ? TUTORIAL_CHAR : loadChar()));
+  const [char, setChar] = useState(() => (startDaily ? dailyChar() : tutorial ? TUTORIAL_CHAR : loadChar()));
   const [group, setGroup] = useState<GroupId>(() => (char ? groupOf(char) : GROUPS[0].id));
   const [asking, setAsking] = useState(false);
-  const [ready, setReady] = useState(tutorial);
-  const [coachOn, setCoachOn] = useState(tutorial);
+  const [ready, setReady] = useState(tutorial || startDaily);
+  const [coachOn, setCoachOn] = useState(tutorial && !startDaily);
+  const [practice, setPractice] = useState(tutorial && !startDaily);
   const [prize, setPrize] = useState<Prize | null>(null);
   const [chestOpen, setChestOpen] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
@@ -161,7 +160,8 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
   const [adBusy, setAdBusy] = useState(false);
   const [note, setNote] = useState('');
   const [giftOpen, setGiftOpen] = useState(false);
-  const [daily, setDaily] = useState(false);
+  const [daily, setDaily] = useState(startDaily);
+  const [records, setRecords] = useState(false);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
 
@@ -202,8 +202,6 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
   }, [waiting, pick, limit]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
-  // デイリーは1日1回だけなので広告なしで遊べる
-  const beginDaily = () => { SE.start(); setChar(dailyChar()); setPrize(null); setDaily(true); setRounds(dailyGame()); setI(0); setDone(false); setReady(true); };
   const locked = char !== null && LOCKED.includes(char);
   const counted = ASK_AD && !locked;
   const begin = () => {
@@ -219,6 +217,7 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
     setArmed(NO_BOOST);
     setNote('');
     setCoachOn(false);
+    setPractice(false);
     setAsking(false); setPrize(null); setDaily(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true);
   };
   const go = useCallback(() => setReady(false), []);
@@ -262,8 +261,15 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
   const quit = () => {
     SE.tap();
     setCoachOn(false);
+    setPractice(false);
     setRounds(null);
-    if (daily) { setDaily(false); setChar(loadChar()); }
+    if (!daily) return;
+    // トップから始めたデイリーを途中でやめたらトップへ戻す
+    if (!done) { onExit(); return; }
+    const c = loadChar();
+    setDaily(false);
+    setChar(c);
+    if (c) setGroup(groupOf(c));
   };
 
   if (zukan) {
@@ -272,15 +278,14 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
 
   if (!rounds || !char) {
     const col = loadCollection();
-    const charBest = char ? best[char] ?? 0 : 0;
     return (
       <section id="solo">
         <div className="ph">
           <button className="ib" aria-label={t('back')} onClick={() => { SE.tap(); onExit(); }}><BackIcon /></button>
           <h2>{t('title')}</h2>
+          <button className="recbtn" onClick={() => { SE.tap(); setRecords(true); }}>🏆 {t('records.btn')}</button>
         </div>
         <div className="card">
-          <DailyCard onPlay={beginDaily} />
           <p className="desc">{t('intro')}</p>
           <div className="groups" role="tablist">
             {GROUPS.map((g) => (
@@ -336,7 +341,6 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
               {char && ASK_AD && locked && <small>{t('bag.lockedFree')}</small>}
             </button>
           )}
-          {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
           <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
             <Pixel sprite={CHEST_CLOSED} size={36} />
             <span>
@@ -347,6 +351,7 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
           </button>
         </div>
         {adAsk}
+        {records && <Records best={best} onClose={() => setRecords(false)} />}
         {prize && giftOpen && (
           <Chest
             prize={prize}
@@ -374,7 +379,7 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
         <p className="lbl">{t('resultLabel')}</p>
         <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
-        <p className="msg">{t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
+        <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
         {prize && !chestOpen && (
           <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
             <Pixel sprite={CHEST_CLOSED} size={40} />
@@ -397,7 +402,7 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
             );
           })}
         </ul>
-        <button className="go" onClick={quit}>{t('again')}</button>
+        <button className="go" onClick={quit}>{t(practice ? 'practiceGo' : 'again')}</button>
         {prize && chestOpen && (
           <Chest
             prize={prize}
@@ -422,14 +427,14 @@ export default function Solo({ tutorial = false, onExit }: { tutorial?: boolean;
     window.scrollTo(0, 0);
     if (daily) saveDaily(score, hits, rounds.length);
     const col = loadCollection();
-    const treasure = rollTreasure(col, char, hits, rounds.length);
+    // 練習の全問正解で★★★確定にすると、本編の全問正解のごほうびが薄れる
+    const treasure = rollTreasure(col, char, practice ? Math.min(hits, rounds.length - 1) : hits, rounds.length);
     const { isNew, shards } = addTreasure(col, treasure);
-    setPrize({ treasure, isNew, shards, perfect: hits === rounds.length });
+    setPrize({ treasure, isNew, shards, perfect: !practice && hits === rounds.length });
     setChestOpen(false);
-    if (!daily && score > (best[char] ?? 0)) {
-      const b = { ...best, [char]: score };
-      localStorage.setItem(BEST_KEY, JSON.stringify(b));
-      setBest(b);
+    if (!daily && !practice && score > (best[char]?.score ?? 0)) {
+      const items = BOOSTS.filter((b) => boost[b]);
+      setBest(saveBest({ ...best, [char]: items.length ? { score, items } : { score } }));
     }
   };
 

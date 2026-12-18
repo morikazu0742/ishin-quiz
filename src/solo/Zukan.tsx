@@ -1,12 +1,63 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
+import { renderZukanImage, SHARE_URL } from '../cards/shareImage';
+import { shareImage } from '../lib/share';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
 import { CHARS, CHAR_COLORS, type CharId } from './chars';
 import { Pixel } from './Pixel';
 import { ITEM_SPRITES } from './sprites';
-import { TRADE_COST, loadCollection, owned, trade, treasuresOf, type Treasure } from './treasure';
+import { TREASURES, TRADE_COST, loadCollection, owned, trade, treasuresOf, type Collection, type Treasure } from './treasure';
+
+function ShareZukan({ char, col }: { char: CharId; col: Collection }) {
+  const { t, i18n } = useTranslation('solo');
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const share = async () => {
+    SE.tap();
+    setBusy(true);
+    setFailed(false);
+    const name = t(`chars.${char}.name`);
+    const items = treasuresOf(char);
+    const got = owned(col, char);
+    const complete = got === items.length;
+    try {
+      const canvas = await renderZukanImage({
+        title: t('ui:meta.title'),
+        label: t('zukan'),
+        name,
+        color: CHAR_COLORS[char],
+        charRow: CHARS.indexOf(char),
+        items: items.map((it) => ({ sprite: ITEM_SPRITES[it.id], rarity: it.rarity, have: !!col.have[it.id] })),
+        count: `${got}/${items.length}`,
+        complete: complete ? t('zshare.complete') : undefined,
+        allLabel: t('zshare.all'),
+        all: owned(col),
+        allTotal: TREASURES.length,
+        footer: t('cards:share.footer'),
+        lang: i18n.language,
+      });
+      const text = t(complete ? 'zshare.textComplete' : 'zshare.text', { name, n: got, total: items.length, all: owned(col), allTotal: TREASURES.length, url: SHARE_URL });
+      await shareImage(canvas, text);
+    } catch (e) {
+      console.warn('share', e);
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <button className="sharebtn" onClick={share} disabled={busy}>
+        <i>📤</i>{t(busy ? 'zshare.busy' : 'zshare.btn', { name: t(`chars.${char}.name`) })}
+      </button>
+      {failed && <p className="sharefail">{t('zshare.failed')}</p>}
+    </>
+  );
+}
 
 export function Zukan({ initial, fresh, onBack }: { initial: CharId; fresh?: string; onBack: () => void }) {
   const { t } = useTranslation('solo');
@@ -82,6 +133,7 @@ export function Zukan({ initial, fresh, onBack }: { initial: CharId; fresh?: str
         ) : (
           <p className="locked">🔒 {t('secretLocked', { n: items.length - got, name })}</p>
         )}
+        <ShareZukan char={char} col={col} />
         <p className="help">{t('shardHelp')}</p>
       </div>
     </section>
