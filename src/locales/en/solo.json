@@ -1,9 +1,10 @@
 {
-  "title": "Read Their Mind",
+  "title": "What's Their Real Answer?",
   "back": "Back",
   "intro": "Pick a character. They'll secretly choose an answer in their head. Use what they say in the speech bubble to guess what they chose.",
-  "start": "Read {{name}}'s mind: {{n}} questions",
+  "start": "Guess {{name}}'s real answers: {{n}} questions",
   "pick": "Pick a character",
+  "tapToStart": "Tap to start",
   "best": "Best: {{n}} / {{total}}",
   "qno": "Q{{n}} / {{total}}",
   "quit": "Quit",
@@ -33,25 +34,29 @@
       "name": "Mr. Tanaka",
       "profile": "52, office manager",
       "hit": "Oh ho, you get me!",
-      "miss": "Hmm, not quite, kid."
+      "miss": "Hmm, not quite, kid.",
+      "ready": "Think you can read my mind? Let's see."
     },
     "jk": {
       "name": "Misaki",
       "profile": "High school junior",
       "hit": "Wait, are you psychic?",
-      "miss": "Totally not it~"
+      "miss": "Totally not it~",
+      "ready": "Bet you can't guess what I'm really thinking~"
     },
     "baa": {
       "name": "Granny Ume",
       "profile": "78",
       "hit": "My, my, you guessed it!",
-      "miss": "Hehe, wrong one, dear."
+      "miss": "Hehe, wrong one, dear.",
+      "ready": "Go on, dear. Guess what I really think."
     },
     "kid": {
       "name": "Sota",
       "profile": "4th grader",
       "hit": "Whoa! Correct!",
-      "miss": "Bzzzt! Nope!"
+      "miss": "Bzzzt! Nope!",
+      "ready": "Guess my real answers! Bet you can't!"
     }
   },
   "questions": [

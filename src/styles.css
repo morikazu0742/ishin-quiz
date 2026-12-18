@@ -151,7 +151,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .cast b{font-weight:800;margin-top:4px}.cast small{color:var(--mute);font-size:13px}
 .speaker{display:flex;align-items:center;gap:12px}
 .speaker b{display:block;font-size:18px;font-weight:800}.speaker small{color:var(--mute);font-size:13px}
-.bubble{position:relative;margin:14px 0 16px;padding:14px 16px;border:3px solid;border-radius:20px;font-weight:800;font-size:17px;line-height:1.5;animation:pop .25s ease-out}
+.bubble{position:relative;background:var(--card);margin:14px 0 16px;padding:14px 16px;border:3px solid;border-radius:20px;font-weight:800;font-size:17px;line-height:1.5;animation:pop .25s ease-out}
 .bubble::before{content:"";position:absolute;left:24px;top:-14px;border:11px solid transparent;border-bottom:14px solid;border-bottom-color:inherit;border-top:0}
 .bubble::after{content:"";position:absolute;left:28px;top:-8px;border:7px solid transparent;border-bottom:9px solid var(--card);border-top:0}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
@@ -163,7 +163,38 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .verdict.ok{color:var(--a)}.verdict.ng{color:var(--b)}
 .answer{font-size:17px;margin:0 0 8px}.answer b{font-weight:800}
 .reveal{display:flex;align-items:flex-end;gap:10px;margin:4px 0 16px}
-.chibi{flex:none;width:84px;height:126px;animation:hop .5s ease-out}
+.chibi{flex:none;width:84px;height:126px;overflow:visible;animation:hop .5s ease-out}
+.chibi g,.chibi circle,.chibi ellipse{transform-box:fill-box;transform-origin:50% 100%}
+.chibi .eyes{transform-origin:50% 50%;animation:blink 3.6s infinite}
+.chibi .head{transform-origin:50% 90%}
+.chibi .arm{transform-origin:50% 50%}
+.chibi.idle .body{animation:bob 1.4s ease-in-out infinite}
+.chibi.idle .head{animation:tilt 2.8s ease-in-out infinite}
+.chibi.idle .shadow{animation:shade 1.4s ease-in-out infinite}
+.chibi.hit .body{animation:jump .55s ease-out 2}
+.chibi.hit .arm{animation:cheer .55s ease-out 2}
+.chibi.hit .arm.l{--x:-6px}.chibi.hit .arm.r{--x:6px}
+.chibi.miss .head{animation:shake .5s ease-in-out 2}
+.chibi.miss .body{animation:slump .8s ease-out forwards}
+.chibi.wave .body{animation:bob 1.4s ease-in-out infinite}
+.chibi.wave .arm.r{animation:wave .5s ease-in-out infinite alternate}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-4px) scaleY(1.02)}}
+@keyframes shade{50%{transform:scaleX(.85)}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes jump{0%{transform:none}25%{transform:scaleY(.9)}55%{transform:translateY(-22px)}100%{transform:none}}
+@keyframes cheer{55%{transform:translate(var(--x),-30px)}}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes slump{to{transform:translateY(3px) scaleY(.96)}}
+@keyframes wave{from{transform:translate(4px,-30px)}to{transform:translate(12px,-38px)}}
+.ready{min-height:calc(100vh - 40px);display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;cursor:pointer}
+.ready .lbl{margin:0;color:var(--mute);font-weight:800;animation:pop .4s ease-out}
+.ready h2{margin:0 0 8px;font-size:30px;animation:pop .4s .1s ease-out backwards}
+.ready .bubble{margin:6px 0 18px;max-width:280px;text-wrap:balance;animation:pop .35s .55s ease-out backwards}
+.ready .bubble::before{left:calc(50% - 11px);top:auto;bottom:-14px;border:11px solid transparent;border-top:14px solid;border-top-color:inherit;border-bottom:0}
+.ready .bubble::after{left:calc(50% - 7px);top:auto;bottom:-8px;border:7px solid transparent;border-top:9px solid var(--card);border-bottom:0}
+.ready .chibi{width:132px;height:198px}
+.ready small{color:var(--mute);margin-top:14px;animation:pop .3s 1.4s ease-out backwards}
 .bubble.side{flex:1;margin:0 0 40px;font-size:16px}
 .bubble.side::before{left:-14px;top:auto;bottom:18px;border:9px solid transparent;border-right:14px solid;border-right-color:inherit;border-left:0}
 .bubble.side::after{left:-8px;top:auto;bottom:21px;border:6px solid transparent;border-right:9px solid var(--card);border-left:0}

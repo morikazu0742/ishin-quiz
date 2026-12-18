@@ -48,8 +48,10 @@ function Head({ id }: { id: CharId }) {
   return (
     <>
       <circle cx="50" cy="56" r="28" fill={SKIN} />
-      <circle cx="39" cy="53" r="3.5" fill={INK} />
-      <circle cx="61" cy="53" r="3.5" fill={INK} />
+      <g className="eyes">
+        <circle cx="39" cy="53" r="3.5" fill={INK} />
+        <circle cx="61" cy="53" r="3.5" fill={INK} />
+      </g>
       <path d={smiles[id]} stroke={INK} strokeWidth="3.5" fill={id === 'kid' ? '#fff' : 'none'} strokeLinecap="round" strokeLinejoin="round" />
       {features[id]}
     </>
@@ -106,15 +108,21 @@ const bodies: Record<CharId, ReactElement> = {
   ),
 };
 
-/** 2頭身の全身。答え合わせで理由を話すときに使う */
-export function Chibi({ id, label }: { id: CharId; label?: string }) {
+export type Mood = 'idle' | 'hit' | 'miss' | 'wave';
+
+/** 2頭身の全身。mood で動きが変わる（CSS の .chibi.*） */
+export function Chibi({ id, label, mood = 'idle' }: { id: CharId; label?: string; mood?: Mood }) {
   return (
-    <svg className="chibi" viewBox="0 0 100 150" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
-      <ellipse cx="50" cy="146" rx="26" ry="4" fill="rgba(0,0,0,.15)" />
-      <circle cx="27" cy="104" r="7" fill={SKIN} />
-      <circle cx="73" cy="104" r="7" fill={SKIN} />
-      {bodies[id]}
-      <Head id={id} />
+    <svg className={`chibi ${mood}`} viewBox="0 0 100 150" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}>
+      <ellipse className="shadow" cx="50" cy="146" rx="26" ry="4" fill="rgba(0,0,0,.15)" />
+      <g className="body">
+        <circle className="arm l" cx="27" cy="104" r="7" fill={SKIN} />
+        <circle className="arm r" cx="73" cy="104" r="7" fill={SKIN} />
+        {bodies[id]}
+        <g className="head">
+          <Head id={id} />
+        </g>
+      </g>
     </svg>
   );
 }

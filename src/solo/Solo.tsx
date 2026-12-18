@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import { shuffle } from '../lib/game';
@@ -9,6 +9,7 @@ import { ANSWERS, CHARS, CHAR_COLORS, type CharId, type SoloQuestion } from './c
 
 const BEST_KEY = 'ishinSoloBestByChar';
 const CHAR_KEY = 'ishinSoloChar';
+const READY_MS = 2600;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 
@@ -48,6 +49,23 @@ function AdAsk({ onDone, onCancel }: { onDone: () => void; onCancel: () => void 
   );
 }
 
+function Ready({ char, onGo }: { char: CharId; onGo: () => void }) {
+  const { t } = useTranslation('solo');
+  useEffect(() => {
+    const id = setTimeout(onGo, READY_MS);
+    return () => clearTimeout(id);
+  }, [onGo]);
+  return (
+    <section id="solo" className="ready" onClick={() => { SE.tap(); onGo(); }}>
+      <p className="lbl">{t('start', { name: t(`chars.${char}.name`), n: ANSWERS.length })}</p>
+      <h2>{t('title')}</h2>
+      <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.ready`)}</p>
+      <Chibi id={char} label={t(`chars.${char}.name`)} mood="wave" />
+      <small>{t('tapToStart')}</small>
+    </section>
+  );
+}
+
 interface Round {
   q: number;
   /** 表示順 → 元の選択肢番号 */
@@ -78,10 +96,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [best, setBest] = useState(loadBest);
   const [char, setChar] = useState(loadChar);
   const [asking, setAsking] = useState(false);
+  const [ready, setReady] = useState(false);
   const played = useRef(0);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
-  const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); };
+  const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
+  const go = useCallback(() => setReady(false), []);
   // 1回目は無料。2回目以降は始める前に広告をお願いする
   const start = () => {
     if (ASK_AD && played.current > 0) { SE.tap(); setAsking(true); }
@@ -125,6 +145,8 @@ export default function Solo({ onExit }: { onExit: () => void }) {
     );
   }
 
+  if (ready) return <Ready char={char} onGo={go} />;
+
   const isHit = (r: Round) => r.pick === ANSWERS[r.q][char];
   const hits = rounds.filter(isHit).length;
 
@@ -136,7 +158,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         <p className="pct">{t('score', { n: hits, total })}</p>
         <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
         <div className="reveal">
-          <Chibi id={char} label={name(char)} />
+          <Chibi id={char} label={name(char)} mood={hits >= 7 ? 'hit' : 'idle'} />
           <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${hits >= 7 ? 'hit' : 'miss'}`)}</p>
         </div>
         <ul className="log">
@@ -225,7 +247,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             <p className={`verdict ${ok ? 'ok' : 'ng'}`}>{t(ok ? 'hit' : 'miss')}</p>
             <p className="answer">{t('theirAnswer', { name: name(char) })}<b>{qd.o[answer]}</b></p>
             <div className="reveal">
-              <Chibi id={char} label={name(char)} />
+              <Chibi id={char} label={name(char)} mood={ok ? 'hit' : 'miss'} />
               <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reasons[char]}</p>
             </div>
             <button className="go" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
