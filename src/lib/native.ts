@@ -24,6 +24,8 @@ export async function adInit() {
 
 /** 途中で閉じたら Error('dismissed') で reject */
 export function showAd(): Promise<void> {
+  // オフラインだと SDK が諦めるまで約20秒待たされるので、すぐ失敗にする
+  if (!navigator.onLine) return Promise.reject(new Error('offline'));
   return new Promise((ok, ng) => {
     let rewarded = false;
     const hs: Promise<PluginListenerHandle>[] = [];
