@@ -37,6 +37,22 @@
   "adCancel": "Not now",
   "adTitleLock": "Play with {{name}}",
   "adTextLock": "Watch a short ad to play with {{name}}.",
+  "chestBtn": "Open the treasure chest",
+  "chestTap": "Tap to open",
+  "chestPerfect": "Perfect bonus!",
+  "new": "NEW!",
+  "dup": "Already have it! +{{n}} shards",
+  "zukan": "Treasure Book",
+  "zukanBtn": "Treasure Book {{n}}/{{total}}",
+  "got": "Treasures {{n}}/{{total}}",
+  "shards": "Shards {{n}}",
+  "trade": "Trade {{n}} shards",
+  "unknown": "???",
+  "secretTitle": "{{name}}'s secret",
+  "secretLocked": "Collect {{n}} more to read {{name}}'s secret",
+  "close": "Close",
+  "toZukan": "See Treasure Book",
+  "shardHelp": "Duplicates turn into shards. Trade shards for treasures you don't have yet.",
   "chars": {
     "oji": {
       "name": "Mr. Tanaka",
@@ -81,6 +97,64 @@
       "ready": "Ask the stars what I really think, darling."
     }
   },
+  "items": {
+    "golf": "Golf ball",
+    "cardcase": "Business card case",
+    "coffee": "Canned coffee",
+    "medicine": "Stomach medicine",
+    "fan": "Folding fan",
+    "familyphoto": "Family photo on his desk far from home",
+    "trophy": "Top salesperson trophy",
+    "diary": "Diary from his rookie days",
+    "heartpin": "Heart hairpin",
+    "lip": "Lip tint",
+    "badge": "Fave idol button badge",
+    "tapioca": "Bubble tea",
+    "wordcards": "Flashcards",
+    "purikura": "Photo sticker album with her bestie",
+    "silvertape": "Silver confetti from a concert",
+    "loveletter": "Love letter she never gave",
+    "umeboshi": "Pickled plum",
+    "readingglasses": "Reading glasses",
+    "teacup": "Teacup",
+    "scarf": "Half-knitted scarf",
+    "radio": "Radio",
+    "handmirror": "Hand mirror from her wedding",
+    "pocketwatch": "Grandpa's pocket watch",
+    "umepot": "Secret-recipe plum jar",
+    "pillbug": "Pill bug",
+    "card": "Trading card",
+    "marble": "Marble",
+    "recorder": "Recorder",
+    "pudding": "School lunch pudding",
+    "test100": "Perfect test",
+    "bugbook": "Bug encyclopedia",
+    "timecapsule": "Time capsule buried in the yard",
+    "fountainpen": "Fountain pen",
+    "magnifier": "Magnifying glass",
+    "draft": "Rejected draft",
+    "catmark": "Black cat bookmark",
+    "blackcoffee": "Black coffee",
+    "firstedition": "First edition",
+    "key": "Mysterious key",
+    "lastchapter": "Unpublished final chapter",
+    "tarot": "Tarot card",
+    "croissant": "Crescent croissant",
+    "planisphere": "Star chart",
+    "candle": "Aroma candle",
+    "luckycat": "Lucky cat",
+    "crystalball": "Her mentor's crystal ball",
+    "moonstone": "Moon rock",
+    "scroll": "Scroll of Luna's own fate"
+  },
+  "secrets": {
+    "oji": "Truth is, I wanted to be a manga artist. I still secretly doodle my team during meetings.",
+    "jk": "I look flashy, but I'm actually on the library committee. Nobody knows I write poems every night.",
+    "baa": "The real secret ingredient? Every year I tell the jar stories about Grandpa.",
+    "kid": "In my time capsule letter I wrote: \"When I grow up, I'll learn to make pickled plums from Granny.\"",
+    "rei": "The culprit in the final chapter... is you, the reader. I've been watching your answers all along.",
+    "luna": "Honestly, my fortunes are mostly guesses. But I truly did foresee you making it this far."
+  },
   "questions": [
     {
       "q": "Breakfast on a day off?",
@@ -91,12 +165,36 @@
         "I skip it"
       ],
       "hints": {
-        "oji": "The smell of dashi broth is what wakes me up. Non-negotiable.",
-        "jk": "On days off, isn't it already lunchtime when you wake up?",
-        "baa": "My day starts when the toaster goes \"ding!\"",
-        "kid": "You just pour milk on it, so I can make it myself!",
-        "rei": "The emptier I am, the better my plot twists get.",
-        "luna": "My morning ritual begins with something shaped like a crescent moon."
+        "oji": [
+          "On a day off, there should be steam rising from the kitchen.",
+          "For my health, I keep breakfast light these days. Just cereal.",
+          "The smell of dashi broth is what wakes me up. Non-negotiable."
+        ],
+        "jk": [
+          "\"Morning\" on a day off… what time is that again?",
+          "Toast, obviously. It's so café-like.",
+          "On days off, isn't it already lunchtime when you wake up?"
+        ],
+        "baa": [
+          "First thing in the morning, there's that lovely smell of baking wheat.",
+          "Old folks like me want rice and miso soup, of course.",
+          "My day starts when the toaster goes \"ding!\""
+        ],
+        "kid": [
+          "It's the one that goes shhhk when you shake the box!",
+          "I eat rice and miso soup every morning! Aren't I good?",
+          "You just pour milk on it, so I can make it myself!"
+        ],
+        "rei": [
+          "My breakfast table holds nothing but a coffee cup.",
+          "A writer's morning begins with a fresh croissant, naturally.",
+          "The emptier I am, the better my plot twists get."
+        ],
+        "luna": [
+          "On my breakfast table, there's something shaped like the night sky.",
+          "A fortune teller eats nothing in the morning. It dulls the senses.",
+          "My morning ritual begins with something shaped like a crescent moon."
+        ]
       },
       "reasons": {
         "oji": "I love the smell of dashi. That's why it's rice and miso soup for me.",
@@ -116,12 +214,36 @@
         "A pillow"
       ],
       "hints": {
-        "oji": "I was a Boy Scout. With that one tool, I can even clean a fish.",
-        "jk": "Who cares about signal? I can still take photos.",
-        "baa": "If I don't have my own, I can't sleep a wink.",
-        "kid": "The one that tells you which mushrooms you can eat!",
-        "rei": "Wherever I am, I can write the next story in my dreams.",
-        "luna": "I'd bring an old friend, so I never forget how to read the stars."
+        "oji": [
+          "With one good tool, you can handle almost anything.",
+          "My phone, so I can call my family. I don't want them to worry.",
+          "I was a Boy Scout. With that one tool, I can even clean a fish."
+        ],
+        "jk": [
+          "No signal? Fine. I can still save memories.",
+          "Umm, I'd be bored, so maybe a book?",
+          "Who cares about signal? I can still take photos."
+        ],
+        "baa": [
+          "At my age, the night is what matters most.",
+          "A knife, so I can cook, I suppose.",
+          "If I don't have my own, I can't sleep a wink."
+        ],
+        "kid": [
+          "If I don't know something, I wanna look it up right away.",
+          "A knife for survival! It's cool!",
+          "The one that tells you which mushrooms you can eat!"
+        ],
+        "rei": [
+          "My real work begins once I close my eyes.",
+          "A writer ought to say a book, I suppose.",
+          "Wherever I am, I can write the next story in my dreams."
+        ],
+        "luna": [
+          "Something that adds more stars with every page.",
+          "No crystal ball? Then my phone and a fortune app.",
+          "I'd bring an old friend, so I never forget how to read the stars."
+        ]
       },
       "reasons": {
         "oji": "I love the outdoors. With one knife, I can survive anything.",
@@ -141,12 +263,36 @@
         "Give it away"
       ],
       "hints": {
-        "oji": "Twenty more years of house payments… I want to be free.",
-        "jk": "My list of countries to visit is already 50 long.",
-        "baa": "My grandkids' happy faces are the best treat there is.",
-        "kid": "I love watching the number in my bank book go up.",
-        "rei": "I'm tired of locked rooms. My next setting should be somewhere I've never seen.",
-        "luna": "Money is like luck. Hold it too tight and it slips away."
+        "oji": [
+          "Every 25th of the month, I let out a big sigh.",
+          "I'd share it with my team. Spread the wealth!",
+          "Twenty more years of house payments… I want to be free."
+        ],
+        "jk": [
+          "I don't have a passport yet, but I've picked the photo.",
+          "I'd save it for my future. Responsible, right?",
+          "My list of countries to visit is already 50 long."
+        ],
+        "baa": [
+          "Money is only worth it when the person spending it smiles.",
+          "I'd save every yen for my old age.",
+          "My grandkids' happy faces are the best treat there is."
+        ],
+        "kid": [
+          "I'm already on my third piggy bank.",
+          "I'd travel the world to see all the bugs!",
+          "I love watching the number in my bank book go up."
+        ],
+        "rei": [
+          "I'm tired of the view from my study window.",
+          "I'd save it. A writer never knows what tomorrow brings.",
+          "I'm tired of locked rooms. My next setting should be somewhere I've never seen."
+        ],
+        "luna": [
+          "Luck goes bad if you hoard it.",
+          "I'd save it to build my fortune-telling palace.",
+          "Money is like luck. Hold it too tight and it slips away."
+        ]
       },
       "reasons": {
         "oji": "My dream is to be debt-free. So first, I pay off the loan.",
@@ -166,12 +312,36 @@
         "Winter"
       ],
       "hints": {
-        "oji": "When the beer gardens open, I can't wait to get off work.",
-        "jk": "There's someone I want to see the Christmas lights with~",
-        "baa": "I love it when the cherry blossoms bloom and the birds start singing.",
-        "kid": "Roasted sweet potatoes, and I get to collect acorns!",
-        "rei": "Long nights and footprints in the snow. Every story needs both.",
-        "luna": "My season is when the moon looks its loveliest all year."
+        "oji": [
+          "I live for that first cold one after a good sweat.",
+          "I look forward to organizing the cherry blossom party every year.",
+          "When the beer gardens open, I can't wait to get off work."
+        ],
+        "jk": [
+          "I kinda love walking with my face buried in a scarf.",
+          "Summer! Beach! Fireworks! You know?",
+          "There's someone I want to see the Christmas lights with~"
+        ],
+        "baa": [
+          "When the trees in the garden turn white and pink.",
+          "Winter, with oranges under the kotatsu, is the best.",
+          "I love it when the cherry blossoms bloom and the birds start singing."
+        ],
+        "kid": [
+          "Stepping on dry leaves and hearing them crunch is fun.",
+          "Summer, duh! That's when summer break is!",
+          "Roasted sweet potatoes, and I get to collect acorns!"
+        ],
+        "rei": [
+          "When your breath turns white, every mystery looks deeper.",
+          "Murders under cherry blossoms. Spring is easy to write.",
+          "Long nights and footprints in the snow. Every story needs both."
+        ],
+        "luna": [
+          "When the sky is clearest and the nights start growing long.",
+          "Winter, when the most constellations are visible.",
+          "My season is when the moon looks its loveliest all year."
+        ]
       },
       "reasons": {
         "oji": "I love beer, so summer, of course.",
@@ -191,12 +361,36 @@
         "I just cheer"
       ],
       "hints": {
-        "oji": "I still have all my old records at my parents' place.",
-        "jk": "If it's going viral in videos, I can probably sing it.",
-        "baa": "I'm on tambourine duty. That's the fun part.",
-        "kid": "Every Sunday morning I practice in front of the TV!",
-        "rei": "Watching people sing tells you all their secrets.",
-        "luna": "Songs that were popular before I became “Luna.”"
+        "oji": [
+          "When I grab the mic, I'm young again.",
+          "I've been practicing the latest songs to keep up with the kids.",
+          "I still have all my old records at my parents' place."
+        ],
+        "jk": [
+          "If nobody knows the song, nobody gets hyped.",
+          "I just listen~ I'll do the tambourine.",
+          "If it's going viral in videos, I can probably sing it."
+        ],
+        "baa": [
+          "Me, I'm happiest keeping my hands busy.",
+          "I could sing the old pop songs all night.",
+          "I'm on tambourine duty. That's the fun part."
+        ],
+        "kid": [
+          "I know every transformation song by heart!",
+          "The newest hits! Then I'll be popular in class!",
+          "Every Sunday morning I practice in front of the TV!"
+        ],
+        "rei": [
+          "I prefer to be the one observing.",
+          "One old ballad. I'm surprisingly good.",
+          "Watching people sing tells you all their secrets."
+        ],
+        "luna": [
+          "I miss the sound of the needle dropping on a record.",
+          "Anime songs? Oh yes, magical girl songs are my specialty.",
+          "Songs that were popular before I became “Luna.”"
+        ]
       },
       "reasons": {
         "oji": "I love the songs from my youth. That's why it's oldies.",
@@ -216,12 +410,36 @@
         "A lizard or snake"
       ],
       "hints": {
-        "oji": "With a walk as an excuse, no one complains when I laze around on weekends.",
-        "jk": "People say I'm moody just like them.",
-        "baa": "It says \"good morning\" to me from its cage.",
-        "kid": "I want to watch one shed its skin!",
-        "rei": "A partner who talks back could help me rehearse dialogue.",
-        "luna": "My best assistant is the one whose eyes glow at night."
+        "oji": [
+          "I need a reason to go walking on my day off.",
+          "Cats are great. So low maintenance.",
+          "With a walk as an excuse, no one complains when I laze around on weekends."
+        ],
+        "jk": [
+          "One that doesn't come when called. That's just right.",
+          "A parakeet! Talking birds are so cute, right?",
+          "People say I'm moody just like them."
+        ],
+        "baa": [
+          "Mornings are happier with someone singing to me.",
+          "A guard dog would make me feel safe.",
+          "It says \"good morning\" to me from its cage."
+        ],
+        "kid": [
+          "Animals with scales are so cool, right?",
+          "A dog! I wanna play frisbee!",
+          "I want to watch one shed its skin!"
+        ],
+        "rei": [
+          "I want a partner who can learn words.",
+          "Every writer has a cat, don't they?",
+          "A partner who talks back could help me rehearse dialogue."
+        ],
+        "luna": [
+          "I want one whose eyes can see in the dark.",
+          "The snake is a symbol of wisdom. Fitting for me.",
+          "My best assistant is the one whose eyes glow at night."
+        ]
       },
       "reasons": {
         "oji": "I love long walks, so a dog to walk with.",
@@ -241,12 +459,36 @@
         "Tidy the house"
       ],
       "hints": {
-        "oji": "A morning without an alarm. The ultimate luxury.",
-        "jk": "Did you know shops are empty on weekdays?",
-        "baa": "I really should do something about that closet…",
-        "kid": "Three more levels and I can beat the boss.",
-        "rei": "A messy room is just like a messy deduction.",
-        "luna": "My lucky direction for the day is never inside the house."
+        "oji": [
+          "All the week's fatigue is sitting on my back.",
+          "I'd take the family out somewhere, I suppose.",
+          "A morning without an alarm. The ultimate luxury."
+        ],
+        "jk": [
+          "Staying still would be such a waste, right?",
+          "Sleep all day, obviously.",
+          "Did you know shops are empty on weekdays?"
+        ],
+        "baa": [
+          "There's a spot that's been bothering me for ages.",
+          "I'd love a trip somewhere far, for once.",
+          "I really should do something about that closet…"
+        ],
+        "kid": [
+          "I wanna continue from my save point already!",
+          "I'll do my homework and clean my room!",
+          "Three more levels and I can beat the boss."
+        ],
+        "rei": [
+          "If I can't see my desk, I can't write.",
+          "I'd go out into town. For research, of course.",
+          "A messy room is just like a messy deduction."
+        ],
+        "luna": [
+          "On a day off, I go wherever the stars are kind.",
+          "I'd sleep all day, bathing in moonlight.",
+          "My lucky direction for the day is never inside the house."
+        ]
       },
       "reasons": {
         "oji": "I love sleep more than anything, so I sleep all day.",
@@ -266,12 +508,36 @@
         "Kelp"
       ],
       "hints": {
-        "oji": "Dark and plain, but the more you chew, the better it gets. Like me.",
-        "jk": "Honestly, I'll eat anything if it has mayo on it.",
-        "baa": "Every June, I pickle them myself.",
-        "kid": "The orange fish one! I like that it has no bones.",
-        "rei": "On all-nighters, something from the sea in a white sauce feeds my brain.",
-        "luna": "A little red, sour charm, one every morning."
+        "oji": [
+          "I like things plain-looking but full of flavor.",
+          "Salmon, the classic, of course.",
+          "Dark and plain, but the more you chew, the better it gets. Like me."
+        ],
+        "jk": [
+          "Do you know which one sells best at convenience stores?",
+          "I go with pickled plum. For my health~",
+          "Honestly, I'll eat anything if it has mayo on it."
+        ],
+        "baa": [
+          "Every June my kitchen smells wonderful.",
+          "Tuna mayo, they call it? I love what young people eat.",
+          "Every June, I pickle them myself."
+        ],
+        "kid": [
+          "The pinkish one!",
+          "Sour plums don't scare me!",
+          "The orange fish one! I like that it has no bones."
+        ],
+        "rei": [
+          "After an all-nighter, I crave something rich.",
+          "Kelp, for a refined taste. Very writerly, no?",
+          "On all-nighters, something from the sea in a white sauce feeds my brain."
+        ],
+        "luna": [
+          "My morning begins with a tiny red sun.",
+          "Kelp, a gift from the sea, brings good luck.",
+          "A little red, sour charm, one every morning."
+        ]
       },
       "reasons": {
         "oji": "I like things that get better the more you chew. So kelp.",
@@ -291,12 +557,36 @@
         "Me again"
       ],
       "hints": {
-        "oji": "Something that gets called cute even if it sleeps all day.",
-        "jk": "I'd buy every single piece of my fave's merch.",
-        "baa": "I'd take the same life. I want to meet the same person again.",
-        "kid": "I want to see my school from up in the sky!",
-        "rei": "I want a form that can slip in anywhere without anyone suspecting.",
-        "luna": "I've already seen the whole future. I want to check my answers."
+        "oji": [
+          "I'd love a life where lazing around all day is fine.",
+          "Me again. I want to meet my family again.",
+          "Something that gets called cute even if it sleeps all day."
+        ],
+        "jk": [
+          "I wanna shop without looking at price tags.",
+          "A bird, so I can fly free~",
+          "I'd buy every single piece of my fave's merch."
+        ],
+        "baa": [
+          "There's nothing at all I'd want to redo.",
+          "Super rich, so I could live in luxury.",
+          "I'd take the same life. I want to meet the same person again."
+        ],
+        "kid": [
+          "I wanna look down on the whole town from up high!",
+          "Super rich, so I can buy every game!",
+          "I want to see my school from up in the sky!"
+        ],
+        "rei": [
+          "I want a body that walks without a sound.",
+          "A bird. From above, every trick is plain to see.",
+          "I want a form that can slip in anywhere without anyone suspecting."
+        ],
+        "luna": [
+          "I want to watch the rest of this life once more.",
+          "A free-spirited cat would suit me.",
+          "I've already seen the whole future. I want to check my answers."
+        ]
       },
       "reasons": {
         "oji": "I love lazy naps, so I'd come back as a cat.",
@@ -316,12 +606,36 @@
         "Streaming videos"
       ],
       "hints": {
-        "oji": "On weekends I talk to the little red ones on my balcony.",
-        "jk": "I'm saving all my part-time pay for the concert.",
-        "baa": "My grandson taught me. Now 300 people have subscribed!",
-        "kid": "50 push-ups a day. I'm gonna be a pro wrestler!",
-        "rei": "Lumps of iron keep piling up in the corner of my study.",
-        "luna": "A thousand guests visit me through my crystal ball every night."
+        "oji": [
+          "Playing in the dirt helps me forget about work.",
+          "My team talked me into streaming videos.",
+          "On weekends I talk to the little red ones on my balcony."
+        ],
+        "jk": [
+          "I'm on my third homemade fan sign.",
+          "Working out to get slim by summer!",
+          "I'm saving all my part-time pay for the concert."
+        ],
+        "baa": [
+          "My grandkids taught me a new hobby.",
+          "I'm growing tomatoes in the garden.",
+          "My grandson taught me. Now 300 people have subscribed!"
+        ],
+        "kid": [
+          "Look, look! My arm got a little harder!",
+          "I'm a big fan of an idol!",
+          "50 push-ups a day. I'm gonna be a pro wrestler!"
+        ],
+        "rei": [
+          "Writing detectives takes stamina too.",
+          "I grow herbs on my balcony.",
+          "Lumps of iron keep piling up in the corner of my study."
+        ],
+        "luna": [
+          "These days I gaze into a camera lens more than my crystal ball.",
+          "I grow herbs in my garden by the phases of the moon.",
+          "A thousand guests visit me through my crystal ball every night."
+        ]
       },
       "reasons": {
         "oji": "I love growing tomatoes, so gardening.",
@@ -332,5 +646,6 @@
         "luna": "I do a live fortune-telling stream every night."
       }
     }
-  ]
+  ],
+  "lie": "Lie (just being polite)"
 }

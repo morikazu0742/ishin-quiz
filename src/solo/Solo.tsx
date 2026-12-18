@@ -2,16 +2,26 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
 import { shuffle } from '../lib/game';
+import { playBgm, setBgmRate, stopBgm } from '../lib/bgm';
 import { NATIVE, showAd } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
+import { Chest, type Prize } from './Chest';
+import { Pixel } from './Pixel';
 import { ScoreRoll } from './ScoreRoll';
-import { ANSWERS, CHARS, CHAR_COLORS, HARD, LOCKED, type CharId, type SoloQuestion } from './chars';
+import { CHEST_CLOSED } from './sprites';
+import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
+import { Zukan } from './Zukan';
+import { ANSWERS, CHARS, CHAR_COLORS, HARD, LIE, LOCKED, type CharId, type SoloQuestion } from './chars';
 
 const BEST_KEY = 'ishinSoloScoreByChar';
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
-const LIMIT_S = 5;
+const LIMIT_S = 10;
+/** ヒントが出る秒。待つほどはっきりしたヒントが出るが、得点は減る */
+const HINT_AT_S = [0, 3, 6];
+/** ヒントが増えるごとに BGM を少しずつ速くして焦らせる */
+const RATE_BY_HINT = [1, 1.12, 1.25];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
@@ -75,13 +85,15 @@ interface Round {
   q: number;
   /** 表示順 → 元の選択肢番号 */
   order: number[];
+  /** ヒントの表示順。はっきりしたヒント（2）はいつも最後で、ウソは1つ目か2つ目に混ざる */
+  hints: number[];
   pick: number | null;
   points: number;
   combo: number;
 }
 
 const newRounds = (): Round[] =>
-  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), pick: null, points: 0, combo: 0 }));
+  shuffle(ANSWERS.map((_, q) => q)).map((q) => ({ q, order: shuffle([0, 1, 2, 3]), hints: [...shuffle([0, 1]), 2], pick: null, points: 0, combo: 0 }));
 
 const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
 
@@ -106,10 +118,23 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const [char, setChar] = useState(loadChar);
   const [asking, setAsking] = useState(false);
   const [ready, setReady] = useState(false);
+  const [prize, setPrize] = useState<Prize | null>(null);
+  const [chestOpen, setChestOpen] = useState(false);
+  const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
+  const [shown, setShown] = useState(1);
   const played = useRef(0);
   const shownAt = useRef(0);
 
   const current = rounds && char && !ready && !done ? rounds[i] : null;
+  const playing = !!current;
+  const selecting = !rounds && !zukan;
+
+  useEffect(() => {
+    if (playing) playBgm('think');
+    else if (selecting) playBgm('title');
+    else stopBgm();
+  }, [playing, selecting]);
+  useEffect(() => () => stopBgm(), []);
   const waiting = current?.pick === null;
 
   const pick = useCallback((k: number) => {
@@ -127,12 +152,15 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   useEffect(() => {
     if (!waiting) return;
     shownAt.current = Date.now();
-    const id = setTimeout(() => pick(TIME_UP), LIMIT_S * 1000);
-    return () => clearTimeout(id);
+    setShown(1);
+    setBgmRate(RATE_BY_HINT[0]);
+    const ids = HINT_AT_S.slice(1).map((s, k) => setTimeout(() => { SE.pass(); setShown(k + 2); setBgmRate(RATE_BY_HINT[k + 1]); }, s * 1000));
+    ids.push(setTimeout(() => pick(TIME_UP), LIMIT_S * 1000));
+    return () => ids.forEach(clearTimeout);
   }, [waiting, pick]);
 
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
-  const begin = () => { SE.start(); setAsking(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
+  const begin = () => { SE.start(); setAsking(false); setPrize(null); setRounds(newRounds()); setI(0); setDone(false); setReady(true); };
   const go = useCallback(() => setReady(false), []);
   const locked = char !== null && LOCKED.includes(char);
   // 1回目は無料。2回目以降と広告キャラは始める前に広告をお願いする
@@ -143,7 +171,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
   const adAsk = asking && <AdAsk lockedChar={locked ? char : undefined} onDone={begin} onCancel={() => setAsking(false)} />;
   const quit = () => { SE.tap(); setRounds(null); };
 
+  if (zukan) {
+    return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => setZukan(null)} />;
+  }
+
   if (!rounds || !char) {
+    const col = loadCollection();
     const charBest = char ? best[char] ?? 0 : 0;
     return (
       <section id="solo">
@@ -165,6 +198,7 @@ export default function Solo({ onExit }: { onExit: () => void }) {
                 <Avatar id={c} size={56} />
                 <b>{name(c)}</b>
                 <small>{t(`chars.${c}.profile`)}</small>
+                <small className="got">{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</small>
                 {(HARD.includes(c) || (ASK_AD && LOCKED.includes(c))) && (
                   <span className="tags">
                     {HARD.includes(c) && <i className="tag hard">{t('hard')}</i>}
@@ -178,6 +212,14 @@ export default function Solo({ onExit }: { onExit: () => void }) {
             {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
           </button>
           {charBest > 0 && <p className="wait">{t('best', { n: charBest })}</p>}
+          <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
+            <Pixel sprite={CHEST_CLOSED} size={36} />
+            <span>
+              {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
+              <i style={{ width: `${(owned(col) / TREASURES.length) * 100}%` }} />
+            </span>
+            <b aria-hidden="true">›</b>
+          </button>
         </div>
         {adAsk}
       </section>
@@ -198,6 +240,12 @@ export default function Solo({ onExit }: { onExit: () => void }) {
         <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
         <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
         <p className="msg">{t(`msg${hits >= 9 ? 9 : hits >= 7 ? 7 : hits >= 4 ? 4 : 0}`, { name: name(char) })}</p>
+        {prize && !chestOpen && (
+          <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
+            <Pixel sprite={CHEST_CLOSED} size={40} />
+            {t('chestBtn')}
+          </button>
+        )}
         <div className="reveal">
           <Chibi id={char} label={name(char)} mood={hits >= 7 ? 'hit' : 'idle'} />
           <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${hits >= 7 ? 'hit' : 'miss'}`)}</p>
@@ -215,6 +263,13 @@ export default function Solo({ onExit }: { onExit: () => void }) {
           })}
         </ul>
         <button className="go" onClick={quit}>{t('again')}</button>
+        {prize && chestOpen && (
+          <Chest
+            prize={prize}
+            onClose={() => setPrize(null)}
+            onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); }}
+          />
+        )}
       </section>
     );
   }
@@ -227,10 +282,15 @@ export default function Solo({ onExit }: { onExit: () => void }) {
 
   const next = () => {
     SE.tap();
-    if (i + 1 < rounds.length) { setI(i + 1); return; }
+    if (i + 1 < rounds.length) { setShown(1); setI(i + 1); return; }
     setDone(true);
     window.scrollTo(0, 0);
     played.current++;
+    const col = loadCollection();
+    const treasure = rollTreasure(col, char, hits, rounds.length);
+    const { isNew, shards } = addTreasure(col, treasure);
+    setPrize({ treasure, isNew, shards, perfect: hits === rounds.length });
+    setChestOpen(false);
     if (score > (best[char] ?? 0)) {
       const b = { ...best, [char]: score };
       localStorage.setItem(BEST_KEY, JSON.stringify(b));
@@ -253,24 +313,30 @@ export default function Solo({ onExit }: { onExit: () => void }) {
       </div>
       <div className="timer">
         <div className="track">
+          {HINT_AT_S.slice(1).map((s) => <b key={s} className="tick" style={{ left: `${(s / LIMIT_S) * 100}%` }} />)}
           <i key={i} style={{ animationDuration: `${LIMIT_S}s`, animationPlayState: answered ? 'paused' : 'running', background: CHAR_COLORS[char] }} />
         </div>
         <b>{t('score', { n: score })}</b>
       </div>
       <div className="card">
         <div className="speaker">
-          <Avatar id={char} label={name(char)} />
+          <Avatar id={char} label={name(char)} size={52} />
           <div>
             <b>{name(char)}</b>
             <small>{t(`chars.${char}.profile`)}</small>
           </div>
         </div>
-        <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }} key={`${i}-${answered}`}>
-          {answered ? t(`chars.${char}.${ok ? 'hit' : 'miss'}`) : qd.hints[char]}
-        </p>
+        <div className="hints" key={`hints-${i}`}>
+          {r.hints.map((h, k) => (
+            <p key={h} className={`bubble${k ? ' more' : ''}${!answered && k >= shown ? ' wait' : ''}${answered && h === LIE ? ' lie' : ''}`} style={{ borderColor: CHAR_COLORS[char] }}>
+              {qd.hints[char][h]}
+              {answered && h === LIE && <span className="stamp">{t('lie')}</span>}
+            </p>
+          ))}
+        </div>
         <p className="hint">{t('ask', { name: name(char) })}</p>
         <h2 className="q">{qd.q}</h2>
-        <div className="opts" key={i}>
+        <div className="opts" key={`opts-${i}`}>
           {r.order.map((k) => (
             <button
               key={k}

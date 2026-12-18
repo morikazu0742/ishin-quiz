@@ -31,6 +31,10 @@ export const ANSWERS: Record<CharId, number>[] = [
 export interface SoloQuestion {
   q: string;
   o: string[];
-  hints: Record<CharId, string>;
+  /** [ぼんやりした本当のヒント, タテマエ（ウソ）, はっきりした本当のヒント] */
+  hints: Record<CharId, [string, string, string]>;
   reasons: Record<CharId, string>;
 }
+
+/** hints の中でウソ（タテマエ）が入っている位置 */
+export const LIE = 1;

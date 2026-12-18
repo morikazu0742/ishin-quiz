@@ -7,7 +7,9 @@ export const setMuted = (m: boolean) => {
   muted = m;
 };
 
-function ac(): AudioContext | null {
+export const isMuted = () => muted;
+
+export function ac(): AudioContext | null {
   if (!ctx) {
     try {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
