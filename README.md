@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="resources/playstore-icon-512.png" width="112" alt="以心伝心クイズのアイコン">
+<img src="resources/playstore-icon-512.png" width="112" alt="聞き屋ヨミのホンネ相談のアイコン">
 
-# 以心伝心クイズ
+# 聞き屋ヨミのホンネ相談
 
 **相手の答え、ちゃんと分かってる？**<br>
 1台のスマホを回して遊ぶ、ふたりのための答え合わせゲーム。

@@ -177,6 +177,7 @@ def build():
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
     room = Image.open(root / 'resources/bg/room.png')
     room.save(OUT / 'room.png')
+    Image.open(root / 'resources/bg/room-empty.png').save(OUT / 'room-empty.png')
     room_front(room).save(OUT / 'room-front.png')
     print('ok')
 

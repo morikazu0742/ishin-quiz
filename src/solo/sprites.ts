@@ -12,42 +12,6 @@ export const PAL: Readonly<Record<string, string>> = {
   e: '#2e7d4a', V: '#7b55c7', v: '#c3a8f0',
 };
 
-export const CHEST_CLOSED: Sprite = {
-  rows: [
-    '..KKKKKKKKKKKK..',
-    '.KBBBBBBBBBBBBK.',
-    'KBBBBBBBBBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBYYBBBBBBK',
-    'KKKKKKYKKYKKKKKK',
-    'KBBBBBYyyYBBBBBK',
-    'KBBBBBBYYBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBBBBBBBBBK',
-    'KbbbbbbbbbbbbbbK',
-    'KKKKKKKKKKKKKKKK',
-  ],
-};
-
-export const CHEST_OPEN: Sprite = {
-  rows: [
-    '.KKKKKKKKKKKKKK.',
-    'KBBBBBBBBBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KbbbbbbbbbbbbbbK',
-    'KKKKKKKKKKKKKKKK',
-    'KLLLLLLLLLLLLLLK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBYYBBBBBBK',
-    'KBBBBBYyyYBBBBBK',
-    'KBBBBBBYYBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBBBBBBBBBK',
-    'KbbbbbbbbbbbbbbK',
-    'KKKKKKKKKKKKKKKK',
-  ],
-};
-
 /** お宝。キャラごとに ★5・★★2・★★★1 の順で並べる */
 export const ITEM_SPRITES: Record<string, Sprite> = {
   golf: {

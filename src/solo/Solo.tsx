@@ -9,12 +9,13 @@ import { Avatar, Chibi } from './Avatar';
 import { Bag } from './Bag';
 import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, loadBag, pickGift, saveBag, watchAd, type Boost } from './bag';
 import { Chest, type Prize } from './Chest';
-import { Pixel } from './Pixel';
 import { Records, loadBest, saveBest } from './Records';
-import { ScoreRoll } from './ScoreRoll';
+import { Receipt } from './Receipt';
+import counterImg from '../assets/counter.png';
+import roomEmpty from '../assets/room-empty.png';
 import { Story } from './Story';
 import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
-import { CHEST_CLOSED } from './sprites';
+import { Gift } from './Gift';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
 import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
@@ -31,6 +32,7 @@ const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 /** タテマエ（ウソのヒント）を答える前に見抜いたときのボーナス */
 const SPOT_BONUS = 50;
+const NO_PARTS = [0, 0, 0];
 // 広告はアプリだけ（Web は広告なしの方針）。開発中はブラウザでも流れを確かめられるようにする
 const ASK_AD = NATIVE || import.meta.env.DEV;
 /** 初めての人が最初に遊ぶキャラ。ヒントが素直で、ウソとの違いが分かりやすい */
@@ -96,6 +98,8 @@ interface Round {
   /** ハンコを押したヒント（hints の値）。1問に1回だけ押せる */
   spot: number | null;
   points: number;
+  /** points の内訳 [基本料, 早さボーナス, 連続正解ボーナス] */
+  parts: number[];
   bonus: number;
   combo: number;
 }
@@ -116,13 +120,16 @@ const newRounds = (tutorial = false): Round[] =>
     pick: null,
     spot: null,
     points: 0,
+    parts: NO_PARTS,
     bonus: 0,
     combo: 0,
   }));
 
-const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, spot: null, points: 0, bonus: 0, combo: 0 }));
+const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, spot: null, points: 0, parts: NO_PARTS, bonus: 0, combo: 0 }));
 
-const pointsFor = (left: number, combo: number) => 100 + left * 20 + (combo - 1) * 50;
+const sum = (xs: number[]) => xs.reduce((a, v) => a + v, 0);
+
+const partsFor = (left: number, combo: number, mult: number) => [100, left * 20, (combo - 1) * 50].map((v) => Math.round(v * mult));
 
 const NO_BOOST: Record<Boost, boolean> = { time: false, score: false };
 
@@ -152,6 +159,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [rounds, setRounds] = useState<Round[] | null>(() => (startDaily ? dailyGame() : tutorial ? newRounds(true).slice(0, PRACTICE_N) : null));
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
+  const [billed, setBilled] = useState(false);
   const [best, setBest] = useState(loadBest);
   const [char, setChar] = useState(() => (startDaily ? dailyChar() : tutorial ? TUTORIAL_CHAR : loadChar()));
   const [group, setGroup] = useState<GroupId>(() => (char ? groupOf(char) : GROUPS[0].id));
@@ -161,6 +169,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [practice, setPractice] = useState(tutorial && !startDaily);
   const [prize, setPrize] = useState<Prize | null>(null);
   const [chestOpen, setChestOpen] = useState(false);
+  const [yomiSays, setYomiSays] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
   const [shown, setShown] = useState(1);
   const [bag, setBag] = useState(loadBag);
@@ -197,7 +206,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       const hit = k === item(rs[i], char).answer;
       (hit ? SE.ok : SE.ng)();
       const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
-      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, points: hit ? Math.round(pointsFor(left, combo) * mult) : 0 } : x));
+      const parts = hit ? partsFor(left, combo, mult) : NO_PARTS;
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, parts, points: parts.reduce((a, v) => a + v, 0) } : x));
     });
   }, [char, i, limit, boost.score]);
 
@@ -365,7 +375,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             </button>
           )}
           <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
-            <Pixel sprite={CHEST_CLOSED} size={36} />
+            <Gift scale={0.5} />
             <span>
               {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
               <i style={{ width: `${(owned(col) / TREASURES.length) * 100}%` }} />
@@ -413,31 +423,50 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   if (done) {
     const total = rounds.length;
     const rate = hits / total;
+    const truthOpen = episode && hits >= TRUTH_HITS;
+    const askTruth = () => {
+      if (!episode) return;
+      SE.tap();
+      if (truthOpen) setStory('truth');
+      else setYomiSays(true);
+    };
     return (
-      <section id="res">
-        <p className="lbl">{t('resultLabel')}</p>
-        <ScoreRoll value={score} unit={t('unit')} onDone={() => SE.fan((hits / total) * 100)} />
-        <p className="sum">{t('summary', { n: hits, total, combo: Math.max(...rounds.map((r) => r.combo)) })}</p>
-        <p className="sum spots">{t('spotSummary', { n: spotted, total })}</p>
-        <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
-        {episode && (hits >= TRUTH_HITS ? (
-          <button className="go truthbtn" onClick={() => { SE.tap(); setStory('truth'); }}>{t('story.truthBtn')}</button>
-        ) : (
-          <div className="notyet">
-            <Chibi id="yomi" label={t('story.yomi')} mood="miss" />
-            <p className="bubble side">{t('story.notYet', { n: TRUTH_HITS })}</p>
-          </div>
-        ))}
-        {prize && !chestOpen && (
-          <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
-            <Pixel sprite={CHEST_CLOSED} size={40} />
-            {t('chestBtn')}
-          </button>
-        )}
-        <div className="reveal">
-          <Chibi id={char} label={name(char)} mood={rate >= 0.7 ? 'hit' : 'idle'} />
-          <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${rate >= 0.7 ? 'hit' : 'miss'}`)}</p>
+      <section id="res" className={billed ? undefined : 'billing'}>
+        <div className={`billwrap${truthOpen ? ' can' : ''}`} onClick={episode ? askTruth : undefined}>
+          <Receipt
+            rows={[
+              [t('bill.base', { n: hits }), sum(rounds.map((r) => r.parts[0]))],
+              [t('bill.speed'), sum(rounds.map((r) => r.parts[1]))],
+              [t('bill.streak'), sum(rounds.map((r) => r.parts[2]))],
+              [t('bill.spot', { n: spotted }), sum(rounds.map((r) => r.bonus))],
+            ]}
+            total={score}
+            boosted={boost.score}
+            rank={practice ? null : rate >= 0.9 ? 9 : rate >= 0.5 ? 5 : 0}
+            onDone={() => { setBilled(true); SE.fan((hits / total) * 100); }}
+          />
         </div>
+        <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
+        <div className={`desk${billed ? ' in' : ''}`}>
+          <img className="room" src={roomEmpty} alt="" />
+          <button type="button" className={`host${truthOpen ? ' can' : ''}`} onClick={askTruth} disabled={!episode} aria-label={t('story.yomi')}>
+            <Chibi id="yomi" mood={yomiSays ? 'miss' : 'idle'} />
+          </button>
+          {yomiSays && <p className="bubble say">{t('story.notYet', { n: TRUTH_HITS })}</p>}
+          <div className="guest"><Chibi id={char} label={name(char)} mood={rate >= 0.7 ? 'hit' : 'idle'} /></div>
+          {!yomiSays && <p className="bubble guestsay" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${rate >= 0.7 ? 'hit' : 'miss'}`)}</p>}
+          <div className="counter">
+            <img className="desk-img" src={counterImg} alt="" />
+            {prize && !chestOpen && (
+              <button type="button" className="parcel" onClick={() => { SE.flip(); setChestOpen(true); }} aria-label={t('chestBtn')}>
+                <i className="shade" />
+                <Gift char={prize.treasure.char} scale={0.9} />
+              </button>
+            )}
+          </div>
+        </div>
+        {prize && !chestOpen && <p className="deskhint">☝ {t('chestTap')}</p>}
+        {truthOpen && <p className="deskhint">{t('story.tapTruth')}</p>}
         <ul className="log">
           {rounds.map((r, k) => {
             const qd = item(r, char);
@@ -454,6 +483,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         {prize && chestOpen && (
           <Chest
             prize={prize}
+            start="open"
             onClose={() => setPrize(null)}
             onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); }}
           />
@@ -472,6 +502,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     SE.tap();
     if (i + 1 < rounds.length) { setShown(1); setI(i + 1); return; }
     setDone(true);
+    setBilled(false);
+    setYomiSays(false);
     window.scrollTo(0, 0);
     if (daily) saveDaily(score, hits, rounds.length);
     const col = loadCollection();

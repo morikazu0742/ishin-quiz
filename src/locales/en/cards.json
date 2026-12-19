@@ -20,8 +20,8 @@
     "busy": "Making image…",
     "failed": "Couldn't share. Please try again.",
     "rate": "In sync",
-    "footer": "Play In Sync Quiz on your phone",
-    "text": "We got {{pct}}% in sync on In Sync Quiz and pulled the \"{{card}}\" card! #InSyncQuiz {{url}}"
+    "footer": "Play Yomi the Listener on your phone",
+    "text": "We got {{pct}}% in sync on Yomi the Listener and pulled the \"{{card}}\" card! #YomiTheListener {{url}}"
   },
   "cards": {
     "arrows": ["Opposite Arrows", "Different directions. That's why talking is fun."],
