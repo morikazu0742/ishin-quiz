@@ -515,11 +515,15 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .fig.y.out{left:60.5%;opacity:0}
 .shop .fig.g{left:76%;animation:walkIn 1.1s steps(6) both}
 .shop .sprite{width:100%;aspect-ratio:64/124;background:var(--sheet) var(--x) 0/calc(var(--n) * 100%) 100% no-repeat;image-rendering:pixelated}
-/* yomi-door.png は幅96のコマ。待機は缶コーヒーの立ち位置に頭をそろえる。扉のコマは扉の右端（丁番）を入口の右の柱に、扉の下端を入口の床に合わせる */
+/* yomi-door.png / yomi-reach.png は幅96のコマ。待機は缶コーヒーの立ち位置に頭をそろえ、手を伸ばすコマは足元を入口の床にそろえる */
 .shop .fig.wait,.shop .fig.door{width:37.5%}
 .shop .fig.wait .sprite,.shop .fig.door .sprite{aspect-ratio:96/124}
 .shop .fig.wait{left:34.4%}
-.shop .fig.door{left:55.4%;top:54.4%;animation:fadeIn .25s both}
+.shop .fig.door{left:37.9%;top:54.4%;animation:fadeIn .25s both}
+/* 店の扉は左の柱の蝶番を軸に、取っ手側が手前（ヨミの側）へ開く。視点を右下に置き、下端が床から浮かないようにする */
+.shop .doorframe{position:absolute;left:65.2%;top:62%;width:16.4%;height:27.5%;perspective:78cqw;perspective-origin:500% 100%}
+.shop .leaf{display:block;width:100%;height:100%;image-rendering:pixelated;transform-origin:0 50%;animation:doorOpen .5s ease-out .1s both}
+@keyframes doorOpen{from{transform:rotateY(0)}to{transform:rotateY(-85deg)}}
 .shop .doorway{position:absolute;left:65.4%;top:62.1%;width:15.9%;height:27.1%;background:linear-gradient(#ffe7a8,#f3b45a 70%,#d98a3a);box-shadow:0 0 24px 10px rgb(255 190 90 / .55);animation:fadeIn .25s both}
 .shop .say.come{left:46%;top:47%;animation-delay:.05s}
 .shop::after{content:"";position:absolute;inset:0;background:#120c08;opacity:0;pointer-events:none;transition:opacity .4s}

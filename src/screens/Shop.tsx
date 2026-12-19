@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
+import reach from '../assets/yomi-reach.png';
+import shopDoor from '../assets/shop-door.png';
 import ledger from '../assets/prop-ledger.png';
 import letter from '../assets/prop-letter.png';
 import signboard from '../assets/prop-sign.png';
@@ -27,8 +29,9 @@ const SEEN = 'ishinOpeningSeen';
 /** yomi-door.png のコマ */
 const DRINK = 0;
 const HOLD = 1;
-const DOOR_SMILE = 2;
-const DOOR = 3;
+/** yomi-reach.png のコマ（扉を除いた、取っ手に手を伸ばすヨミ） */
+const REACH_SMILE = 0;
+const REACH = 1;
 /** 店に入るときの流れ（ms）: 扉を開ける → 笑って招く → 暗転して店内へ */
 const ENTER_SMILE = 450;
 const ENTER_FADE = 1500;
@@ -149,7 +152,8 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
       {entering ? (
         <>
           <i className="doorway" />
-          <div className="fig door"><span className="sprite" style={sheet(door, enter ? DOOR_SMILE : DOOR, 4)} /></div>
+          <div className="doorframe"><img className="leaf" src={shopDoor} alt="" /></div>
+          <div className="fig door"><span className="sprite" style={sheet(reach, enter ? REACH_SMILE : REACH, 2)} /></div>
           {enter > 0 && <p className="say come">{t('mode.come')}</p>}
         </>
       ) : (

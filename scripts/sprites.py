@@ -180,6 +180,7 @@ def prop(name):
 
 
 DOOR_W = 96
+SHOP_DOOR = (167, 212, 209, 306)  # shop.png の扉板（蝶番が左、取っ手が右）
 HEAD_X = 40
 
 
@@ -203,6 +204,32 @@ def door_sheet(img):
     return out
 
 
+def reach(sheet_img):
+    """扉を開けるコマ（3・4番目）から扉を消し、手を伸ばしたヨミだけにする。扉は店の背景の扉を CSS で開く"""
+    a = np.asarray(sheet_img).astype(int)
+    out = Image.new('RGBA', (DOOR_W * 2, H))
+    Y, X = np.mgrid[:H, :DOOR_W]
+    for n, k in enumerate((2, 3)):
+        c = a[:, k * DOOR_W:(k + 1) * DOOR_W].copy()
+        al = c[..., 3] > 0
+        r, g, b = c[..., 0], c[..., 1], c[..., 2]
+        mx = np.maximum(np.maximum(r, g), b)
+        green = (g >= r) & al & (mx < 140)
+        skin = (r > 150) & (g > 95) & (b > 70) & al & (r - g < 90)
+        dark = (mx < 45) & al
+        hand = (Y >= 63) & (Y <= 86)
+        body = X < 41
+        skin2 = skin & (body | hand | ((Y < 48) & (X < 44)))
+        m = green | skin2
+        near = m.copy()
+        near[1:] |= m[:-1]; near[:-1] |= m[1:]; near[:, 1:] |= m[:, :-1]; near[:, :-1] |= m[:, 1:]
+        hair = dark & (Y < 48) & (X < 47)
+        keep = al & (body | green | skin2 | hair | (dark & near & (body | hand | green)))
+        c[~keep] = 0
+        out.alpha_composite(Image.fromarray(c.astype(np.uint8)), (n * DOOR_W, 0))
+    return out
+
+
 def build():
     rows = [frames(c) for c in CHARS]
     sheet(rows).save(OUT / 'chars.png')
@@ -212,7 +239,11 @@ def build():
     faces.save(OUT / 'faces.png')
     sheet([frames('yomi')]).save(OUT / 'yomi.png')
     sheet([figures(Image.open(SRC / 'yomi-coffee.png').convert('RGBA'))]).save(OUT / 'yomi-coffee.png')
-    door_sheet(Image.open(SRC / 'yomi-door.png').convert('RGBA')).save(OUT / 'yomi-door.png')
+    door = door_sheet(Image.open(SRC / 'yomi-door.png').convert('RGBA'))
+    door.save(OUT / 'yomi-door.png')
+    reach(door).save(OUT / 'yomi-reach.png')
+    # 店の扉（閉じた1枚）。開く演出で背景の上に重ねて回す
+    Image.open(root / 'resources/bg/shop.png').crop(SHOP_DOOR).save(OUT / 'shop-door.png')
     sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
     sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
