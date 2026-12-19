@@ -1,8 +1,8 @@
 """主人公ヨミ（4頭身）のスプライトシートを作る
-  python3 scripts/yomi-sprite.py --from resources/yomi/design.png  # デザイン画（4ポーズ）→ resources/yomi/poses.png
+  python3 scripts/yomi-sprite.py --from resources/yomi/design.png  # デザイン画（5ポーズ）→ resources/yomi/poses.png
   python3 scripts/yomi-sprite.py                                    # poses.png → src/assets/yomi.png
 コマの並びは chars.png と同じ（待機6/よろこび4/がっかり4/手をふる4/掲げる1）。
-ポーズは デザインの 1=待機（ポケットに手）, 2=よろこび（あごに手）, 3=がっかり（腕組み）, 4=手をふる（札を見せる）。"""
+ポーズは デザインの 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる。"""
 import sys
 from pathlib import Path
 
@@ -14,27 +14,52 @@ POSES = root / 'resources/yomi/poses.png'
 W, H = 48, 80
 
 
+def figures(solid, step=8):
+    """隣のポーズと列が重なっても分けられるよう、つながった塊ごとに1人として切り出す"""
+    h, w = solid.shape
+    low = solid[: h - h % step, : w - w % step].reshape(h // step, step, w // step, step).any((1, 3))
+    label = np.zeros(low.shape, int)
+    n = 0
+    for sy, sx in zip(*np.nonzero(low)):
+        if label[sy, sx]:
+            continue
+        n += 1
+        stack = [(sy, sx)]
+        label[sy, sx] = n
+        while stack:
+            y, x = stack.pop()
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < low.shape[0] and 0 <= nx < low.shape[1] and low[ny, nx] and not label[ny, nx]:
+                    label[ny, nx] = n
+                    stack.append((ny, nx))
+    sizes = np.bincount(label.ravel())[1:]
+    keep = [i + 1 for i in np.nonzero(sizes > sizes.max() * .2)[0]]
+    keep.sort(key=lambda i: np.nonzero(label == i)[1].min())
+    # 髪先などの離れた小さな塊は、いちばん近い人に付ける
+    centers = [np.nonzero(label == i)[1].mean() for i in keep]
+    for i in range(1, n + 1):
+        if i not in keep:
+            label[label == i] = keep[int(np.argmin([abs(np.nonzero(label == i)[1].mean() - c) for c in centers]))]
+    full = np.zeros((h, w), int)
+    full[: label.shape[0] * step, : label.shape[1] * step] = label.repeat(step, 0).repeat(step, 1)
+    return [solid & (full == i) for i in keep]
+
+
 def extract(src):
-    """デザイン画（透過PNG、4人横並び）から1人ずつ切り出し、相談者と並ぶ大きさ（高さ80マス）に縮める"""
+    """デザイン画（透過PNG、5ポーズ横並び）から1人ずつ切り出し、相談者と並ぶ大きさ（高さ80マス）に縮める"""
     im = Image.open(src).convert('RGBA')
     a = np.asarray(im)
     solid = a[..., 3] > 128
-    body = solid[: int(im.height * .9)]
-    cols = body.any(0)
-    segs, start = [], None
-    for x, v in enumerate(list(cols) + [False]):
-        if v and start is None:
-            start = x
-        elif not v and start is not None:
-            if x - start > im.width // 20:
-                segs.append((start, x))
-            start = None
-    rows = np.where(body.any(1))[0]
+    solid[int(im.height * .9):] = False
+    figs = figures(solid)
+    rows = np.where(solid.any(1))[0]
     y0, y1 = rows.min(), rows.max() + 1
     k = H / (y1 - y0)
-    out = Image.new('RGBA', (W * len(segs), H))
-    for n, (x0, x1) in enumerate(segs):
-        crop = np.asarray(im.crop((x0, y0, x1, y1))).astype(float)
+    out = Image.new('RGBA', (W * len(figs), H))
+    for n, mask in enumerate(figs):
+        cols = np.where(mask.any(0))[0]
+        x0, x1 = cols.min(), cols.max() + 1
+        crop = np.where(mask[..., None], a, 0)[y0:y1, x0:x1].astype(float)
         crop[..., :3] *= crop[..., 3:4] / 255
         small = np.asarray(Image.fromarray(crop.astype(np.uint8), 'RGBA').resize((round((x1 - x0) * k), H), Image.BOX)).astype(float)
         alpha = small[..., 3:4]
@@ -84,12 +109,11 @@ def gloom(img, off):
 
 def sheet():
     src = Image.open(POSES).convert('RGBA')
-    pose = [src.crop((n * W, 0, (n + 1) * W, H)) for n in range(4)]
-    idle, joy, sad, wave = pose
+    idle, blink, joy, sad, wave = [src.crop((n * W, 0, (n + 1) * W, H)) for n in range(5)]
     # 息をするように上半身だけ1マス沈む
     breath = shift(idle, 1, (0, 62))
     frames = [
-        idle, idle, breath, breath, breath, idle,
+        idle, breath, breath, blink, idle, idle,
         joy, sparkle(shift(joy, -1), 0), sparkle(shift(joy, -1), 1), sparkle(joy, 0),
         gloom(sad, 0), gloom(shift(sad, 1, (0, 62)), 1), gloom(shift(sad, 1, (0, 62)), 2), gloom(sad, 1),
         wave, shift(wave, -1), wave, shift(wave, -1),
