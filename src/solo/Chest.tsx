@@ -1,18 +1,16 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { playBgm } from '../lib/bgm';
 import { SE } from '../lib/sound';
 import room from '../assets/room.png';
 import { Chibi } from './Avatar';
-import { Pixel } from './Pixel';
 import { Gift } from './Gift';
+import { Pixel } from './Pixel';
 import { ITEM_SPRITES } from './sprites';
 import type { Treasure } from './treasure';
 
-const OPENING_MS = 1100;
-const REVEAL_MS = 900;
-const STAR_STEP_MS = 260;
-const SPARKS = 10;
+const BOW_MS = 1700;
+const LOG_MS = 1300;
+const STAMP_MS = 700;
 
 export interface Prize {
   treasure: Treasure;
@@ -21,68 +19,68 @@ export interface Prize {
   perfect: boolean;
 }
 
+type Phase = 'place' | 'bow' | 'open' | 'log';
+
+// 相談者がカウンターに包みを置く → ヨミが会釈して受け取る → タップで包みが開く → 相談記録に書き留めてハンコ
 export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () => void; onZukan: () => void }) {
   const { t } = useTranslation('solo');
-  const [phase, setPhase] = useState<'shut' | 'opening' | 'open'>('shut');
-  const open = phase === 'open';
+  const [phase, setPhase] = useState<Phase>('place');
+  const [stamped, setStamped] = useState(false);
   const { treasure, isNew, shards, perfect } = prize;
-  const r = treasure.rarity;
+  const opened = phase === 'open' || phase === 'log';
 
   useEffect(() => {
-    if (phase === 'opening') {
-      playBgm('suspense');
-      const id = setTimeout(() => setPhase('open'), OPENING_MS);
+    if (phase === 'place') {
+      const id = setTimeout(() => setPhase('bow'), BOW_MS);
       return () => clearTimeout(id);
     }
-    if (phase !== 'open') return;
-    SE.don();
-    const ids = [setTimeout(() => playBgm(r === 3 ? 'fanfareBig' : 'fanfare'), REVEAL_MS)];
-    for (let k = 0; k < r; k++) ids.push(setTimeout(SE.tick, REVEAL_MS + 300 + k * STAR_STEP_MS));
-    return () => ids.forEach(clearTimeout);
-  }, [phase, r]);
+    if (phase === 'open') {
+      const id = setTimeout(() => setPhase('log'), LOG_MS);
+      return () => clearTimeout(id);
+    }
+    if (phase === 'log') {
+      const id = setTimeout(() => { SE.don(); setStamped(true); }, STAMP_MS);
+      return () => clearTimeout(id);
+    }
+  }, [phase]);
 
-  const tapOpen = () => { if (phase === 'shut') setPhase('opening'); };
+  const tap = () => {
+    if (phase === 'place' || phase === 'bow') { SE.flip(); setPhase('open'); }
+  };
 
-  // 相談者が包みを置いていく → タップでヨミが受け取って頭上に掲げる（タメ）→ 包みがほどけて中身が出る
   return (
-    <div className={`chest r${r} ${phase}`} role="dialog" aria-modal="true" aria-label={t('chestBtn')} onClick={tapOpen}>
+    <div className={`chest ${phase}`} role="dialog" aria-modal="true" aria-label={t('chestBtn')} onClick={tap}>
       <img className="room" src={room} alt="" />
-      {open && <div className="flash" />}
-      {perfect && <p className="perfect">{t('chestPerfect')}</p>}
       <div className="stage">
-        {open && <div className="rays" />}
-        {phase === 'shut' ? (
-          <>
-            <div className="guest"><Chibi id={treasure.char} mood="wave" /></div>
-            <Gift char={treasure.char} scale={1.6} className="box" />
-          </>
-        ) : (
-          <div className="hero-get">
-            <div className="prize">
-              {open && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={96} box={16} label={t(`items.${treasure.id}`)} className="item" />}
-              <Gift char={treasure.char} open={open} scale={1.3} className="wrap" />
-              {open && Array.from({ length: SPARKS }, (_, k) => (
-                <i key={k} className="spark" style={{ '--a': `${(360 / SPARKS) * k}deg`, animationDelay: `${1 + (k % 5) * 0.18}s` } as CSSProperties}>✦</i>
-              ))}
-            </div>
-            <Chibi id="yomi" mood="hold" />
-          </div>
-        )}
+        <div className="host"><Chibi id="yomi" mood="idle" /></div>
+        {!opened && <div className="guest"><Chibi id={treasure.char} mood="wave" /></div>}
+        <div className="counter">
+          {opened && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={72} box={16} label={t(`items.${treasure.id}`)} className="item" />}
+          <Gift char={treasure.char} open={opened} scale={1.3} className="wrap" />
+        </div>
       </div>
-      {open ? (
-        <div className="info">
-          <p className="stars">
-            {Array.from({ length: r }, (_, k) => <span key={k} style={{ animationDelay: `${(REVEAL_MS + 300 + k * STAR_STEP_MS) / 1000}s` }}>★</span>)}
-          </p>
-          <h3>{t(`items.${treasure.id}`)}</h3>
+      {phase === 'log' ? (
+        <div className="after">
+        <div className="ledger">
+          <h2>{t('zukan')}</h2>
+          {perfect && <p className="perfect">{t('chestPerfect')}</p>}
+          <dl>
+            <dt>{t(`chars.${treasure.char}.name`)}</dt>
+            <dd>
+              <b>{t(`items.${treasure.id}`)}</b>
+              <small className="stars" aria-label={`★${treasure.rarity}`}>{'★'.repeat(treasure.rarity)}</small>
+            </dd>
+          </dl>
           <p className={isNew ? 'new' : 'dup'}>{isNew ? t('new') : t('dup', { n: shards })}</p>
+          {stamped && <b className="stamp logged">{t('logged')}</b>}
+        </div>
           <button className="go" onClick={() => { SE.tap(); onZukan(); }}>{t('toZukan')}</button>
           <button className="sub2" onClick={() => { SE.tap(); onClose(); }}>{t('close')}</button>
         </div>
       ) : (
         <div className="tap">
-          {phase === 'shut' && <p>{t('chestLeft', { name: t(`chars.${treasure.char}.name`) })}</p>}
-          <p className="blink">{phase === 'shut' ? t('chestTap') : '…'}</p>
+          <p>{opened ? t(`items.${treasure.id}`) : t('chestLeft', { name: t(`chars.${treasure.char}.name`) })}</p>
+          {!opened && <p className="hint">{t('chestTap')}</p>}
         </div>
       )}
     </div>
