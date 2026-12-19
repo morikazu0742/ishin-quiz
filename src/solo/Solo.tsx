@@ -218,7 +218,9 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setRounds((rs) => {
       if (!rs || rs[i].pick !== null || rs[i].spot !== null) return rs;
       const caught = h === LIE;
-      (caught ? SE.ok : SE.ng)();
+      SE.stamp();
+      if (caught) SE.gulp();
+      else SE.ng();
       return rs.map((x, n) => (n === i ? { ...x, spot: h, bonus: caught ? Math.round(SPOT_BONUS * mult) : 0 } : x));
     });
   };
@@ -542,12 +544,14 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         <p className="boosts">{BOOSTS.filter((b) => boost[b]).map((b) => <span key={b}>{t(`bag.${b}On`)}</span>)}</p>
       )}
       <div className="card">
-        <div className="speaker">
+        <div className={`speaker${r.spot === LIE ? ' flustered' : ''}`} key={`speaker-${i}`}>
           <Avatar id={char} label={name(char)} size={52} />
+          {r.spot === LIE && <i className="sweat" aria-hidden="true" />}
           <div>
             <b>{name(char)}</b>
             <small>{t(`chars.${char}.profile`)}</small>
           </div>
+          {r.spot === LIE && <span className="gulp">{t('gulp')}</span>}
         </div>
         {coaching && <p className={`coach${answered ? ' after' : ''}`}>{t(answered ? 'coachAfter' : 'coach')}</p>}
         <div className="hints" key={`hints-${i}`}>

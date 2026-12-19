@@ -63,6 +63,15 @@ export const SE = {
     tone(160, 0, 0.25, 'sine', 0.35, 60);
     tone(90, 0, 0.18, 'triangle', 0.25);
   },
+  stamp: () => {
+    tone(150, 0.16, 0.22, 'sine', 0.4, 50);
+    tone(70, 0.16, 0.16, 'triangle', 0.3);
+    for (let k = 0; k < 4; k++) tone(2400 + Math.random() * 1600, 0.16 + k * 0.012, 0.03, 'square', 0.035);
+  },
+  gulp: () => {
+    tone(620, 0.42, 0.09, 'triangle', 0.16, 380);
+    tone(520, 0.54, 0.16, 'triangle', 0.16, 240);
+  },
   rip: () => { for (let k = 0; k < 9; k++) tone(900 + Math.random() * 1400, k * 0.025, 0.04, 'square', 0.04); },
   flip: () => tone(500, 0, 0.18, 'sine', 0.16, 1400),
   unlock: () => [1047, 1319, 1568, 2093].forEach((f, k) => tone(f, k * 0.07, 0.3, 'sine', 0.13)),
