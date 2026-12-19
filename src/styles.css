@@ -768,6 +768,13 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .pg .go-stamp:active{transform:rotate(-7deg) scale(.94)}
 .pg .go-stamp.primed{animation:inkpulse 1s ease-in-out infinite}
 .pg .go-stamp.charge{white-space:normal;max-width:30cqw;font-size:3.8cqw}
+/* 日本語は描いたハンコ「トゥルースヒアリング 10問」を押す（全員10問） */
+:lang(ja) .pg .go-stamp{position:relative;width:30cqw;aspect-ratio:1;padding:0;border:0;border-radius:0;mask:none;transform:none;background:url(./assets/stamp-start-ja.png) center/contain no-repeat;display:grid;align-items:end}
+:lang(ja) .pg .go-stamp>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:lang(ja) .pg .go-stamp small{display:none}
+:lang(ja) .pg .go-stamp:active{transform:scale(.94)}
+:lang(ja) .pg .go-stamp.primed{animation:inkpulse-ja 1s ease-in-out infinite}
+@keyframes inkpulse-ja{50%{transform:scale(1.08)}}
 @keyframes inkpulse{50%{transform:rotate(-7deg) scale(1.08)}}
 #solo.book .groups button{background:rgb(255 255 255 / .08);color:var(--g-mute)}
 #solo.book .groups button[aria-selected=true]{background:var(--g-ink);color:#2b1f18}

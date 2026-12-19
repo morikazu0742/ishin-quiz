@@ -398,7 +398,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
                         </button>
                       ) : (
                         <button className={primed ? 'hanko go-stamp primed' : 'hanko go-stamp'} onClick={start}>
-                          {t('book.start')}
+                          <span>{t('book.start')}</span>
                           <small>{t('book.count', { n: c === FINAL ? OWN_ANSWERS[FINAL]!.length : ANSWERS.length })}</small>
                         </button>
                       )}
