@@ -519,8 +519,8 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .fig.wait,.shop .fig.door{width:37.5%}
 .shop .fig.wait .sprite,.shop .fig.door .sprite{aspect-ratio:96/124}
 .shop .fig.wait{left:34.4%}
-.shop .fig.door{left:38.3%;top:54.4%;animation:fadeIn .25s both}
-.shop .doorway{position:absolute;left:64.8%;top:56.1%;width:16.8%;height:33.3%;background:linear-gradient(#ffe7a8,#f3b45a 70%,#d98a3a);box-shadow:0 0 24px 10px rgb(255 190 90 / .55);animation:fadeIn .25s both}
+.shop .fig.door{left:39.1%;top:54.4%;animation:fadeIn .25s both}
+.shop .doorway{position:absolute;left:65.4%;top:62.1%;width:15.9%;height:27.1%;background:linear-gradient(#ffe7a8,#f3b45a 70%,#d98a3a);box-shadow:0 0 24px 10px rgb(255 190 90 / .55);animation:fadeIn .25s both}
 .shop .say.come{left:34%;top:47%;animation-delay:.05s}
 .shop::after{content:"";position:absolute;inset:0;background:#120c08;opacity:0;pointer-events:none;transition:opacity .4s}
 .shop.fade::after{opacity:1}
