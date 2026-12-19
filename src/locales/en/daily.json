@@ -70,6 +70,66 @@
           "When they leave on time with a cheerful voice, I feel relieved"
         ],
         "reason": "Going home early is the sign of a good company"
+      },
+      {
+        "q": "President Tanaka's favorite part of golf?",
+        "o": [
+          "A new best score",
+          "Beer at lunch",
+          "Chatting with friends",
+          "Trying new clubs"
+        ],
+        "hints": [
+          "They say my mouth moves more than the ball",
+          "This year I'm finally breaking 100",
+          "In 18 holes, we have never run out of things to say"
+        ],
+        "reason": "Don't ask about my score. But those hours are a treasure"
+      },
+      {
+        "q": "Best gift President Tanaka got from his daughter?",
+        "o": [
+          "Shoulder-rub coupons",
+          "A blue necktie",
+          "A homemade lunch",
+          "A photo frame"
+        ],
+        "hints": [
+          "It sits where I see it every morning before I leave",
+          "On Monday mornings I put it on to fire myself up",
+          "She's smiling next to the words \"Go, Dad!\""
+        ],
+        "reason": "Thanks to that photo frame, I can face work every day"
+      },
+      {
+        "q": "President Tanaka's favorite phrase?",
+        "o": [
+          "\"Now, now\"",
+          "\"Back in my day\"",
+          "\"Right, let's go\"",
+          "\"Sorry, sorry\""
+        ],
+        "hints": [
+          "When an argument starts, I can't help stepping in",
+          "I keep telling the young ones about my rookie days",
+          "Holding out both hands to calm people is a habit of mine"
+        ],
+        "reason": "Seeing everyone get along makes me happiest as president"
+      },
+      {
+        "q": "What does President Tanaka teach new hires first?",
+        "o": [
+          "Handing over business cards",
+          "Answering the phone",
+          "Polite language",
+          "Golf"
+        ],
+        "hints": [
+          "One small card carries the face of the company",
+          "First, their course debut. I take them to the driving range",
+          "With both hands, turned so the other person can read it"
+        ],
+        "reason": "If you can exchange cards properly, you'll be fine anywhere"
       }
     ],
     "eng": [
@@ -132,6 +192,66 @@
           "I can't wait for Curry Friday at the cafeteria. But I eat it Monday too"
         ],
         "reason": "Curry every day is fine. The spices sharpen my brain"
+      },
+      {
+        "q": "What did Kenji spend the most on for his desk?",
+        "o": [
+          "His chair",
+          "Three monitors",
+          "Headphones",
+          "His mouse"
+        ],
+        "hints": [
+          "It's the partner that holds me up 12 hours a day",
+          "The more screens, the faster the work goes",
+          "After I hurt my back, I splurged on what I sit on"
+        ],
+        "reason": "Your body is your capital. A good chair is the best investment"
+      },
+      {
+        "q": "What kind of game is Kenji secretly making?",
+        "o": [
+          "An RPG",
+          "A puzzle game",
+          "A racing game",
+          "A pet-raising game"
+        ],
+        "hints": [
+          "It starts with the hero leaving their village",
+          "A simple one where you clear falling blocks",
+          "An adventure where the hero talks a lot with friends"
+        ],
+        "reason": "Things I can't say in real life, my hero can say for me"
+      },
+      {
+        "q": "What does Kenji crave after an all-nighter?",
+        "o": [
+          "A beef bowl",
+          "Sweet bread",
+          "An energy drink",
+          "Nothing"
+        ],
+        "hints": [
+          "I can feel my brain begging for sugar",
+          "The hiss of opening a can is what wakes me up",
+          "A cream-filled one hits like the morning sun"
+        ],
+        "reason": "The brain runs on glucose. Sweet bread is justice"
+      },
+      {
+        "q": "What's hardest for Kenji when talking to people?",
+        "o": [
+          "Eye contact",
+          "Polite speech",
+          "Small talk",
+          "Talking too fast"
+        ],
+        "hints": [
+          "How do you end a conversation that has no purpose?",
+          "When I look someone in the eye, my mind goes blank",
+          "When someone asks \"How's it going?\", I want a spec sheet"
+        ],
+        "reason": "Small talk has no spec. I never know the right answer"
       }
     ],
     "ol": [
@@ -194,6 +314,66 @@
           "I give it a spray of water every morning"
         ],
         "reason": "It's a cactus named Spike. I say good morning to it"
+      },
+      {
+        "q": "What is Yui most grateful to her senior for?",
+        "o": [
+          "Inviting her to lunch",
+          "Covering for her mistake",
+          "Teaching her the job",
+          "Sitting next to her at a party"
+        ],
+        "hints": [
+          "When I was about to cry, she stood in front of me",
+          "On day one, she talked to me when I sat alone...",
+          "She told the manager, \"It was my mistake for not checking\""
+        ],
+        "reason": "Someday I want to be a senior like her"
+      },
+      {
+        "q": "Who is Yui's favorite?",
+        "o": [
+          "An idol group",
+          "A voice actor",
+          "An actor",
+          "A VTuber"
+        ],
+        "hints": [
+          "My glow stick color is already decided",
+          "Just seeing the avatar move on screen cheers me up",
+          "Five members, and I always lose the ticket lottery..."
+        ],
+        "reason": "I work hard every day so I can go to their concerts"
+      },
+      {
+        "q": "What does Yui do on her commute?",
+        "o": [
+          "Watch idol videos",
+          "Study English",
+          "Sleep",
+          "Check today's schedule"
+        ],
+        "hints": [
+          "I keep opening my planner on the train",
+          "I can't go to work without my favorite's voice in my ears",
+          "I go over today's tasks three times before my station"
+        ],
+        "reason": "If I'm not prepared, I get too nervous to relax"
+      },
+      {
+        "q": "What troubles Yui most at work drinking parties?",
+        "o": [
+          "When to pour drinks",
+          "Saying no to the after-party",
+          "Giving the toast",
+          "Picking a seat"
+        ],
+        "hints": [
+          "I can't stop worrying about the last train",
+          "I never remember which seat is for the boss...",
+          "I don't know how to answer \"Let's go to one more place\""
+        ],
+        "reason": "Saying no is hard when you're new..."
       }
     ],
     "jk": [
@@ -256,6 +436,66 @@
           "Holding scissors and a comb gets me hyped"
         ],
         "reason": "I love making people cute, so I want to be a stylist"
+      },
+      {
+        "q": "Where does Misaki go most after school?",
+        "o": [
+          "Karaoke",
+          "A bubble tea shop",
+          "A fast food place",
+          "A photo booth arcade"
+        ],
+        "hints": [
+          "After club, I toast with something sweet",
+          "I'm holding a mic three times a week, seriously",
+          "Milk tea with black pearls, my day isn't over without it"
+        ],
+        "reason": "That after-school cup is my reward for working hard"
+      },
+      {
+        "q": "What does Misaki do after a fight with a friend?",
+        "o": [
+          "Apologize right away",
+          "Write a letter",
+          "Talk to another friend",
+          "Act normal the next day"
+        ],
+        "hints": [
+          "I feel like my phone can't carry my feelings",
+          "I send \"sorry\" by message that same day",
+          "I write it properly on cute stationery and hand it over"
+        ],
+        "reason": "When I put it in writing, I can be honest"
+      },
+      {
+        "q": "Misaki's most embarrassing moment?",
+        "o": [
+          "Stomach growled in class",
+          "Called the teacher \"Mom\"",
+          "Wore her uniform backwards",
+          "Tripped in front of her crush"
+        ],
+        "hints": [
+          "The whole classroom went silent for a second",
+          "During a silent test, a loud rumble...",
+          "I raised my hand and said \"Mom!\"... to a male teacher"
+        ],
+        "reason": "They'll tease me forever. All I can do is laugh"
+      },
+      {
+        "q": "What takes Misaki the longest in the morning?",
+        "o": [
+          "Her bangs",
+          "Makeup",
+          "Picking clothes",
+          "Breakfast"
+        ],
+        "hints": [
+          "If this isn't right, I don't even want to go to school",
+          "I can't go out without perfect eyeliner",
+          "Curl with the iron, pin it in place... takes 10 minutes"
+        ],
+        "reason": "Bangs are a girl's life. I won't compromise on them"
       }
     ],
     "kid": [
@@ -318,6 +558,66 @@
           "This year I'll catch a huge rhinoceros beetle!"
         ],
         "reason": "Finding a big beetle in the morning woods is the best!"
+      },
+      {
+        "q": "What does Sota do on the way home from school?",
+        "o": [
+          "Hunt for pill bugs",
+          "Run home",
+          "Stop at the candy shop",
+          "Kick a stone all the way"
+        ],
+        "hints": [
+          "I love flipping over rocks by the road",
+          "I'm good friends with the candy shop lady",
+          "The ones that roll up when you poke them, found three today!"
+        ],
+        "reason": "Bugs are my friends! I meet different ones every day"
+      },
+      {
+        "q": "What is Sota most scared of?",
+        "o": [
+          "Ghosts",
+          "The dentist",
+          "Grandma when she's angry",
+          "Thunder"
+        ],
+        "hints": [
+          "The people who always smile are the scariest when serious",
+          "Sitting in that white chair makes me want to cry",
+          "When Grandma silently wipes the pickled plum jar, it's bad"
+        ],
+        "reason": "Grandma is scary when she's mad. But I love that too"
+      },
+      {
+        "q": "What does Sota want to be when he grows up?",
+        "o": [
+          "A soccer player",
+          "An insect scientist",
+          "A YouTuber",
+          "A firefighter"
+        ],
+        "hints": [
+          "I've read my field guide until it fell apart",
+          "I look coolest when I'm kicking a ball, right?",
+          "I want to collect bugs from all over and name new ones!"
+        ],
+        "reason": "I'm going to find a bug nobody knows yet!"
+      },
+      {
+        "q": "What does Sota spend his allowance on?",
+        "o": [
+          "Trading cards",
+          "Snacks",
+          "Saving it",
+          "Capsule toys"
+        ],
+        "hints": [
+          "When a shiny one comes out, I scream",
+          "My piggy bank is almost full",
+          "The moment I open a pack is the best!"
+        ],
+        "reason": "I'll keep collecting cards nobody else in class has!"
       }
     ],
     "univ": [
@@ -380,6 +680,66 @@
           "I hit snooze at least five times every morning"
         ],
         "reason": "I say \"five more minutes\" and then it's thirty"
+      },
+      {
+        "q": "What does Takumi play in his band?",
+        "o": [
+          "Vocals",
+          "Guitar",
+          "Bass",
+          "Drums"
+        ],
+        "hints": [
+          "I stare down six strings every day",
+          "Up front, shouting into the mic, that's the best feeling",
+          "My fingertips got tough, and the F chord finally rings"
+        ],
+        "reason": "Playing guitar, I feel like I get the songs my dad listened to"
+      },
+      {
+        "q": "Takumi's biggest problem living alone?",
+        "o": [
+          "Cooking",
+          "Laundry",
+          "Money",
+          "Loneliness"
+        ],
+        "hints": [
+          "At the end of the month, bean sprouts become the main dish",
+          "The only time I used a frying pan was moving day",
+          "I count the days until payday every single day"
+        ],
+        "reason": "Between concert tickets and studio fees, I'm always broke"
+      },
+      {
+        "q": "First thing Takumi does when he visits home?",
+        "o": [
+          "Eat Mom's cooking",
+          "Sleep in his old room",
+          "Play with the dog",
+          "See hometown friends"
+        ],
+        "hints": [
+          "The smell when I open the door tells me I'm home",
+          "First I dive onto the bed. It's a ritual",
+          "A mountain of fried chicken comes out. Every time"
+        ],
+        "reason": "Living alone taught me how precious Mom's fried chicken is"
+      },
+      {
+        "q": "What does Takumi rely on before exams?",
+        "o": [
+          "A friend's notes",
+          "Pulling an all-nighter",
+          "Past exam papers",
+          "Praying"
+        ],
+        "hints": [
+          "Every guy needs a hardworking friend",
+          "Cramming all night is when I'm truly serious",
+          "His notes are color-coded perfectly..."
+        ],
+        "reason": "In return, I always invite him to my shows, so it's fair"
       }
     ],
     "baa": [
@@ -442,6 +802,66 @@
           "It says \"I love you Grandma\" in crayon"
         ],
         "reason": "A letter from my grandchild beats any jewel"
+      },
+      {
+        "q": "What does Granny Ume care about most making pickled plums?",
+        "o": [
+          "The amount of salt",
+          "The weather",
+          "Where the plums are from",
+          "The size of the jar"
+        ],
+        "hints": [
+          "I look up at the sky before deciding what to do",
+          "Salt must be measured exactly, or mold will grow",
+          "I wait for three days and nights of sunshine in a row"
+        ],
+        "reason": "Only sunshine makes pickled plums truly delicious"
+      },
+      {
+        "q": "What does Granny Ume love hearing from her grandkids?",
+        "o": [
+          "\"I'll come again\"",
+          "\"It's yummy\"",
+          "\"Live a long life\"",
+          "\"I love you\""
+        ],
+        "hints": [
+          "Words heard at the door as they leave touch me the most",
+          "I stand in the kitchen every day hoping to hear \"yummy\"",
+          "When they wave and say \"see you\", I look forward to next time"
+        ],
+        "reason": "Just having a next promise keeps me going every day"
+      },
+      {
+        "q": "What game is Granny Ume best at?",
+        "o": [
+          "Juggling beanbags",
+          "Flicking marbles",
+          "Cat's cradle",
+          "Karuta cards"
+        ],
+        "hints": [
+          "With one string, I can play anywhere",
+          "In karuta, I can grab the card from the first line",
+          "Tokyo Tower, a broom, I can make them with my fingertips"
+        ],
+        "reason": "Seeing my grandkids' eyes go wide makes me so happy"
+      },
+      {
+        "q": "What does Granny Ume do every night before bed?",
+        "o": [
+          "Write a diary",
+          "Rub her feet",
+          "Talk to Grandpa",
+          "Pick tomorrow's clothes"
+        ],
+        "hints": [
+          "At the end of the day, there's someone I want to listen",
+          "Every night I write the weather and dinner in a notebook",
+          "I tell his photo at the altar, \"The kids came again today\""
+        ],
+        "reason": "Grandpa is still my best listener"
       }
     ],
     "tetsu": [
@@ -504,6 +924,66 @@
           "The yellow ones my late wife pickled are the best"
         ],
         "reason": "My daughter now carries on my late wife's pickle recipe"
+      },
+      {
+        "q": "Which tool does Grandpa Tetsu treasure most?",
+        "o": [
+          "His plane",
+          "His saw",
+          "His chisel",
+          "His hammer"
+        ],
+        "hints": [
+          "Every time I use it, thin curls of wood come out",
+          "The sound of sawing back and forth gets my blood going",
+          "An hour to sharpen the blade. The shavings are see-through"
+        ],
+        "reason": "A plane's blade is a carpenter's heart. I sharpen it every morning"
+      },
+      {
+        "q": "What does Grandpa Tetsu still do every day?",
+        "o": [
+          "Take a walk",
+          "Wood carving",
+          "Wake up early",
+          "The newspaper crossword"
+        ],
+        "hints": [
+          "If my hands aren't moving, I can't settle down",
+          "I walk along the river for an hour every morning",
+          "I'm carving a little bird my grandkid asked for"
+        ],
+        "reason": "Touching wood is what keeps me going"
+      },
+      {
+        "q": "What is Grandpa Tetsu most grateful to his wife for?",
+        "o": [
+          "Lunch every day",
+          "Quietly following him",
+          "Raising the kids",
+          "Allowing his drinking"
+        ],
+        "hints": [
+          "Lunch break at the site was what I looked forward to",
+          "She let me have my nightly drink without a word",
+          "Fifty years, she wrapped rice balls for me every single day"
+        ],
+        "reason": "Without those rice balls, I'd never have built a single house"
+      },
+      {
+        "q": "What was hardest for young Grandpa Tetsu?",
+        "o": [
+          "Early mornings",
+          "Working up high",
+          "The winter cold",
+          "His master's yelling"
+        ],
+        "hints": [
+          "Every day, something louder than a hammer came flying",
+          "Up on the roof, my legs froze and I couldn't move",
+          "\"Don't step over your tools!\" I got yelled at so many times"
+        ],
+        "reason": "That master's yelling made me who I am today"
       }
     ],
     "shizue": [
@@ -566,6 +1046,66 @@
           "I want to dance a real waltz in white gloves"
         ],
         "reason": "Dancing at a real ball has always been my dream"
+      },
+      {
+        "q": "What does Shizue always do before dancing?",
+        "o": [
+          "Polish her shoes",
+          "Practice smiling in a mirror",
+          "Have a cup of tea",
+          "Stretch"
+        ],
+        "hints": [
+          "When my feet shine, my back straightens",
+          "A big smile at the mirror. That's the most important",
+          "I rub with a cloth until I can see myself in the toes"
+        ],
+        "reason": "Every step starts at your feet. Shoes are my stage partner"
+      },
+      {
+        "q": "What is Shizue's specialty dish?",
+        "o": [
+          "Beef stew",
+          "Simmered chicken and veggies",
+          "Paella",
+          "Gratin"
+        ],
+        "hints": [
+          "On Sunday afternoons, I let it simmer slowly",
+          "Yellow rice cooked in a pan, a dish from a sunny land",
+          "Plenty of red wine. It was my husband's favorite"
+        ],
+        "reason": "The slow simmering time is part of the feast"
+      },
+      {
+        "q": "Who is Shizue's usual dance partner?",
+        "o": [
+          "The teacher",
+          "Her grandchild",
+          "A classmate",
+          "She dances alone"
+        ],
+        "hints": [
+          "There are many lovely people my age in class",
+          "Dancing with the young teacher leading makes me 10 years younger",
+          "Every Thursday I pair up with Mr. Takeda, a retired banker"
+        ],
+        "reason": "Having friends there is why I go to class every week"
+      },
+      {
+        "q": "What does Shizue often tell young people?",
+        "o": [
+          "\"Stand up straight\"",
+          "\"Enjoy fashion\"",
+          "\"Go to bed early\"",
+          "\"Eat well\""
+        ],
+        "hints": [
+          "Posture alone changes how people see you",
+          "Staying up late ruins your beauty. Bed by ten",
+          "Imagine a string pulling the top of your head, and chest out"
+        ],
+        "reason": "Walk with your chest out, and life starts turning like a waltz"
       }
     ],
     "tokyo": [
@@ -628,6 +1168,66 @@
           "When the cart gets pushed sideways, that's scariest"
         ],
         "reason": "Strong wind pushes the cart, and that's dangerous for customers"
+      },
+      {
+        "q": "What does Riki do every morning before work?",
+        "o": [
+          "Pray at Senso-ji",
+          "Polish the rickshaw",
+          "Warm up",
+          "Check the weather"
+        ],
+        "hints": [
+          "I love the quiet temple grounds first thing in the morning",
+          "If the black body isn't shining, it's rude to customers",
+          "Toss in a coin and say \"zero accidents today\""
+        ],
+        "reason": "I carry people's lives. Praying is part of the job"
+      },
+      {
+        "q": "Riki's favorite old-town food?",
+        "o": [
+          "Tempura rice bowl",
+          "Soba noodles",
+          "Sushi",
+          "Loach hot pot"
+        ],
+        "hints": [
+          "Asakusa's specialty, rice soaked in sauce, I can't resist",
+          "Slurp it up and leave quickly, that's the stylish way",
+          "The one where the shrimp sticks out of the bowl"
+        ],
+        "reason": "After running, even two shrimp on a tempura bowl isn't enough"
+      },
+      {
+        "q": "Riki's secret spot he shows customers?",
+        "o": [
+          "A back-alley café",
+          "An old bathhouse",
+          "A tiny shrine",
+          "A riverside bench"
+        ],
+        "hints": [
+          "There's a quiet place tourists don't know about",
+          "Know the pudding café that's been open since the 1950s?",
+          "A little shrine tucked between buildings, where cats live"
+        ],
+        "reason": "The real Asakusa is in the places with few people"
+      },
+      {
+        "q": "What does Riki care about most at work?",
+        "o": [
+          "Speed",
+          "Safety",
+          "Smiling",
+          "Good stories"
+        ],
+        "hints": [
+          "When I stop, I always lower my hips and go slow",
+          "Running faster than anyone is my trademark",
+          "Ten years with zero accidents. Nobody beats me at that"
+        ],
+        "reason": "A fun memory only counts if you get home safe"
       }
     ],
     "kyoto": [
@@ -690,6 +1290,66 @@
           "Someday I want to catch up to how my senior stands"
         ],
         "reason": "I joined this world after seeing my senior dance"
+      },
+      {
+        "q": "What surprised Mamegiku most about becoming a maiko?",
+        "o": [
+          "Waking up early",
+          "Learning Kyoto dialect",
+          "Sleeping on a high pillow",
+          "No smartphones"
+        ],
+        "hints": [
+          "At night, I kept waking up worried about my hair",
+          "At first I couldn't even say \"ookini\" properly",
+          "You put a hard, box-like pillow under your neck"
+        ],
+        "reason": "A pillow to keep my hair in shape. Now I sleep soundly"
+      },
+      {
+        "q": "What does Mamegiku often send home?",
+        "o": [
+          "Letters",
+          "Sweets",
+          "Photos",
+          "Show tickets"
+        ],
+        "hints": [
+          "On the phone, I always end up crying",
+          "I often send yatsuhashi. My little brother loves it",
+          "I write with a brush on seasonal stationery"
+        ],
+        "reason": "Writing carries more honest feelings than a voice"
+      },
+      {
+        "q": "What event does Mamegiku look forward to most?",
+        "o": [
+          "Gion Festival",
+          "The spring dance show",
+          "The Daimonji bonfire",
+          "Autumn leaf viewing"
+        ],
+        "hints": [
+          "In spring, we get our big moment on stage",
+          "When I hear the festival bells, my heart dances",
+          "At cherry blossom time, we dance together for an audience"
+        ],
+        "reason": "A whole year of practice is for that stage"
+      },
+      {
+        "q": "What is Mamegiku worst at?",
+        "o": [
+          "Kneeling for long",
+          "Talking fast",
+          "Spicy food",
+          "Staying up late"
+        ],
+        "hints": [
+          "My words are meant to be delivered slowly",
+          "When a party runs long, my legs go numb",
+          "When rushed, my words tangle and my mind goes blank"
+        ],
+        "reason": "Gentle and slow is just my nature"
       }
     ],
     "osaka": [
@@ -752,6 +1412,66 @@
           "If you throw a comeback at me, we're friends"
         ],
         "reason": "Making people laugh is everything. \"Funny\" is the best praise"
+      },
+      {
+        "q": "What does Auntie Yoshiko first say to strangers?",
+        "o": [
+          "\"Want some candy?\"",
+          "\"Where ya headed?\"",
+          "\"How much was that?\"",
+          "\"Doin' alright?\""
+        ],
+        "hints": [
+          "When I see someone with nice stuff, I get curious",
+          "Candy first, talking comes after",
+          "Clothes or bags, I have to ask the price"
+        ],
+        "reason": "Bargain stories turn strangers into friends"
+      },
+      {
+        "q": "Auntie Yoshiko's role at home?",
+        "o": [
+          "The comic straight man",
+          "Holding the purse strings",
+          "The cook",
+          "The mood maker"
+        ],
+        "hints": [
+          "I keep the household books down to the last yen",
+          "When my husband says something silly, I fire back",
+          "My husband's allowance is exactly 30,000 yen a month"
+        ],
+        "reason": "The house runs because I keep it tight"
+      },
+      {
+        "q": "What does Auntie Yoshiko always do on trips?",
+        "o": [
+          "Make friends with locals",
+          "Haggle on souvenirs",
+          "Eat local food",
+          "Take lots of photos"
+        ],
+        "hints": [
+          "Before I know it, I'm swapping numbers with strangers",
+          "Even at tourist shops, I get a discount",
+          "I'm still pen pals with someone I met on last year's trip"
+        ],
+        "reason": "Connections with people are the best souvenir"
+      },
+      {
+        "q": "What movies make Auntie Yoshiko cry most?",
+        "o": [
+          "Animal stories",
+          "Family dramas",
+          "Romance",
+          "Sports movies"
+        ],
+        "hints": [
+          "I'm weak for stories where ones who can't talk try their best",
+          "Parent and child stories? I need three hankies",
+          "The one where the dog waits for its owner at the end... no..."
+        ],
+        "reason": "They don't think about gain or loss. That's what gets me"
       }
     ],
     "hokkaido": [
@@ -814,6 +1534,66 @@
           "Marshmallow, Caramel… calling them makes me hungry"
         ],
         "reason": "The kids name them, so they all ended up named after sweets"
+      },
+      {
+        "q": "What does Daichi often talk about with his cows?",
+        "o": [
+          "The weather",
+          "Milk yields",
+          "His family",
+          "Old romances"
+        ],
+        "hints": [
+          "The cows listen quietly till the very end",
+          "Every morning I just talk about the color of the sky",
+          "When I talk about my wife and daughter, they moo along"
+        ],
+        "reason": "Cows are family too, so family talk gets through best"
+      },
+      {
+        "q": "What is Daichi's ranch famous for?",
+        "o": [
+          "Soft-serve ice cream",
+          "Cheese",
+          "Yogurt",
+          "Butter"
+        ],
+        "hints": [
+          "In summer, families come from far away",
+          "Aged six months in the cellar, my proudest flavor",
+          "Made from fresh milk, so it's super rich. Served on a cone"
+        ],
+        "reason": "Kids licking it and smiling is my best reward"
+      },
+      {
+        "q": "What surprises people from the mainland about Daichi?",
+        "o": [
+          "Short sleeves indoors in winter",
+          "How far he drives",
+          "His dialect",
+          "How many cows he has"
+        ],
+        "hints": [
+          "Even at minus 20 outside, the house is toasty",
+          "When I say the neighbor is 10 minutes by car, eyes go wide",
+          "Even in winter, I eat ice cream indoors in a T-shirt"
+        ],
+        "reason": "In Hokkaido, a strong heater is just normal"
+      },
+      {
+        "q": "Daichi's favorite taste of Hokkaido?",
+        "o": [
+          "Salmon roe rice bowl",
+          "Soup curry",
+          "Miso ramen",
+          "Potatoes with butter"
+        ],
+        "hints": [
+          "Fresh from the field, steamed and eaten right away",
+          "In Sapporo, the first thing is a steaming miso bowl",
+          "Fluffy and hot, topped with butter and a bit of salted squid"
+        ],
+        "reason": "Potatoes from my own field are the best. I won't budge on that"
       }
     ],
     "okinawa": [
@@ -876,6 +1656,66 @@
           "When I say \"it'll be fine,\" my face relaxes by itself"
         ],
         "reason": "If you laugh, worries pull back like the tide"
+      },
+      {
+        "q": "What does Grandpa Gen do before heading out to sea?",
+        "o": [
+          "Read the sky and wind",
+          "Play the sanshin",
+          "Drink some awamori",
+          "Say bye to family"
+        ],
+        "hints": [
+          "I trust my own eyes more than the forecast",
+          "My rule is to play the sea god a song before I go",
+          "From the clouds and the smell of wind, I know today's sea"
+        ],
+        "reason": "The sea is kind, but scary. If you can't read it, you won't return"
+      },
+      {
+        "q": "What old story does Grandpa Gen tell his grandkids?",
+        "o": [
+          "About the tree spirit Kijimuna",
+          "A typhoon night",
+          "His big catch when young",
+          "Meeting Grandma"
+        ],
+        "hints": [
+          "The kids laugh that my face turns red every time",
+          "The red-haired child who lives in a banyan tree",
+          "It started when Grandma danced to my sanshin on the beach"
+        ],
+        "reason": "That day on the beach was the biggest catch of my life"
+      },
+      {
+        "q": "Grandpa Gen's favorite time of day?",
+        "o": [
+          "The sea before dawn",
+          "The beach at dusk",
+          "Nap time",
+          "Dinner"
+        ],
+        "hints": [
+          "When the sky turns orange, my feet head to the beach",
+          "I love heading out on the dark sea while stars remain",
+          "Playing sanshin on the beach after work is the best"
+        ],
+        "reason": "At day's end, I say \"thank you\" to the sea"
+      },
+      {
+        "q": "What does Grandpa Gen most want to teach mainlanders?",
+        "o": [
+          "What \"nankurunaisa\" truly means",
+          "How to enjoy the sea",
+          "Okinawan cooking",
+          "Playing the sanshin"
+        ],
+        "hints": [
+          "I want them to know it's not just \"no worries\"",
+          "I'll teach swimming in coral seas as much as you like",
+          "Live honestly, and things will work out. That's the word"
+        ],
+        "reason": "It's for people who tried their best. Not an excuse to slack"
       }
     ],
     "rei": [
@@ -938,6 +1778,66 @@
           "I placed the clues to shine on the second read"
         ],
         "reason": "Finding something new each read is the highest praise"
+      },
+      {
+        "q": "Where was Rei's very first novel set?",
+        "o": [
+          "A snowy mountain lodge",
+          "A luxury cruise ship",
+          "A school",
+          "An old mansion"
+        ],
+        "hints": [
+          "Stories always grow from familiar places",
+          "A lodge cut off by a blizzard. One should start with the classics",
+          "A middle school library. The mystery of a vanished library card"
+        ],
+        "reason": "The first case always happens somewhere close to home"
+      },
+      {
+        "q": "What can Rei never forgive?",
+        "o": [
+          "Crowds",
+          "Sweets",
+          "Deadlines",
+          "Spoilers"
+        ],
+        "hints": [
+          "I prefer to see the ending with my own eyes",
+          "As the date nears, my pen freezes and won't move",
+          "If someone tells me a movie's culprit, I won't speak all day"
+        ],
+        "reason": "A mystery is most beautiful before it's solved. Stealing that is a crime"
+      },
+      {
+        "q": "Where does Rei often go for research?",
+        "o": [
+          "Used bookstores",
+          "Courtroom gallery",
+          "Coffee shops",
+          "Train stations at night"
+        ],
+        "hints": [
+          "Real words come from people's mouths, not from books",
+          "The smell of yellowed pages gives me ideas",
+          "I go to hear the tremble in a witness's voice"
+        ],
+        "reason": "I want to see with my own eyes the moment someone lies"
+      },
+      {
+        "q": "What stands out most in Rei's study?",
+        "o": [
+          "A floor-to-ceiling bookshelf",
+          "A black cat figurine",
+          "A big chalkboard",
+          "An old grandfather clock"
+        ],
+        "hints": [
+          "I can't sort my thoughts unless I can see them",
+          "With a black cat watching over me, the writing flows",
+          "Character names and arrows have turned a whole wall white"
+        ],
+        "reason": "The culprit and the trick are built on the chalkboard first"
       }
     ]
   }

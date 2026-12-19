@@ -2,21 +2,21 @@ import { ANSWERS, CHARS, LIE, LOCKED, type CharId } from './chars';
 
 /** キャラ専用問題の答え（各言語の daily.json の own と同じ並び） */
 export const OWN_ANSWERS: Partial<Record<CharId, number[]>> = {
-  oji: [2, 1, 0, 3],
-  eng: [0, 0, 1, 0],
-  ol: [0, 0, 0, 1],
-  jk: [2, 0, 1, 0],
-  kid: [1, 2, 3, 0],
-  univ: [0, 1, 0, 0],
-  baa: [1, 3, 1, 1],
-  tetsu: [0, 0, 1, 2],
-  shizue: [1, 0, 0, 0],
-  tokyo: [1, 3, 0, 3],
-  kyoto: [3, 1, 0, 0],
-  osaka: [0, 2, 1, 1],
-  hokkaido: [1, 1, 3, 0],
-  okinawa: [3, 2, 2, 3],
-  rei: [1, 0, 0, 2],
+  oji: [2, 1, 0, 3, 2, 3, 0, 0],
+  eng: [0, 0, 1, 0, 0, 0, 1, 2],
+  ol: [0, 0, 0, 1, 1, 0, 3, 1],
+  jk: [2, 0, 1, 0, 1, 1, 1, 0],
+  kid: [1, 2, 3, 0, 0, 2, 1, 0],
+  univ: [0, 1, 0, 0, 1, 2, 0, 0],
+  baa: [1, 3, 1, 1, 1, 0, 2, 2],
+  tetsu: [0, 0, 1, 2, 0, 1, 0, 3],
+  shizue: [1, 0, 0, 0, 0, 0, 2, 0],
+  tokyo: [1, 3, 0, 3, 0, 0, 2, 1],
+  kyoto: [3, 1, 0, 0, 2, 0, 1, 1],
+  osaka: [0, 2, 1, 1, 2, 1, 0, 0],
+  hokkaido: [1, 1, 3, 0, 2, 0, 0, 3],
+  okinawa: [3, 2, 2, 3, 0, 3, 1, 0],
+  rei: [1, 0, 0, 2, 2, 3, 1, 2],
 };
 
 export interface OwnQuestion {
