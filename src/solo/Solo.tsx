@@ -7,7 +7,7 @@ import { playBgm } from '../lib/bgm';
 import { NATIVE } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
-import { Bag } from './Bag';
+import { Bag, ICONS } from './Bag';
 import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, loadBag, pickGift, saveBag, watchAd, type Boost } from './bag';
 import { Chest, type Prize } from './Chest';
 import { Records, loadBest, saveBest } from './Records';
@@ -23,12 +23,13 @@ import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from
 import { ANSWERS, CHARS, CHAR_COLORS, FINAL, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type RegularId, type SoloQuestion } from './chars';
 import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
 import { Seal } from './Seal';
+import { Pixel } from './Pixel';
 
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
-const LIMIT_S = 10;
+const LIMIT_S = 15;
 /** ヒントが出る秒。待つほどはっきりしたヒントが出るが、得点は減る */
-const HINT_AT_S = [0, 3, 6];
+const HINT_AT_S = [0, 5, 10];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 /** タテマエ（ウソのヒント）を答える前に見抜いたときのボーナス */
@@ -133,7 +134,9 @@ const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, s
 
 const sum = (xs: number[]) => xs.reduce((a, v) => a + v, 0);
 
-const partsFor = (left: number, combo: number, mult: number) => [100, left * 20, (combo - 1) * 50].map((v) => Math.round(v * mult));
+/** 早さボーナスの上限。制限時間を変えても相談料の釣り合いが変わらないよう割合で出す */
+const SPEED_MAX = 200;
+const partsFor = (left: number, combo: number, mult: number) => [100, (left / LIMIT_S) * SPEED_MAX, (combo - 1) * 50].map((v) => Math.round(v * mult));
 
 const NO_BOOST: Record<Boost, boolean> = { time: false, score: false };
 
@@ -185,6 +188,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [giftOpen, setGiftOpen] = useState(false);
   const [daily, setDaily] = useState(startDaily);
   const [records, setRecords] = useState(false);
+  const [bagOpen, setBagOpen] = useState(false);
   const [story, setStory] = useState<'intro' | 'truth' | null>(null);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
@@ -295,6 +299,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     if (!treasure) return;
     const { isNew, shards } = addTreasure(col, treasure);
     setPrize({ treasure, isNew, shards, perfect: false });
+    setBagOpen(false);
     setGiftOpen(true);
   });
   const quit = () => {
@@ -330,7 +335,6 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             {GROUPS.map((g) => (
               <button key={g.id} role="tab" aria-selected={g.id === group} onClick={() => { SE.tap(); setGroup(g.id); }}>
                 {t(`groups.${g.id}`)}
-                {g.id === 'local' && <i className="tag new">NEW</i>}
               </button>
             ))}
           </div>
@@ -363,17 +367,20 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             ))}
           </div>
           {ASK_AD && (
-            <Bag
-              bag={bag}
-              armed={armed}
-              busy={adBusy}
-              giftLeft={pickGift(col, char) !== null}
-              onArm={(b) => setArmed((a) => ({ ...a, [b]: !a[b] }))}
-              onRefill={(b) => void refill(b)}
-              onGift={() => void gift()}
-            />
+            <button className="bagbtn" onClick={() => { SE.tap(); setNote(''); setBagOpen(true); }}>
+              <b>{t('bag.title')}</b>
+              <span className="have">
+                {BOOSTS.map((b) => (
+                  <span key={b} className={armed[b] ? 'on' : undefined}>
+                    <Pixel sprite={ICONS[b]} size={22} label={t(`bag.${b}`)} />×{bag[b]}
+                  </span>
+                ))}
+              </span>
+              {BOOSTS.some((b) => armed[b]) && <small>{t('bag.armed')}</small>}
+              <i aria-hidden="true">›</i>
+            </button>
           )}
-          {note && <p className="note" role="status">{note}</p>}
+          {note && !bagOpen && <p className="note" role="status">{note}</p>}
           {counted && char && bag.plays <= 0 ? (
             <button className="go startbtn charge" disabled={adBusy} onClick={() => { SE.tap(); void charge(); }}>
               {t('bag.charge', { n: PLAYS_PER_AD })}
@@ -396,6 +403,23 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
           </button>
         </div>
         {adAsk}
+        {bagOpen && (
+          <div id="modal" role="dialog" aria-modal="true" aria-label={t('bag.title')} onClick={() => { if (!adBusy) setBagOpen(false); }}>
+            <div className="card bagmodal" onClick={(e) => e.stopPropagation()}>
+              <Bag
+                bag={bag}
+                armed={armed}
+                busy={adBusy}
+                giftLeft={pickGift(col, char) !== null}
+                onArm={(b) => setArmed((a) => ({ ...a, [b]: !a[b] }))}
+                onRefill={(b) => void refill(b)}
+                onGift={() => void gift()}
+              />
+              {note && <p className="note" role="status">{note}</p>}
+              <button className="go" disabled={adBusy} onClick={() => { SE.tap(); setNote(''); setBagOpen(false); }}>{t('bag.close')}</button>
+            </div>
+          </div>
+        )}
         {records && <Records best={best} onClose={() => setRecords(false)} />}
         {prize && giftOpen && (
           <Chest
@@ -539,7 +563,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   };
 
   return (
-    <section id="solo">
+    <section id="solo" className={answered ? 'docked' : undefined}>
       <div className="bar">
         <span>{t('qno', { n: i + 1, total: rounds.length })}</span>
         <div className="dots">{rounds.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>
@@ -556,41 +580,42 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         <p className="boosts">{BOOSTS.filter((b) => boost[b]).map((b) => <span key={b}>{t(`bag.${b}On`)}</span>)}</p>
       )}
       <div className="card">
-        <div className={`speaker${r.spot === LIE ? ' flustered' : ''}`} key={`speaker-${i}`}>
-          {char === FINAL
-            ? <span className={`sketch${r.spot === LIE ? ' shaken' : ''}`} style={{ '--sheet': `url(${haijimaSketch})` } as CSSProperties} role="img" aria-label={name(char)} />
-            : <Avatar id={char} label={name(char)} size={52} />}
-          {r.spot === LIE && <i className="sweat" aria-hidden="true" />}
-          <div>
-            <b>{name(char)}</b>
-            <small>{t(`chars.${char}.profile`)}</small>
-          </div>
-          {r.spot === LIE && <span className="gulp">{t('gulp')}</span>}
-        </div>
         {coaching && <p className={`coach${answered ? ' after' : ''}`}>{t(answered ? 'coachAfter' : 'coach')}</p>}
-        <div className="hints" key={`hints-${i}`}>
-          {r.hints.map((h, k) => {
-            const tappable = !answered && r.spot === null && k < shown;
-            const mine = r.spot === h;
-            const cls = ['bubble', k && 'more', !answered && k >= shown && 'wait', tappable && 'tap', mine && 'spotted', mine && h !== LIE && 'wrong', (answered || r.spot === LIE) && h === LIE && 'lie'];
-            return (
-              <p
-                key={h}
-                className={cls.filter(Boolean).join(' ')}
-                style={{ borderColor: CHAR_COLORS[char] }}
-                role={tappable ? 'button' : undefined}
-                tabIndex={tappable ? 0 : undefined}
-                onClick={tappable ? () => spotLie(k) : undefined}
-                onKeyDown={tappable ? (e) => { if (e.key === 'Enter' || e.key === ' ') spotLie(k); } : undefined}
-              >
-                {qd.hints[h]}
-                {mine && h === LIE && <span className="stamp slam">{t('lie')}</span>}
-                {mine && h !== LIE && <span className="stamp miss">{t('spotMiss')}</span>}
-                {!mine && answered && h === LIE && <span className="stamp">{t('lie')}</span>}
-                {mine && h === LIE && <span className="spotpts">{t('spotHit', { n: r.bonus })}</span>}
-              </p>
-            );
-          })}
+        <div className={`talker${r.spot === LIE ? ' flustered' : ''}`} key={`talker-${i}`}>
+          <div className="who">
+            {char === FINAL
+              ? <span className={`sketch${r.spot === LIE ? ' shaken' : ''}`} style={{ '--sheet': `url(${haijimaSketch})` } as CSSProperties} role="img" aria-label={name(char)} />
+              : <Chibi id={char} label={name(char)} mood={answered ? (ok ? 'hit' : 'miss') : 'idle'} />}
+            {r.spot === LIE && <i className="sweat" aria-hidden="true" />}
+            {r.spot === LIE && <span className="gulp">{t('gulp')}</span>}
+          </div>
+          <div className="said">
+            {answered && <p className="bubble side reason" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reason}</p>}
+            <div className="hints" key={`hints-${i}`}>
+              {r.hints.map((h, k) => {
+                const tappable = !answered && r.spot === null && k < shown;
+                const mine = r.spot === h;
+                const cls = ['bubble', k ? 'more' : 'side', !answered && k >= shown && 'wait', tappable && 'tap', mine && 'spotted', mine && h !== LIE && 'wrong', (answered || r.spot === LIE) && h === LIE && 'lie'];
+                return (
+                  <p
+                    key={h}
+                    className={cls.filter(Boolean).join(' ')}
+                    style={{ borderColor: CHAR_COLORS[char] }}
+                    role={tappable ? 'button' : undefined}
+                    tabIndex={tappable ? 0 : undefined}
+                    onClick={tappable ? () => spotLie(k) : undefined}
+                    onKeyDown={tappable ? (e) => { if (e.key === 'Enter' || e.key === ' ') spotLie(k); } : undefined}
+                  >
+                    {qd.hints[h]}
+                    {mine && h === LIE && <span className="stamp slam">{t('lie')}</span>}
+                    {mine && h !== LIE && <span className="stamp miss">{t('spotMiss')}</span>}
+                    {!mine && answered && h === LIE && <span className="stamp">{t('lie')}</span>}
+                    {mine && h === LIE && <span className="spotpts">{t('spotHit', { n: r.bonus })}</span>}
+                  </p>
+                );
+              })}
+            </div>
+          </div>
         </div>
         {!answered && <p className="spothelp" style={r.spot === null ? undefined : { visibility: 'hidden' }}>{t('spotHelp')}</p>}
         <p className="hint">{t('ask', { name: name(char) })}</p>
@@ -615,11 +640,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
               {r.combo >= 2 && <span className="combo">{t('combo', { n: r.combo })}</span>}
             </p>
             <p className="answer">{t('theirAnswer', { name: name(char) })}<b>{qd.o[answer]}</b></p>
-            <div className="reveal">
-              <Chibi id={char} label={name(char)} mood={ok ? 'hit' : 'miss'} />
-              <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reason}</p>
-            </div>
-            <button className="go auto" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
+            <button className="go auto dock" onClick={next}>
               {!coaching && <span className="fill" style={{ animationDuration: `${AUTO_NEXT_S}s` }} onAnimationEnd={next} />}
               {t(i + 1 < rounds.length ? 'next' : 'seeResult')}
             </button>

@@ -143,7 +143,7 @@
       "Pick a visitor and hear them out",
       "Use the hints in their speech bubbles to guess what they secretly chose",
       "One hint is a polite lie. Tap it to stamp it before you answer for a bonus",
-      "10 seconds per question. Faster answers and streaks raise your fee"
+      "15 seconds per question. Faster answers and streaks raise your fee"
     ],
     "tipsTitle": "Tips",
     "tips": [
@@ -173,6 +173,16 @@
     "restored": "Your purchased packs have been restored.",
     "restoreNone": "No purchases to restore were found."
   },
+  "news": {
+    "title": "News",
+    "items": [
+      "The shop front got a makeover. Tap the door to step inside",
+      "The sign shows how to play, the ledger opens settings, and this letter holds the news",
+      "One visitor drops by each day. Hear them out, and the next one comes tomorrow"
+    ],
+    "contact": "Need help? Contact us",
+    "close": "Close"
+  },
   "mode": {
     "solo": "Play solo",
     "soloDesc": "Read your visitors' true feelings",
@@ -187,7 +197,12 @@
     "albumDesc": "See the cards you earned by syncing",
     "sub": "Welcome to the shop that hears what people really mean",
     "sign": "YOMI",
-    "shopAlt": "The front of Yomi's listening shop, with Yomi and today's visitor",
+    "shopAlt": "The front of Yomi's listening shop, where Yomi is having a coffee",
+    "next": "Looks like the next visitor comes tomorrow.",
+    "listen": "Tap to hear them out",
+    "come": "Come on in.",
+    "enterShop": "Enter the shop",
+    "tapEnter": "Tap to step inside",
     "yomi": "Welcome. What's on your mind today?",
     "sky": "…Wonder who drops by tonight."
   },

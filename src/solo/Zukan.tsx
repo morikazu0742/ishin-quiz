@@ -5,7 +5,9 @@ import { renderZukanImage, SHARE_URL } from '../cards/shareImage';
 import { shareImage } from '../lib/share';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
-import { CHARS, CHAR_COLORS, type CharId } from './chars';
+import { CHARS, CHAR_COLORS, FINAL, type CharId } from './chars';
+import { finalMet } from './final';
+import { Seal } from './Seal';
 import { hasEpisode } from './episodes';
 import { Pixel } from './Pixel';
 import { ITEM_SPRITES } from './sprites';
@@ -69,6 +71,8 @@ export function Zukan({ initial, fresh, onBack }: { initial: CharId; fresh?: str
   const items = treasuresOf(char);
   const got = owned(col, char);
   const name = t(`chars.${char}.name`);
+  // 灰島は店先で出会うまで、選択画面と同じく影のまま伏せておく
+  const sealed = (c: CharId) => c === FINAL && !finalMet();
 
   const doTrade = (it: Treasure) => {
     SE.unlock();
@@ -96,11 +100,18 @@ export function Zukan({ initial, fresh, onBack }: { initial: CharId; fresh?: str
             style={c === char ? { borderColor: CHAR_COLORS[c] } : undefined}
             onClick={() => { SE.tap(); setChar(c); setPicked(undefined); }}
           >
-            <Avatar id={c} size={40} />
-            <small>{owned(col, c)}/{treasuresOf(c).length}</small>
+            {sealed(c) ? <Seal id={c} size={40} sealed breaking={false} /> : <Avatar id={c} size={40} />}
+            <small>{sealed(c) ? '？' : `${owned(col, c)}/${treasuresOf(c).length}`}</small>
           </button>
         ))}
       </div>
+      {sealed(char) ? (
+        <div className="card sealedpage">
+          <Seal id={char} size={96} sealed breaking={false} />
+          <b>{t('final.sealed')}</b>
+          <p>{t('final.hint')}</p>
+        </div>
+      ) : (
       <div className="card">
         <div className="talk">
           <Chibi key={`${char}-${picked?.id}`} id={char} label={name} mood={pickedHave ? 'hit' : 'wave'} />
@@ -140,6 +151,7 @@ export function Zukan({ initial, fresh, onBack }: { initial: CharId; fresh?: str
         <ShareZukan char={char} col={col} />
         <p className="help">{t('shardHelp')}</p>
       </div>
+      )}
     </section>
   );
 }

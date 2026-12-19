@@ -113,3 +113,6 @@ export function saveDaily(score: number, hits: number, total: number, day = dayN
 
 /** 昨日も遊んでいれば連続日数を保ったまま表示する */
 export const currentStreak = (rec: DailyRecord | null, day = dayNumber()) => (rec && rec.day >= day - 1 ? rec.streak : 0);
+
+export const playedToday = (day = dayNumber()) => loadDaily()?.day === day;
+
