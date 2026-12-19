@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { playBgm } from '../lib/bgm';
+import { playJingle } from '../lib/jingle';
 import { SE } from '../lib/sound';
 import { CardBack, CardFace, Tilt } from './CardFace';
 import type { Pull } from './cards';
@@ -39,12 +39,12 @@ export function CardPack({ pull, pct, share, opened, onClose, onAlbum }: Props) 
       return () => clearTimeout(id);
     }
     if (phase === 'charge') {
-      playBgm('suspense');
+      playJingle('suspense');
       const id = setTimeout(flip, CHARGE_MS);
       return () => clearTimeout(id);
     }
     if (phase === 'flipped' && !shown) {
-      const ids = [setTimeout(() => { SE.don(); setShown(true); playBgm(tier === 4 ? 'fanfareBig' : 'fanfare'); }, FLIP_MS)];
+      const ids = [setTimeout(() => { SE.don(); setShown(true); playJingle(tier === 4 ? 'fanfareBig' : 'fanfare'); }, FLIP_MS)];
       return () => ids.forEach(clearTimeout);
     }
   }, [phase, tier, shown]);

@@ -1,273 +1,168 @@
-import { ac, isMuted } from './sound';
+import { App } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
+import tenderUrl from '../assets/bgm/tender.bin?url';
+import calmUrl from '../assets/bgm/tender-calm.bin?url';
+import fleetingUrl from '../assets/bgm/fleeting.bin?url';
+import { loadSound } from './storage';
 
-/**
- * ファミコン風のBGM。楽譜は「音名:長さ」を空白で並べた文字列で、長さは8分音符いくつ分か。
- * '-' は休符、ドラムは k(キック) s(スネア) h(ハイハット)。
- */
-type Voice = 'pulse' | 'pulse12' | 'tri' | 'drum';
+// scripts/bgm.py で掛けた XOR を外す鍵
+const KEY = new TextEncoder().encode('yomi-no-hone-soudan');
 
 interface Track {
-  voice: Voice;
-  vol: number;
-  notes: string;
+  url: string;
+  /** 終点まで来たら戻る位置（秒）。終点はファイルの末尾 */
+  loopStart: number;
+  gain: number;
+  /** 同じ値どうしは同じ曲の別バージョン。切り替えても曲の途中から続ける */
+  take?: string;
 }
 
-export interface Song {
-  bpm: number;
-  loop: boolean;
-  tracks: Track[];
+const TRACKS = {
+  top: { url: tenderUrl, loopStart: 67.956, gain: 1, take: 'tender' },
+  // ヒントを読む邪魔をしないよう、メロディなし版をさらに控えめに
+  think: { url: calmUrl, loopStart: 67.956, gain: 0.7, take: 'tender' },
+  truth: { url: fleetingUrl, loopStart: 62.8797, gain: 1 },
+} satisfies Record<string, Track>;
+
+export type BgmId = keyof typeof TRACKS;
+
+const FADE_S = 1.2;
+// 3分の曲を展開すると1曲数十MBになるので、BGM だけ低めのサンプリングレートで鳴らす
+const SAMPLE_RATE = 32000;
+
+let ctx: AudioContext | null = null;
+let bus: GainNode | null = null;
+let { bgm: enabled, bgmVol: volume } = loadSound();
+let wanted: BgmId | null = null;
+interface Playing {
+  id: BgmId;
+  gain: GainNode;
+  src?: AudioBufferSourceNode;
+  /** 鳴らし始めた時刻と、そのときの曲の位置 */
+  at?: number;
+  from?: number;
 }
 
-const rep = (s: string, n: number) => Array(n).fill(s).join(' ');
-
-export const SONGS = {
-  title: {
-    bpm: 132,
-    loop: true,
-    tracks: [
-      {
-        voice: 'pulse',
-        vol: 0.1,
-        notes: [
-          'E5:2 G5:2 C6:2 G5:2', 'A5:3 G5:1 E5:2 C5:2', 'F5:2 A5:2 C6:2 A5:1 G5:1', 'G5:4 -:2 D5:1 E5:1',
-          'E5:2 G5:2 C6:2 D6:2', 'E6:3 D6:1 C6:2 A5:2', 'F5:2 A5:1 C6:1 B5:2 G5:2', 'C6:4 -:4',
-        ].join(' '),
-      },
-      {
-        voice: 'pulse12',
-        vol: 0.05,
-        notes: [
-          rep('-:1 E4:1 -:1 G4:1', 2), rep('-:1 E4:1 -:1 A4:1', 2), rep('-:1 F4:1 -:1 A4:1', 2), rep('-:1 D4:1 -:1 B4:1', 2),
-          rep('-:1 E4:1 -:1 G4:1', 2), rep('-:1 E4:1 -:1 A4:1', 2), rep('-:1 F4:1 -:1 A4:1', 2), rep('-:1 E4:1 -:1 G4:1', 2),
-        ].join(' '),
-      },
-      {
-        voice: 'tri',
-        vol: 0.22,
-        notes: rep(['C3:2 G3:2 C3:2 G3:2', 'A2:2 E3:2 A2:2 E3:2', 'F2:2 C3:2 F2:2 C3:2', 'G2:2 D3:2 G2:2 B2:2'].join(' '), 2),
-      },
-      { voice: 'drum', vol: 0.12, notes: rep('k:1 h:1 s:1 h:1 k:1 k:1 s:1 h:1', 8) },
-    ],
-  },
-  think: {
-    bpm: 140,
-    loop: true,
-    tracks: [
-      {
-        voice: 'pulse',
-        vol: 0.07,
-        notes: [
-          'A4:1 -:1 C5:1 E5:1 A5:1 -:1 E5:1 C5:1', 'F4:1 -:1 A4:1 C5:1 F5:1 -:1 C5:1 A4:1',
-          'G4:1 -:1 B4:1 D5:1 G5:1 -:1 D5:1 B4:1', 'E4:1 -:1 G#4:1 B4:1 E5:1 -:1 D5:1 B4:1',
-        ].join(' '),
-      },
-      { voice: 'tri', vol: 0.22, notes: [rep('A2:1 A3:1', 4), rep('F2:1 F3:1', 4), rep('G2:1 G3:1', 4), rep('E2:1 E3:1', 4)].join(' ') },
-      { voice: 'drum', vol: 0.1, notes: rep('k:1 h:1 s:1 h:1', 8) },
-    ],
-  },
-  suspense: {
-    bpm: 300,
-    loop: false,
-    tracks: [
-      { voice: 'pulse12', vol: 0.07, notes: 'C5:1 C#5:1 D5:1 D#5:1 E5:1 F5:1 F#5:1 G5:1 G#5:1 A5:1 A#5:1 B5:1 C6:1' },
-      { voice: 'tri', vol: 0.2, notes: 'C3:2 C3:2 C3:2 C3:2 C3:2 G2:3' },
-      { voice: 'drum', vol: 0.1, notes: 's:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 s:1 k:1' },
-    ],
-  },
-  fanfare: {
-    bpm: 180,
-    loop: false,
-    tracks: [
-      { voice: 'pulse', vol: 0.12, notes: 'C5:1 E5:1 G5:1 C6:3' },
-      { voice: 'tri', vol: 0.25, notes: 'C3:1 C3:1 G3:1 C4:3' },
-    ],
-  },
-  fanfareBig: {
-    bpm: 168,
-    loop: false,
-    tracks: [
-      { voice: 'pulse', vol: 0.12, notes: 'G4:1 C5:1 E5:1 G5:1 C6:2 G5:1 C6:1 E6:6 D6:1 E6:1 G6:6' },
-      { voice: 'pulse12', vol: 0.06, notes: 'E4:1 G4:1 C5:1 E5:1 G5:2 E5:1 G5:1 C6:6 B5:1 C6:1 E6:6' },
-      { voice: 'tri', vol: 0.25, notes: 'C3:4 C3:2 C3:2 F3:4 G3:4 C3:6' },
-      { voice: 'drum', vol: 0.12, notes: 'k:1 h:1 k:1 h:1 s:2 s:1 s:1 k:2 h:2 s:2 h:2 k:1 s:1 s:1 s:1 k:2' },
-    ],
-  },
-} satisfies Record<string, Song>;
-
-export type SongId = keyof typeof SONGS;
-
-interface Note {
-  voice: Voice;
-  vol: number;
-  pitch: string;
-  len: number;
+function position(p: Playing, now: number) {
+  if (!p.src?.buffer || p.at === undefined || p.from === undefined) return 0;
+  const { loopStart, loopEnd } = p.src;
+  const t = p.from + now - p.at;
+  return t < loopEnd ? t : loopStart + ((t - loopStart) % (loopEnd - loopStart));
 }
+let playing: Playing | null = null;
 
-const SEMI: Record<string, number> = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
-const freq = (pitch: string) => {
-  const m = /^([A-G])(#?)(\d)$/.exec(pitch);
-  if (!m) return 0;
-  return 440 * 2 ** ((SEMI[m[1]] + (m[2] ? 1 : 0) + (Number(m[3]) - 4) * 12) / 12);
-};
-
-/** 曲を「何ステップ目にどの音が鳴るか」の表にする */
-function compile(song: Song): { steps: Note[][]; length: number } {
-  const steps: Note[][] = [];
-  let length = 0;
-  for (const tr of song.tracks) {
-    let at = 0;
-    for (const tok of tr.notes.split(/\s+/)) {
-      const [pitch, len] = tok.split(':');
-      const n = Number(len);
-      if (pitch !== '-') (steps[at] ??= []).push({ voice: tr.voice, vol: tr.vol, pitch, len: n });
-      at += n;
+function context() {
+  if (!ctx) {
+    try {
+      ctx = new AudioContext({ sampleRate: SAMPLE_RATE });
+    } catch {
+      try { ctx = new AudioContext(); } catch { return null; }
     }
-    length = Math.max(length, at);
+    bus = ctx.createGain();
+    bus.gain.value = volume;
+    bus.connect(ctx.destination);
   }
-  return { steps, length };
+  if (ctx.state === 'suspended' && !document.hidden) void ctx.resume();
+  return ctx;
 }
 
-const waves = new WeakMap<BaseAudioContext, Record<string, PeriodicWave>>();
-// 矩形波のデューティ比を変えるとファミコンらしい細い音になる
-function pulseWave(c: BaseAudioContext, duty: number) {
-  const cache = waves.get(c) ?? {};
-  waves.set(c, cache);
-  const key = String(duty);
-  if (!cache[key]) {
-    const n = 32;
-    const real = new Float32Array(n);
-    const imag = new Float32Array(n);
-    for (let k = 1; k < n; k++) imag[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * duty);
-    cache[key] = c.createPeriodicWave(real, imag);
+const bytes = new Map<string, Promise<ArrayBuffer | null>>();
+function load(url: string) {
+  let p = bytes.get(url);
+  if (!p) {
+    p = fetch(url)
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((b) => {
+        if (!b) return null;
+        const u = new Uint8Array(b);
+        for (let i = 0; i < u.length; i++) u[i] ^= KEY[i % KEY.length];
+        return b;
+      })
+      .catch(() => null);
+    bytes.set(url, p);
   }
-  return cache[key];
+  return p;
 }
 
-const noises = new WeakMap<BaseAudioContext, AudioBuffer>();
-function noise(c: BaseAudioContext) {
-  let b = noises.get(c);
-  if (!b) {
-    b = c.createBuffer(1, c.sampleRate, c.sampleRate);
-    const d = b.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    noises.set(c, b);
+// 展開済みの音は今鳴らしている曲の分だけ持つ
+const decoded = new Map<string, Promise<AudioBuffer | null>>();
+function buffer(c: AudioContext, url: string) {
+  let p = decoded.get(url);
+  if (!p) {
+    p = load(url).then((b) => (b ? c.decodeAudioData(b.slice(0)) : null)).catch(() => null);
+    decoded.set(url, p);
   }
-  return b;
+  return p;
 }
 
-function envelope(c: BaseAudioContext, out: AudioNode, t: number, d: number, v: number) {
-  const g = c.createGain();
-  g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(v, t + 0.005);
-  g.gain.setTargetAtTime(v * 0.6, t + 0.02, 0.08);
-  g.gain.setTargetAtTime(0, t + d, 0.02);
-  g.connect(out);
-  return g;
+function fadeOut(p: Playing | null) {
+  if (!p) return;
+  const g = p.gain.gain;
+  const t = p.gain.context.currentTime;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(0, t + FADE_S);
+  p.src?.stop(t + FADE_S + 0.05);
+  setTimeout(() => {
+    p.gain.disconnect();
+    const keep = wanted && TRACKS[wanted].url;
+    for (const url of decoded.keys()) if (url !== keep) decoded.delete(url);
+  }, (FADE_S + 0.2) * 1000);
 }
 
-function drum(c: BaseAudioContext, out: AudioNode, kind: string, t: number, v: number) {
-  if (kind === 'k') {
-    const o = c.createOscillator();
-    const g = c.createGain();
-    o.frequency.setValueAtTime(160, t);
-    o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
-    g.gain.setValueAtTime(v * 2.5, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
-    o.connect(g).connect(out);
-    o.start(t);
-    o.stop(t + 0.16);
-    return;
-  }
-  const src = c.createBufferSource();
-  src.buffer = noise(c);
-  const f = c.createBiquadFilter();
-  f.type = kind === 's' ? 'bandpass' : 'highpass';
-  f.frequency.value = kind === 's' ? 1800 : 7000;
-  const g = c.createGain();
-  const d = kind === 's' ? 0.12 : 0.04;
-  g.gain.setValueAtTime(v * (kind === 's' ? 2 : 1), t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + d);
-  src.connect(f).connect(g).connect(out);
-  src.start(t, Math.random() * 0.5);
-  src.stop(t + d + 0.01);
+function apply() {
+  const id = enabled ? wanted : null;
+  if (playing?.id === id) return;
+  const prev = playing;
+  fadeOut(prev);
+  playing = null;
+  if (!id) return;
+  const c = context();
+  if (!c || !bus) return;
+  const tr: Track = TRACKS[id];
+  const follow = prev && tr.take && (TRACKS[prev.id] as Track).take === tr.take ? prev : null;
+  const me: Playing = { id, gain: c.createGain() };
+  me.gain.gain.value = 0;
+  me.gain.connect(bus);
+  playing = me;
+  void buffer(c, tr.url).then((buf) => {
+    if (playing !== me || !buf) return;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    src.loopStart = tr.loopStart;
+    src.loopEnd = buf.duration;
+    src.connect(me.gain);
+    const t = c.currentTime;
+    me.gain.gain.setValueAtTime(0, t);
+    me.gain.gain.linearRampToValueAtTime(tr.gain, t + FADE_S);
+    me.at = t;
+    me.from = follow ? position(follow, t) : 0;
+    src.start(t, me.from);
+    me.src = src;
+  });
 }
 
-function play(c: BaseAudioContext, out: AudioNode, n: Note, t: number, stepDur: number) {
-  if (n.voice === 'drum') return drum(c, out, n.pitch, t, n.vol);
-  const d = n.len * stepDur * 0.88;
-  const o = c.createOscillator();
-  if (n.voice === 'tri') o.type = 'triangle';
-  else o.setPeriodicWave(pulseWave(c, n.voice === 'pulse12' ? 0.125 : 0.25));
-  o.frequency.value = freq(n.pitch);
-  o.connect(envelope(c, out, t, d, n.vol));
-  o.start(t);
-  o.stop(t + d + 0.15);
+/** 画面に合う曲を指定する。同じ曲なら続きのまま、違えばフェードで繋ぐ。null で止める */
+export function playBgm(id: BgmId | null) {
+  wanted = id;
+  apply();
 }
 
-const stepSeconds = (song: Song, rate: number) => 30 / song.bpm / rate;
-
-/** 試聴用の書き出し（OfflineAudioContext に一度に流し込む） */
-export function renderSong(c: BaseAudioContext, id: SongId, loops = 1) {
-  const song: Song = SONGS[id];
-  const { steps, length } = compile(song);
-  const dur = stepSeconds(song, 1);
-  for (let k = 0; k < length * loops; k++) steps[k % length]?.forEach((n) => play(c, c.destination, n, k * dur, dur));
-  return length * loops * dur;
-}
-
-const LOOKAHEAD_S = 0.25;
-const TICK_MS = 60;
-
-let current: { id: SongId; out: GainNode; timer: number; rate: number } | null = null;
-
-export function stopBgm() {
-  if (!current) return;
-  const { out, timer } = current;
-  clearInterval(timer);
-  const c = out.context;
-  out.gain.setTargetAtTime(0, c.currentTime, 0.05);
-  setTimeout(() => out.disconnect(), 400);
-  current = null;
-}
-
-export function playBgm(id: SongId) {
-  if (current?.id === id || isMuted()) return;
-  stopBgm();
-  const c = ac();
-  if (!c) return;
-  const song: Song = SONGS[id];
-  const { steps, length } = compile(song);
-  const out = c.createGain();
-  out.connect(c.destination);
-  let step = 0;
-  let next = c.currentTime + 0.05;
-  const me = { id, out, timer: 0, rate: 1 };
-  const tick = () => {
-    while (next < c.currentTime + LOOKAHEAD_S) {
-      if (step >= length) {
-        if (!song.loop) { clearInterval(me.timer); if (current === me) current = null; return; }
-        step = 0;
-      }
-      const dur = stepSeconds(song, me.rate);
-      steps[step]?.forEach((n) => play(c, out, n, next, dur));
-      next += dur;
-      step++;
-    }
-  };
-  tick();
-  me.timer = window.setInterval(tick, TICK_MS);
-  current = me;
-}
-
-/** 曲を止めずにテンポだけ変える（出題中、残り時間が減るほど速くする） */
-export function setBgmRate(rate: number) {
-  if (current) current.rate = rate;
+export function setBgm(on: boolean, vol: number) {
+  enabled = on;
+  volume = vol;
+  if (bus && ctx) bus.gain.setTargetAtTime(vol, ctx.currentTime, 0.05);
+  apply();
 }
 
 // アプリが裏に回ったら止め、戻ったら続きから鳴らす
-document.addEventListener('visibilitychange', () => {
-  const c = current?.out.context as AudioContext | undefined;
-  if (!c) return;
-  if (document.hidden) void c.suspend();
-  else void c.resume();
-});
+const pause = (hidden: boolean) => {
+  if (!ctx) return;
+  void (hidden ? ctx.suspend() : ctx.resume());
+};
+document.addEventListener('visibilitychange', () => pause(document.hidden));
+if (Capacitor.isNativePlatform()) void App.addListener('appStateChange', ({ isActive }) => pause(!isActive));
+
+// 自動再生を止めるブラウザでは、最初のタップまで鳴り始めない
+document.addEventListener('pointerdown', () => { if (ctx?.state === 'suspended' && !document.hidden) void ctx.resume(); }, { capture: true });

@@ -83,8 +83,11 @@
   "settings": {
     "title": "設定",
     "back": "戻る",
+    "bgm": "BGM",
+    "bgmDesc": "相談屋に流れる音楽",
     "sound": "効果音",
     "soundDesc": "正解・不正解などの音",
+    "volume": "{{name}}の音量",
     "theme": "テーマ",
     "themeAuto": "自動",
     "themeLight": "ライト",
@@ -93,7 +96,10 @@
     "privacy": "プライバシーポリシー",
     "contact": "お問い合わせ",
     "mailSubject": "聞き屋ヨミのホンネ相談について",
-    "version": "バージョン {{v}}"
+    "version": "バージョン {{v}}",
+    "music": "音楽",
+    "credit": "OpenTracks「Tender Night」「Fleeting Paradise」",
+    "noCopy": "収録曲の抜き出し・再配布・転載は禁止です。"
   },
   "help": {
     "title": "遊び方",

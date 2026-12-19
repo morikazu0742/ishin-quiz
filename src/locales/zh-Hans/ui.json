@@ -83,8 +83,11 @@
   "settings": {
     "title": "设置",
     "back": "返回",
+    "bgm": "背景音乐",
+    "bgmDesc": "咨询屋里播放的音乐",
     "sound": "音效",
     "soundDesc": "答对、答错等声音",
+    "volume": "{{name}}音量",
     "theme": "主题",
     "themeAuto": "自动",
     "themeLight": "浅色",
@@ -93,7 +96,10 @@
     "privacy": "隐私政策",
     "contact": "联系我们",
     "mailSubject": "关于倾听屋Yomi的真心话咨询",
-    "version": "版本 {{v}}"
+    "version": "版本 {{v}}",
+    "music": "音乐",
+    "credit": "OpenTracks \"Tender Night\", \"Fleeting Paradise\"",
+    "noCopy": "禁止提取、再分发或转载本应用中的音乐。"
   },
   "help": {
     "title": "玩法",
