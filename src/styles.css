@@ -626,3 +626,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .chest .ledger nav{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:8px;border-top:1px dashed rgb(110 84 52 / .5)}
 .chest .ledger .pagelink{min-height:0;padding:4px 0;border:0;background:none;box-shadow:none;color:#6e3c20;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .chest .ledger .stamp.logged{bottom:auto;top:52px}
+.speaker{position:relative}
+.speaker.flustered .avatar{animation:fluster .07s linear .32s 8}
+@keyframes fluster{25%{transform:translateX(-2px) rotate(-4deg)}75%{transform:translateX(2px) rotate(4deg)}}
+.speaker .sweat{position:absolute;left:42px;top:-4px;width:11px;height:11px;background:#9ad6ff;border:2px solid #2b1f18;border-radius:0 50% 50% 50%;rotate:45deg;animation:sweat 1.4s ease-in .35s both}
+@keyframes sweat{0%{opacity:0;transform:translate(-4px,-4px)}20%{opacity:1;transform:none}100%{opacity:1;transform:translate(5px,5px)}}
+.speaker .gulp{margin-left:auto;align-self:flex-start;padding:2px 10px;border:2px solid #6e5434;border-radius:12px;background:var(--card);color:#6e3c20;font-size:13px;font-weight:800;white-space:nowrap;animation:pop .3s ease-out .4s both}
