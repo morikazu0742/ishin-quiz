@@ -21,7 +21,8 @@ import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresO
 import { Zukan } from './Zukan';
 import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
 import { ANSWERS, CHARS, CHAR_COLORS, FINAL, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type RegularId, type SoloQuestion } from './chars';
-import { finalMet, markMaster } from './final';
+import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
+import { Seal } from './Seal';
 
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
@@ -231,6 +232,13 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     return () => ids.forEach(clearTimeout);
   }, [waiting, pick, limit]);
 
+  const [revealed, setRevealed] = useState(finalRevealed);
+  const unveiling = !revealed && finalMet() && group === 'mystery' && !rounds;
+  useEffect(() => {
+    if (!unveiling) return;
+    const ids = [setTimeout(() => SE.shatter(), 350), setTimeout(() => { revealFinal(); setRevealed(true); }, 1600)];
+    return () => ids.forEach(clearTimeout);
+  }, [unveiling]);
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
   const locked = char !== null && LOCKED.includes(char);
   const counted = ASK_AD && !locked;
@@ -327,7 +335,13 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             ))}
           </div>
           <div className="cast" role="radiogroup" aria-label={t('pick')}>
-            {GROUPS.find((g) => g.id === group)!.chars.filter((c) => c !== FINAL || finalMet()).map((c) => (
+            {GROUPS.find((g) => g.id === group)!.chars.map((c) => c === FINAL && !finalMet() ? (
+              <button key={c} role="radio" aria-checked={false} className="sealed" disabled>
+                <Seal id={c} size={56} sealed breaking={false} />
+                <b>{t('final.sealed')}</b>
+                <small>{t('final.hint')}</small>
+              </button>
+            ) : (
               <button
                 key={c}
                 role="radio"
@@ -335,8 +349,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
                 style={c === char ? { borderColor: CHAR_COLORS[c] } : undefined}
                 onClick={() => choose(c)}
               >
-                <Avatar id={c} size={56} />
-                <b>{name(c)}</b>
+                {c === FINAL ? <Seal id={c} size={56} sealed={false} breaking={!revealed} /> : <Avatar id={c} size={56} />}
+                <b className={c === FINAL && !revealed ? 'unveil' : undefined}>{name(c)}</b>
                 <small>{t(`chars.${c}.profile`)}</small>
                 {treasuresOf(c).length > 0 && <small className="got">{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</small>}
                 {(HARD.includes(c) || (ASK_AD && LOCKED.includes(c))) && (
