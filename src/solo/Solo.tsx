@@ -353,7 +353,6 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       <section id="solo" className="book">
         <div className="ph">
           <button className="ib" aria-label={t('back')} onClick={() => { SE.tap(); onExit(); }}><BackIcon /></button>
-          <h2>{t('title')}</h2>
           <button className="recbtn" onClick={() => { SE.tap(); setRecords(true); }}>🏆 {t('records.btn')}</button>
         </div>
         <div className="groups" role="tablist">
@@ -367,13 +366,14 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
           {(() => {
             const c = PAGES[page];
             const sealed = c === FINAL && !finalMet();
-            const sketch = SKETCHES[c];
+            // 最後の相談者は、影が砕けて正体が出るまで似顔絵を見せない
+            const face = c === FINAL && !revealed ? undefined : SKETCHES[c];
             return (
               <div className="pg" style={{ '--tilt': `${(page % 3) - 1}deg` } as CSSProperties}>
                 <p className="chap">{t(`groups.${groupOf(c)}`)}</p>
                 <div className="sitter">
-                  <figure className={sketch ? 'portrait' : 'portrait px'}>
-                    {sketch ? <img src={sketch} alt="" draggable={false} />
+                  <figure className={face ? 'portrait' : 'portrait px'}>
+                    {face ? <img src={face} alt="" draggable={false} />
                       : c === FINAL ? <Seal id={c} size={104} sealed={sealed} breaking={!sealed && !revealed} />
                         : <Avatar id={c} size={104} />}
                   </figure>

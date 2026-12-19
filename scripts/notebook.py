@@ -3,7 +3,7 @@
   python3 scripts/notebook.py book 閉じた手帳.jpg めくり1.jpg めくり2.jpg
       マゼンタ背景のドット絵手帳を元のマス目（96×128）に戻し、3コマ横並びの src/assets/notebook.png にする
   python3 scripts/notebook.py sketch 似顔絵.png <charId>
-      灰色の紙＋白いふちの鉛筆画から線だけを抜き、src/assets/sketch/<charId>.webp にする
+      鉛筆画（白い紙、または灰色の紙＋白いふち）から線だけを抜き、src/assets/sketch/<charId>.webp にする
   python3 scripts/notebook.py font
       手書き風フォント（Klee One）を各言語の名前・肩書き・帳面の文言だけに絞って woff2 にする
 """
@@ -46,18 +46,37 @@ def book(paths: list[str]) -> None:
 
 
 def sketch(path: str, char: str) -> None:
-    im = Image.open(path).convert('L')
-    # 白いふちの内側を似顔絵の範囲にする。濃い髪で途切れるふちを閉じてから外側を塗りつぶす
-    small = im.resize((256, 256), Image.BOX)
-    edge = small.point(lambda v: 255 if v > 205 else 0).filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.MinFilter(19))
-    pad = Image.new('L', (258, 258), 0)
-    pad.paste(edge, (1, 1))
-    ImageDraw.floodfill(pad, (0, 0), 128)
-    inside = pad.crop((1, 1, 257, 257)).point(lambda v: 0 if v == 128 else 255)
-    mask = inside.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2.5)).resize(im.size, Image.BICUBIC)
+    src = Image.open(path)
+    if src.mode in ('RGBA', 'LA', 'P'):
+        # 背景が透明な絵は白い紙に置いてから線を抜く
+        src = src.convert('RGBA')
+        paper = Image.new('RGBA', src.size, 'white')
+        paper.alpha_composite(src)
+        src = paper
+    im = src.convert('L')
     a = np.asarray(im, np.float32)
-    alpha = (np.clip((240 - a) / 200, 0, 1) * np.asarray(mask, np.float32)).astype(np.uint8)
-    out = Image.merge('LA', (Image.new('L', im.size, 44), Image.fromarray(alpha))).convert('RGBA').resize((512, 512), Image.LANCZOS)
+    rim = np.concatenate([a[:8].ravel(), a[-8:].ravel(), a[:, :8].ravel(), a[:, -8:].ravel()])
+    if np.median(rim) > 225:
+        # 白い紙に描いた絵はそのまま線を抜く
+        mask = np.ones_like(a)
+    else:
+        # 灰色の紙＋白いふちの絵は、ふちの内側だけを使う。濃い髪で途切れるふちを閉じてから外側を塗りつぶす
+        small = im.resize((256, 256), Image.BOX)
+        edge = small.point(lambda v: 255 if v > 205 else 0).filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.MinFilter(19))
+        pad = Image.new('L', (258, 258), 0)
+        pad.paste(edge, (1, 1))
+        ImageDraw.floodfill(pad, (0, 0), 128)
+        inside = pad.crop((1, 1, 257, 257)).point(lambda v: 0 if v == 128 else 255)
+        m = inside.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2.5)).resize(im.size, Image.BICUBIC)
+        mask = np.asarray(m, np.float32) / 255
+    alpha = Image.fromarray((np.clip((240 - a) / 200, 0, 1) * mask * 255).astype(np.uint8))
+    # 縦長の絵は幅いっぱいの正方形を、描いてあるところの少し上から切り出す
+    w, h = im.size
+    if h > w:
+        top = alpha.point(lambda v: 255 if v > 60 else 0).getbbox()[1]
+        box = (0, min(max(0, top - w // 20), h - w), w, min(max(0, top - w // 20), h - w) + w)
+        alpha = alpha.crop(box)
+    out = Image.merge('LA', (Image.new('L', alpha.size, 44), alpha)).convert('RGBA').resize((512, 512), Image.LANCZOS)
     dest = ASSETS / 'sketch' / f'{char}.webp'
     dest.parent.mkdir(exist_ok=True)
     out.save(dest, quality=82, method=6)
