@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SE } from '../lib/sound';
 import counter from '../assets/counter.png';
 import countertop from '../assets/countertop.png';
-import room from '../assets/room-empty.png';
+import room from '../assets/room-tall.png';
 import { Chibi } from './Avatar';
 import { Gift, giftKind } from './Gift';
 import { Pixel } from './Pixel';
@@ -24,7 +24,8 @@ export interface Prize {
 type Phase = 'place' | 'bow' | 'open' | 'log';
 
 // 相談者がカウンターに包みを置く → ヨミが会釈して受け取る → タップで包みが開く → 相談記録に書き留めてハンコ
-export function Chest({ prize, start = 'place', onClose, onZukan }: { prize: Prize; start?: Phase; onClose: () => void; onZukan: () => void }) {
+/** brief: 明細書のあとの包み。開いて品を見せたら、帳面には記入せずタップで閉じる */
+export function Chest({ prize, start = 'place', brief = false, onClose, onZukan }: { prize: Prize; start?: Phase; brief?: boolean; onClose: () => void; onZukan?: () => void }) {
   const { t } = useTranslation('solo');
   const [phase, setPhase] = useState<Phase>(start);
   const [stamped, setStamped] = useState(false);
@@ -36,7 +37,7 @@ export function Chest({ prize, start = 'place', onClose, onZukan }: { prize: Pri
       const id = setTimeout(() => setPhase('bow'), BOW_MS);
       return () => clearTimeout(id);
     }
-    if (phase === 'open') {
+    if (phase === 'open' && !brief) {
       const id = setTimeout(() => setPhase('log'), LOG_MS);
       return () => clearTimeout(id);
     }
@@ -44,10 +45,11 @@ export function Chest({ prize, start = 'place', onClose, onZukan }: { prize: Pri
       const id = setTimeout(() => { SE.don(); setStamped(true); }, STAMP_MS);
       return () => clearTimeout(id);
     }
-  }, [phase]);
+  }, [phase, brief]);
 
   const tap = () => {
     if (phase === 'place' || phase === 'bow') { SE.flip(); setPhase('open'); }
+    else if (brief) { SE.tap(); onClose(); }
   };
 
   return (
@@ -78,7 +80,7 @@ export function Chest({ prize, start = 'place', onClose, onZukan }: { prize: Pri
           <p className={isNew ? 'new' : 'dup'}>{isNew ? t('new') : t('dup', { n: shards })}</p>
           {stamped && <b className="stamp logged">{t('logged')}</b>}
           <nav>
-            <button className="pagelink" onClick={() => { SE.tap(); onZukan(); }}>{t('toZukan')} ›</button>
+            {onZukan && <button className="pagelink" onClick={() => { SE.tap(); onZukan(); }}>{t('toZukan')} ›</button>}
             <button className="pagelink" onClick={() => { SE.tap(); onClose(); }}>{t('close')}</button>
           </nav>
         </div>
@@ -87,6 +89,7 @@ export function Chest({ prize, start = 'place', onClose, onZukan }: { prize: Pri
         <div className="tap">
           <p>{opened ? t(`items.${treasure.id}`) : t('chestLeft', { name: t(`chars.${treasure.char}.name`) })}</p>
           {!opened && <p className="hint">{t('chestTap')}</p>}
+          {opened && brief && <p className="hint back">{t('backTap')}</p>}
         </div>
       )}
     </div>

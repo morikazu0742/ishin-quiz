@@ -13,7 +13,6 @@ import { Chest, type Prize } from './Chest';
 import { Records, loadBest, saveBest } from './Records';
 import { Receipt } from './Receipt';
 import counterImg from '../assets/counter.png';
-import roomEmpty from '../assets/room-empty.png';
 import { Story } from './Story';
 import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
@@ -26,6 +25,8 @@ import { Gift } from './Gift';
 import { Pixel } from './Pixel';
 import { Notebook, Scrawl } from './Notebook';
 import { SKETCHES } from './sketches';
+import { Hearing } from './Hearing';
+import { HEARING_LIES, hearingOf, hearingParts, type HearingQuestion } from './hearing';
 
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
@@ -75,6 +76,9 @@ function AdAsk({ char, onDone, onCancel }: { char: CharId; onDone: () => void; o
   );
 }
 
+/** 相談中から明細書まで同じ店内を背景にして、場面がつながって見えるようにする */
+const RoomBg = () => <i className="roombg" aria-hidden="true" />;
+
 function Ready({ char, n, first, onGo }: { char: CharId; n: number; first: boolean; onGo: () => void }) {
   const { t } = useTranslation('solo');
   useEffect(() => {
@@ -83,6 +87,7 @@ function Ready({ char, n, first, onGo }: { char: CharId; n: number; first: boole
   }, [onGo]);
   return (
     <section id="solo" className="ready" onClick={() => { SE.tap(); onGo(); }}>
+      <RoomBg />
       <p className="lbl">{t(first ? 'tutorialStart' : 'arrive', { name: t(`chars.${char}.name`), n })}</p>
       <h2>{t('title')}</h2>
       <p className="bubble" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.ready`)}</p>
@@ -108,7 +113,20 @@ interface Round {
   parts: number[];
   bonus: number;
   combo: number;
+  /** タテマエ見抜き→トゥルースヒアリングの2フェーズの問題。spot は相談者の何番目の発言か */
+  hear?: true;
+  spotMs?: number;
+  pickMs?: number;
+  /** 答えたあとのヨミのひとこと（翻訳キー） */
+  say?: string;
 }
+
+/** 正解・不正解それぞれ3つから、直前の問題と同じセリフにならないように選ぶ */
+const SAYS = 3;
+const pickSay = (hit: boolean, prev?: string) => {
+  const keys = Array.from({ length: SAYS }, (_, n) => `yomiSay.${hit ? 'hit' : 'miss'}.${n}`).filter((k) => k !== prev);
+  return keys[Math.floor(Math.random() * keys.length)];
+};
 
 /** ぼんやり→はっきりの順は保ち、ウソはどこにでも入る（最後が本当と決まっていると見抜けるため） */
 const hintOrder = () => {
@@ -134,6 +152,9 @@ const newRounds = (tutorial = false): Round[] =>
 const finalRounds = (): Round[] =>
   shuffle(OWN_ANSWERS[FINAL]!.map((_, q) => q)).map((q) => ({ q, own: true, order: shuffle([0, 1, 2, 3]), hints: hintOrder(), pick: null, spot: null, points: 0, parts: NO_PARTS, bonus: 0, combo: 0 }));
 
+const hearRounds = (qs: HearingQuestion[]): Round[] =>
+  shuffle(qs.map((_, q) => q)).map((q) => ({ q, hear: true, order: shuffle([0, 1, 2, 3]), hints: [], pick: null, spot: null, points: 0, parts: NO_PARTS, bonus: 0, combo: 0 }));
+
 const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, spot: null, points: 0, parts: NO_PARTS, bonus: 0, combo: 0 }));
 
 const sum = (xs: number[]) => xs.reduce((a, v) => a + v, 0);
@@ -158,7 +179,12 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const questions = t('questions', { returnObjects: true }) as SoloQuestion[];
   const own = td('own', { returnObjects: true }) as Partial<Record<CharId, OwnQuestion[]>>;
   const name = (c: CharId) => t(`chars.${c}.name`);
+  const hearingFor = (c: CharId | null) => (c ? hearingOf(t, c) : null);
   const item = (r: Round, c: CharId) => {
+    if (r.hear) {
+      const h = hearingFor(c)![r.q];
+      return { q: t('hearing.cut') + h.ask, o: h.o, hints: [] as string[], reason: h.reason, answer: 0 };
+    }
     if (!r.own) {
       const qd = questions[r.q];
       const rc = c as RegularId;
@@ -168,7 +194,12 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     return { ...qd, answer: OWN_ANSWERS[c]![r.q] };
   };
 
-  const [rounds, setRounds] = useState<Round[] | null>(() => (startDaily ? dailyGame() : tutorial ? newRounds(true).slice(0, PRACTICE_N) : null));
+  const [rounds, setRounds] = useState<Round[] | null>(() => {
+    if (startDaily) return dailyGame();
+    if (!tutorial) return null;
+    const h = hearingFor(TUTORIAL_CHAR);
+    return (h ? hearRounds(h) : newRounds(true)).slice(0, PRACTICE_N);
+  });
   const [i, setI] = useState(0);
   const [done, setDone] = useState(false);
   const [billed, setBilled] = useState(false);
@@ -194,13 +225,15 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [records, setRecords] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
   const [story, setStory] = useState<'intro' | 'truth' | null>(null);
+  /** 包みを開いたあと帳面へ戻る途中（まだ見ていない真相があれば先に見せる） */
+  const [leaving, setLeaving] = useState(false);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
 
   const current = rounds && char && !ready && !done ? rounds[i] : null;
   const scene = zukan || !rounds || !char ? 'top' : done || story === 'truth' ? 'truth' : 'think';
   useEffect(() => playBgm(scene), [scene]);
-  const waiting = current?.pick === null;
+  const waiting = current?.pick === null && !current.hear;
 
   const pick = useCallback((k: number) => {
     if (!char) return;
@@ -213,7 +246,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       (hit ? SE.ok : SE.ng)();
       const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
       const parts = hit ? partsFor(left, combo, mult) : NO_PARTS;
-      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, parts, points: parts.reduce((a, v) => a + v, 0) } : x));
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, parts, points: parts.reduce((a, v) => a + v, 0), say: pickSay(hit, rs[i - 1]?.say) } : x));
     });
   }, [char, i, limit, boost.score]);
 
@@ -228,6 +261,21 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       if (caught) SE.gulp();
       else SE.ng();
       return rs.map((x, n) => (n === i ? { ...x, spot: h, bonus: caught ? Math.round(SPOT_BONUS * mult) : 0 } : x));
+    });
+  };
+
+  const lieOf = (r: Round) => (r.hear ? HEARING_LIES[char!]![r.q] : LIE);
+  const hearSpot = (k: number, ms: number) =>
+    setRounds((rs) => rs && (rs[i].spot !== null ? rs : rs.map((x, n) => (n === i ? { ...x, spot: k, spotMs: ms } : x))));
+  const hearPick = (k: number, ms: number) => {
+    const mult = boost.score ? SCORE_MULT : 1;
+    setRounds((rs) => {
+      if (!rs || rs[i].pick !== null) return rs;
+      const r = rs[i];
+      const hit = k === 0;
+      const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
+      const parts = hearingParts(hit, r.spot === lieOf(r), r.spotMs ?? 0, ms, mult, boost.time ? TIME_MULT : 1);
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, pickMs: ms, combo, parts, points: sum(parts), say: pickSay(hit, rs[i - 1]?.say) } : x));
     });
   };
 
@@ -287,7 +335,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setNote('');
     setCoachOn(false);
     setPractice(false);
-    setAsking(false); setPrize(null); setDaily(false); setRounds(char === FINAL ? finalRounds() : newRounds()); setI(0); setDone(false); setReady(true);
+    setAsking(false); setPrize(null); setDaily(false); const h = hearingFor(char);
+    setRounds(char === FINAL ? finalRounds() : h ? hearRounds(h) : newRounds()); setI(0); setDone(false); setReady(true);
     if (char && hasEpisode(char) && !solved(char)) setStory('intro');
   };
   const go = useCallback(() => setReady(false), []);
@@ -464,6 +513,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         onDone={() => {
           if (story === 'truth') markSolved(char);
           setStory(null);
+          if (leaving) { setLeaving(false); quit(); }
           window.scrollTo(0, 0);
         }}
       />
@@ -475,11 +525,14 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const isHit = (r: Round) => r.pick === item(r, char).answer;
   const hits = rounds.filter(isHit).length;
   const score = rounds.reduce((a, r) => a + r.points + r.bonus, 0);
-  const spotted = rounds.filter((r) => r.spot === LIE).length;
+  const spotted = rounds.filter((r) => r.spot === lieOf(r)).length;
 
   if (done) {
     const total = rounds.length;
     const rate = hits / total;
+    const heard = rounds[0].hear;
+    const fee = (k: number) => sum(rounds.map((r) => r.parts[k] ?? 0));
+    const secs = (ms: (r: Round) => number | undefined) => (sum(rounds.map((r) => ms(r) ?? 0)) / 1000).toFixed(1);
     const truthOpen = episode && hits >= TRUTH_HITS;
     const askTruth = () => {
       if (!episode) return;
@@ -487,14 +540,25 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       if (truthOpen) setStory('truth');
       else setYomiSays(true);
     };
+    const leave = () => {
+      setPrize(null);
+      if (truthOpen && !solved(char)) { setLeaving(true); setStory('truth'); }
+      else quit();
+    };
     return (
       <section id="res" className={billed ? undefined : 'billing'}>
+        <RoomBg />
         <div className={`billwrap${truthOpen ? ' can' : ''}`} onClick={episode ? askTruth : undefined}>
           <Receipt
-            rows={[
-              [t('bill.base', { n: hits }), sum(rounds.map((r) => r.parts[0]))],
-              [t('bill.speed'), sum(rounds.map((r) => r.parts[1]))],
-              [t('bill.streak'), sum(rounds.map((r) => r.parts[2]))],
+            rows={heard ? [
+              [t('bill.base', { n: hits }), fee(0)],
+              [t('bill.spot', { n: spotted }), fee(2)],
+              [t('bill.spotTime', { s: secs((r) => r.spotMs) }), fee(3)],
+              [t('bill.truthTime', { s: secs((r) => r.pickMs) }), fee(1)],
+            ] : [
+              [t('bill.base', { n: hits }), fee(0)],
+              [t('bill.speed'), fee(1)],
+              [t('bill.streak'), fee(2)],
               [t('bill.spot', { n: spotted }), sum(rounds.map((r) => r.bonus))],
             ]}
             total={score}
@@ -505,7 +569,6 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
         <div className={`desk${billed ? ' in' : ''}`}>
-          <img className="room" src={roomEmpty} alt="" />
           <button type="button" className={`host${truthOpen ? ' can' : ''}`} onClick={askTruth} disabled={!episode} aria-label={t('story.yomi')}>
             <Chibi id="yomi" mood={yomiSays ? 'miss' : 'idle'} />
           </button>
@@ -524,27 +587,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         {prize && !chestOpen && <p className="deskhint">☝ {t('chestTap')}</p>}
         {truthOpen && <p className="deskhint">{t('story.tapTruth')}</p>}
-        <ul className="log">
-          {rounds.map((r, k) => {
-            const qd = item(r, char);
-            return (
-              <li key={k}>
-                <b>{qd.q}</b>
-                {t('log', { name: name(char), answer: qd.o[qd.answer] })}
-                <span className={isHit(r) ? 'ok' : 'ng'}>{isHit(r) ? '○' : '×'}</span>
-              </li>
-            );
-          })}
-        </ul>
-        <button className="go" onClick={quit}>{t(practice ? 'practiceGo' : 'again')}</button>
-        {prize && chestOpen && (
-          <Chest
-            prize={prize}
-            start="open"
-            onClose={() => setPrize(null)}
-            onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); }}
-          />
-        )}
+        {!prize && <button className="go" onClick={quit}>{t(practice ? 'practiceGo' : 'again')}</button>}
+        {prize && chestOpen && <Chest prize={prize} start="open" brief onClose={leave} />}
       </section>
     );
   }
@@ -583,13 +627,39 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     return k === r.pick ? 'mine' : 'dim';
   };
 
+  const bar = (
+    <div className="bar">
+      <span>{t('qno', { n: i + 1, total: rounds.length })}</span>
+      <div className="dots">{rounds.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>
+      <button className="quit" onClick={quit}>{t('quit')}</button>
+    </div>
+  );
+
+  if (r.hear) {
+    return (
+      <section id="solo" className="hearing">
+        <RoomBg />
+        {bar}
+        <Hearing
+          key={i}
+          q={hearingFor(char)![r.q]}
+          lie={lieOf(r)}
+          order={r.order}
+          char={char}
+          name={name(char)}
+          state={{ spot: r.spot, pick: r.pick }}
+          onSpot={hearSpot}
+          onPick={hearPick}
+          say={r.say ? t(r.say) : ''}
+          footer={<button className="go" onClick={next}>{t(i + 1 < rounds.length ? 'next' : 'seeResult')}</button>}
+        />
+      </section>
+    );
+  }
+
   return (
     <section id="solo" className={answered ? 'docked' : undefined}>
-      <div className="bar">
-        <span>{t('qno', { n: i + 1, total: rounds.length })}</span>
-        <div className="dots">{rounds.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>
-        <button className="quit" onClick={quit}>{t('quit')}</button>
-      </div>
+      {bar}
       <div className="timer">
         <div className="track">
           {HINT_AT_S.slice(1).map((s) => <b key={s} className="tick" style={{ left: `${(s / limit) * 100}%` }} />)}
@@ -655,8 +725,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         {answered && (
           <div style={{ marginTop: 16 }}>
-            <p className={`verdict ${ok ? 'ok' : 'ng'}`}>
-              {t(ok ? 'hit' : r.pick === TIME_UP ? 'timeUp' : 'miss')}
+            <p className={`verdict yomisay ${ok ? 'ok' : 'ng'}`}>
+              {r.pick === TIME_UP ? t('timeUp') : r.say && t(r.say)}
               {ok && <span className="pts">{t('plus', { n: r.points })}</span>}
               {r.combo >= 2 && <span className="combo">{t('combo', { n: r.combo })}</span>}
             </p>

@@ -2953,5 +2953,18 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "{{n}} / {{total}}"
-  }
+  },
+  "yomiSay": {
+    "hit": [
+      "I heard it. Your real voice.",
+      "Got it. I can see past the front.",
+      "Heh. Just as I read it."
+    ],
+    "miss": [
+      "Slipped up… my read's still soft.",
+      "Your real feelings slipped right past me.",
+      "Hm, so that's your move. Not bad."
+    ]
+  },
+  "backTap": "Tap to return to the notebook"
 }
