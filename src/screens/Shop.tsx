@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
-import ledger from '../assets/prop-ledger.png';
-import letter from '../assets/prop-letter.png';
+import lanternOn from '../assets/prop-lantern-0.png';
+import mailboxEmpty from '../assets/prop-mailbox-0.png';
+import mailboxFull from '../assets/prop-mailbox-1.png';
 import signboard from '../assets/prop-sign.png';
 import shop from '../assets/shop.png';
 import walk from '../assets/walk.png';
@@ -39,6 +40,9 @@ const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
 
 /** walk.png は6列。ユーザーが1キャラずつ描き直した歩きはコマ数がまちまちなので、使う列数をキャラごとに持つ */
+/** 読んだお知らせの文面。文面が変わると郵便受けに手紙が差さる */
+const NEWS_READ = 'ishinNewsRead';
+
 const WALK_COLS = 6;
 const WALK_FRAMES: Partial<Record<CharId, number>> = { oji: 5, eng: 5 };
 
@@ -113,10 +117,17 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
     return () => ids.forEach(clearTimeout);
   }, [entering, onEntered]);
 
+  const newsKey = (t('news.items', { returnObjects: true }) as string[]).join('\n');
+  const [newsRead, setNewsRead] = useState(() => localStorage.getItem(NEWS_READ) === newsKey);
+  const readNews = () => {
+    localStorage.setItem(NEWS_READ, newsKey);
+    setNewsRead(true);
+    onNews();
+  };
   const props = [
     { id: 'sign', src: signboard, label: t('title.help'), go: onHelp },
-    { id: 'ledger', src: ledger, label: t('title.settings'), go: onSettings },
-    { id: 'letter', src: letter, label: t('news.title'), go: onNews },
+    { id: 'lantern', src: lanternOn, label: t('title.settings'), go: onSettings },
+    { id: 'mailbox', src: newsRead ? mailboxEmpty : mailboxFull, label: t('news.title'), go: readNews },
   ];
   const useProp = (go: () => void) => {
     SE.tap();

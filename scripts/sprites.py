@@ -168,18 +168,25 @@ def sheet(rows):
     return out
 
 
-PROPS = ['sign', 'ledger', 'letter']
+PROPS = ['sign']
+# 2つの状態が横に並んだ小物（郵便受け=空/手紙入り、ランタン=点灯/消灯）→ prop-{name}-0.png, -1.png
+PAIRS = ['mailbox', 'lantern']
 
 
-def prop(name):
-    """店先に置く小物（看板・帳面・手紙）。余白を切って 1/4 に縮める。小さく表示するのでドットは補間で滑らかにする"""
-    img = Image.open(root / f'resources/props/{name}.png').convert('RGBA')
+def prop(name, img=None, scale=4):
+    """店先に置く小物。余白を切って 1/scale に縮める。小さく表示するのでドットは補間で滑らかにする"""
+    img = img or Image.open(root / f'resources/props/{name}.png').convert('RGBA')
     a = np.asarray(img).copy()
     a[a[..., 3] < 128] = 0
     a[..., 3] = np.where(a[..., 3] > 0, 255, 0)
     img = Image.fromarray(a)
     img = img.crop(img.getbbox())
-    return img.resize((img.width // 4, img.height // 4), Image.LANCZOS)
+    return img.resize((img.width // scale, img.height // scale), Image.LANCZOS)
+
+
+def pair(name):
+    a = np.asarray(Image.open(root / f'resources/props/{name}.png').convert('RGBA'))
+    return [prop(name, Image.fromarray(a[:, x0:x1]), 2) for x0, x1 in split_figs(a, 1)]
 
 
 DOOR_W = 96
@@ -222,6 +229,9 @@ def build():
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
     for name in PROPS:
         prop(name).save(OUT / f'prop-{name}.png')
+    for name in PAIRS:
+        for k, img in enumerate(pair(name)):
+            img.save(OUT / f'prop-{name}-{k}.png')
     room = Image.open(root / 'resources/bg/room.png')
     room.save(OUT / 'room.png')
     Image.open(root / 'resources/bg/room-empty.png').save(OUT / 'room-empty.png')

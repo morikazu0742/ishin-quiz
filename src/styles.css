@@ -726,8 +726,10 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .prop img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 1px rgb(0 0 0 / .5))}
 .shop .prop:active img{transform:scale(.94)}
 .shop .prop.sign{left:24.5%;top:39.7%;width:17%}
-.shop .prop.ledger{left:17%;top:69.2%;width:10%}
-.shop .prop.letter{left:30%;top:69.1%;width:6.5%;rotate:-8deg}
+/* ランタンは背景に描かれた扉横の灯りに重ねる。人物より奥なので、ヨミが前に来ると隠れる */
+.shop .prop.lantern{left:54.6%;top:52.6%;width:9.4%}
+.shop .prop.mailbox{left:17.5%;top:68.6%;width:8.5%}
+.shop .fig{pointer-events:none}
 .shop .prop img{animation:propGlow 2s ease-in-out infinite}
 @keyframes propGlow{50%{filter:drop-shadow(0 0 5px rgb(255 214 140 / .95)) drop-shadow(0 0 2px #fff3c4)}}
 .shop .say.sky{top:28.9%}
