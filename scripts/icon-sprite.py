@@ -1,6 +1,5 @@
 """アプリアイコン（ヨミの顔＋吹き出し）をドット絵で作る: python3 scripts/icon-sprite.py
-yomi.png（chars-sprite.py で作る）から顔を切り出し、resources/ 以下の各サイズを書き出す。"""
-import importlib.util
+yomi.png（sprites.py で作る）から顔を切り出し、resources/ 以下の各サイズを書き出す。"""
 from pathlib import Path
 
 import numpy as np
@@ -8,13 +7,9 @@ from PIL import Image, ImageDraw, ImageFilter
 
 here = Path(__file__).parent
 root = here.parent
-spec = importlib.util.spec_from_file_location('chars_sprite', here / 'chars-sprite.py')
-cs = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(cs)
-rgb = lambda h: (*cs.rgb(h), 255)
-INK = rgb(cs.INK)
-WHITE = rgb(cs.RAMPS['white'][0])
-BG = rgb('#2d4a39')
+INK = (26, 20, 24, 255)
+WHITE = (255, 255, 255, 255)
+BG = (45, 74, 57, 255)
 
 # アダプティブアイコンの前景は 108dp。1dp = 1 マスで描き、丸く切られても欠けない中央 66dp に収める
 N = 108
@@ -30,9 +25,16 @@ def foreground():
     img = Image.new('RGBA', (N, N))
     img.paste(INK, (0, 0), edge)
     img.paste(WHITE, (0, 0), shape)
-    # ヨミの顔は2倍（1マス = 2dp）にして小さい画面でも表情を読めるようにする
-    head = Image.open(root / 'src/assets/yomi.png').crop((12, 0, 36, 22))
-    img.alpha_composite(head.resize((48, 44), Image.NEAREST), (30, 28))
+    a = np.asarray(Image.open(root / 'src/assets/yomi.png').crop((0, 0, 64, 124)))
+    ys, xs = np.nonzero(a[..., 3])
+    top = ys.min()
+    head = xs[ys < top + 26]
+    cx = (head.min() + head.max()) // 2
+    face = Image.fromarray(a).crop((cx - 21, top - 1, cx + 21, top + 41))
+    # 吹き出しからはみ出す肩は切る
+    clip = Image.new('L', (N, N))
+    clip.paste(shape.crop((33, 28, 75, 70)), (0, 0))
+    img.paste(face, (33, 28), Image.fromarray(np.minimum(np.asarray(face)[..., 3], np.asarray(clip.crop((0, 0, 42, 42))))))
     return img
 
 

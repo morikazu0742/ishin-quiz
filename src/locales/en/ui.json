@@ -180,9 +180,10 @@
     "album": "Card Album",
     "albumDesc": "See the cards you earned by syncing",
     "sub": "Welcome to the shop that hears what people really mean",
-    "sign": "YOMI · LISTENER",
+    "sign": "YOMI",
     "shopAlt": "The front of Yomi's listening shop, with Yomi and today's visitor",
-    "yomi": "Welcome. What's on your mind today?"
+    "yomi": "Welcome. What's on your mind today?",
+    "sky": "…Wonder who drops by tonight."
   },
   "online": {
     "title": "Online room",
