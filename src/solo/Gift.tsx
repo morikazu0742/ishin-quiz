@@ -12,9 +12,11 @@ const ART = {
 
 const PAPER_BAG = new Set(['eng', 'ol', 'jk', 'kid', 'univ', 'tokyo', 'osaka', 'rei', 'luna']);
 
+export const giftKind = (char?: string) => (char && PAPER_BAG.has(char) ? 'bag' : 'furoshiki');
+
 /** お礼の品の包み。若い人・都会の人は紙袋、それ以外は風呂敷で持ってくる。scale は元絵1ドットあたりの px */
 export function Gift({ char, open = false, scale, className }: { char?: string; open?: boolean; scale: number; className?: string }) {
-  const kind = char && PAPER_BAG.has(char) ? 'bag' : 'furoshiki' as const;
+  const kind = giftKind(char);
   const [src, w, h] = ART[open ? (`${kind}Open` as const) : kind];
   return <img className={`gift ${className ?? ''}`} src={src} alt="" width={w * scale} height={h * scale} />;
 }
