@@ -177,7 +177,7 @@
     "title": "News",
     "items": [
       "The shop front got a makeover. Tap the door to step inside",
-      "The sign shows how to play, the lantern by the door opens settings, and the mailbox holds the news",
+      "The sign shows how to play, the lantern by the door opens settings, and the letters on the street hold the news",
       "One visitor drops by each day. Hear them out, and the next one comes tomorrow"
     ],
     "contact": "Need help? Contact us",
@@ -196,13 +196,10 @@
     "album": "Card Album",
     "albumDesc": "See the cards you earned by syncing",
     "sub": "Welcome to the shop that hears what people really mean",
-    "sign": "YOMI",
     "shopAlt": "The front of Yomi's listening shop, where Yomi is having a coffee",
     "next": "Looks like the next visitor comes tomorrow.",
-    "listen": "Tap to hear them out",
     "come": "Come on in.",
     "enterShop": "Enter the shop",
-    "tapEnter": "Tap to step inside",
     "yomi": "Welcome. What's on your mind today?",
     "sky": "…Wonder who drops by tonight."
   },

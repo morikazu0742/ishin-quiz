@@ -4,8 +4,8 @@ import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
 import lanternOn from '../assets/prop-lantern-0.png';
-import mailboxEmpty from '../assets/prop-mailbox-0.png';
-import mailboxFull from '../assets/prop-mailbox-1.png';
+import lettersPile from '../assets/prop-letters-0.png';
+import letterOne from '../assets/prop-letters-1.png';
 import signboard from '../assets/prop-sign.png';
 import shop from '../assets/shop.png';
 import walk from '../assets/walk.png';
@@ -40,7 +40,7 @@ const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
 
 /** walk.png は6列。ユーザーが1キャラずつ描き直した歩きはコマ数がまちまちなので、使う列数をキャラごとに持つ */
-/** 読んだお知らせの文面。文面が変わると郵便受けに手紙が差さる */
+/** 読んだお知らせの文面。文面が変わると道に手紙が散らばる（読むと1通だけ残る） */
 const NEWS_READ = 'ishinNewsRead';
 
 const WALK_COLS = 6;
@@ -127,16 +127,13 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
   const props = [
     { id: 'sign', src: signboard, label: t('title.help'), go: onHelp },
     { id: 'lantern', src: lanternOn, label: t('title.settings'), go: onSettings },
-    { id: 'mailbox', src: newsRead ? mailboxEmpty : mailboxFull, label: t('news.title'), go: readNews },
+    { id: 'letters', src: newsRead ? letterOne : lettersPile, label: t('news.title'), go: readNews },
   ];
   const useProp = (go: () => void) => {
     SE.tap();
     go();
   };
 
-  const sign = t('mode.sign');
-  // 縦書きの看板に収まる大きさ。かな・漢字は1文字、英数字は約半分で数える
-  const ems = [...sign].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 1 : 0.62), 0);
   const frame = steps[Math.max(step, 0)].frame;
   const facing = final && done && line > 0;
   const [who, said] = lines[line] ?? [];
@@ -149,7 +146,6 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
       onClick={tap}
     >
       <img src={shop} alt="" />
-      <b className="sign" style={{ '--fs': `min(4.2cqw, ${(9 / ems).toFixed(2)}cqw)` } as CSSProperties}>{sign}</b>
       {!entering && props.map((p) => (
         <button
           key={p.id}
@@ -194,18 +190,15 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
             </button>
           )}
           {waiting && <p className="say yomi">{t('mode.next')}</p>}
-          {waiting && <p className="say enter">☝ {t('mode.tapEnter')}</p>}
           {done && guest && !final && (
             <>
               <p className="say yomi">{t('mode.yomi')}</p>
               <p className="say guest" style={guestColor}>{ts(`chars.${guest}.ready`)}</p>
-              <p className="say enter">☝ {t('mode.listen')}</p>
             </>
           )}
           {done && final && (
             <p key={line} className={`say ${who === 'yomi' ? 'yomi' : 'guest'}`} style={who === 'yomi' ? undefined : guestColor}>{said}</p>
           )}
-          {done && final && line === lines.length - 1 && <p className="say enter">☝ {ts('final.enter')}</p>}
         </>
       )}
     </div>

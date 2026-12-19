@@ -170,7 +170,32 @@ def sheet(rows):
 
 PROPS = ['sign']
 # 2つの状態が横に並んだ小物（郵便受け=空/手紙入り、ランタン=点灯/消灯）→ prop-{name}-0.png, -1.png
-PAIRS = ['mailbox', 'lantern']
+PAIRS = ['lantern']
+
+
+def letters():
+    """道に散らばった手紙（マゼンタ背景）。全部=未読、離れて落ちている1通だけ=既読"""
+    a = np.asarray(Image.open(root / 'resources/props/letters.webp').convert('RGBA')).copy()
+    r, g, b = (a[..., k].astype(int) for k in range(3))
+    a[(r - g > 90) & (b - g > 90)] = 0
+    pile = prop('letters', Image.fromarray(a), 4)
+    solid = a[..., 3] > 0
+    # 右上に離れて落ちている1通は、いちばん上の行から塗りつぶしでたどれる塊
+    top = np.nonzero(solid.any(1))[0][0]
+    xs = np.nonzero(solid[top + 5])[0]
+    one = a.copy()
+    lab = np.zeros(solid.shape, bool)
+    stack = [(top + 5, int(xs.mean()))]
+    while stack:
+        y, x = stack.pop()
+        if 0 <= y < solid.shape[0] and 0 <= x < solid.shape[1] and solid[y, x] and not lab[y, x]:
+            lab[y, x] = True
+            stack += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    one[~lab] = 0
+    # 全体と同じ位置・大きさのまま1通だけ残す（重ねて切り替えても位置がずれない）
+    box = Image.fromarray(a).getbbox()
+    full = Image.fromarray(one).crop(box)
+    return pile, full.resize(pile.size, Image.LANCZOS)
 
 
 def prop(name, img=None, scale=4):
@@ -229,6 +254,8 @@ def build():
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
     for name in PROPS:
         prop(name).save(OUT / f'prop-{name}.png')
+    for k, img in enumerate(letters()):
+        img.save(OUT / f'prop-letters-{k}.png')
     for name in PAIRS:
         for k, img in enumerate(pair(name)):
             img.save(OUT / f'prop-{name}-{k}.png')
