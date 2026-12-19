@@ -4,7 +4,7 @@
   "who": "{{name}} stopped by today",
   "desc": "5 new questions every day. Everyone hears the same story!",
   "play": "Hear them out (5 Qs)",
-  "played": "Today's score: {{n}} pts ({{hits}}/{{total}})",
+  "played": "Today's fee: ¥{{n}} ({{hits}}/{{total}})",
   "next": "Next visitor in {{h}}h {{m}}m",
   "streak": "{{n}}-day streak",
   "ownTag": "Exclusive",

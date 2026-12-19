@@ -2,9 +2,10 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { playBgm } from '../lib/bgm';
 import { SE } from '../lib/sound';
+import room from '../assets/room.png';
 import { Chibi } from './Avatar';
 import { Pixel } from './Pixel';
-import { CHEST_CLOSED, CHEST_OPEN, ITEM_SPRITES } from './sprites';
+import { ITEM_SPRITES, WRAP_CLOSED, WRAP_OPEN } from './sprites';
 import type { Treasure } from './treasure';
 
 const OPENING_MS = 1100;
@@ -41,22 +42,29 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
 
   const tapOpen = () => { if (phase === 'shut') setPhase('opening'); };
 
+  // 相談者が包みを置いていく → タップでヨミが受け取って頭上に掲げる（タメ）→ 包みがほどけて中身が出る
   return (
     <div className={`chest r${r} ${phase}`} role="dialog" aria-modal="true" aria-label={t('chestBtn')} onClick={tapOpen}>
+      <img className="room" src={room} alt="" />
       {open && <div className="flash" />}
       {perfect && <p className="perfect">{t('chestPerfect')}</p>}
       <div className="stage">
         {open && <div className="rays" />}
-        <Pixel sprite={open ? CHEST_OPEN : CHEST_CLOSED} size={144} className="box" />
-        {open && (
+        {phase === 'shut' ? (
+          <>
+            <div className="guest"><Chibi id={treasure.char} mood="wave" /></div>
+            <Pixel sprite={WRAP_CLOSED} size={112} className="box" />
+          </>
+        ) : (
           <div className="hero-get">
             <div className="prize">
-              <Pixel sprite={ITEM_SPRITES[treasure.id]} size={96} box={16} label={t(`items.${treasure.id}`)} />
-              {Array.from({ length: SPARKS }, (_, k) => (
+              {open && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={96} box={16} label={t(`items.${treasure.id}`)} className="item" />}
+              <Pixel sprite={open ? WRAP_OPEN : WRAP_CLOSED} size={96} className="wrap" />
+              {open && Array.from({ length: SPARKS }, (_, k) => (
                 <i key={k} className="spark" style={{ '--a': `${(360 / SPARKS) * k}deg`, animationDelay: `${1 + (k % 5) * 0.18}s` } as CSSProperties}>✦</i>
               ))}
             </div>
-            <Chibi id={treasure.char} mood="hold" />
+            <Chibi id="yomi" mood="hold" />
           </div>
         )}
       </div>
@@ -71,7 +79,10 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
           <button className="sub2" onClick={() => { SE.tap(); onClose(); }}>{t('close')}</button>
         </div>
       ) : (
-        <p className="tap">{phase === 'shut' ? t('chestTap') : '…'}</p>
+        <div className="tap">
+          {phase === 'shut' && <p>{t('chestLeft', { name: t(`chars.${treasure.char}.name`) })}</p>}
+          <p className="blink">{phase === 'shut' ? t('chestTap') : '…'}</p>
+        </div>
       )}
     </div>
   );

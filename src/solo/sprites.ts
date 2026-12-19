@@ -12,39 +12,42 @@ export const PAL: Readonly<Record<string, string>> = {
   e: '#2e7d4a', V: '#7b55c7', v: '#c3a8f0',
 };
 
-export const CHEST_CLOSED: Sprite = {
+/** お礼の品の包み（深緑の風呂敷）。結び目のある包みと、ほどいて広げたところ */
+export const WRAP_CLOSED: Sprite = {
+  pal: { G: '#3a6e52', g: '#24493a', W: '#e8dcc0' },
   rows: [
+    '......KKKK......',
+    '.....KGWWGK.....',
+    '....KGGKKGGK....',
+    '.....KGGGGK.....',
+    '....KKGGGGKK....',
+    '..KKGGGGGGGGKK..',
+    '.KGGWGGGGGGWGGK.',
+    'KGGGGGGWWGGGGGGK',
+    'KGWGGGGGGGGGGWGK',
+    'KGGGGGWGGWGGGGGK',
+    'KGGGGGGGGGGGGGGK',
+    'KgGGWGGGGGGWGGgK',
+    '.KggggggggggggK.',
     '..KKKKKKKKKKKK..',
-    '.KBBBBBBBBBBBBK.',
-    'KBBBBBBBBBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBYYBBBBBBK',
-    'KKKKKKYKKYKKKKKK',
-    'KBBBBBYyyYBBBBBK',
-    'KBBBBBBYYBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBBBBBBBBBK',
-    'KbbbbbbbbbbbbbbK',
-    'KKKKKKKKKKKKKKKK',
   ],
 };
 
-export const CHEST_OPEN: Sprite = {
+export const WRAP_OPEN: Sprite = {
+  pal: { G: '#3a6e52', g: '#24493a', W: '#e8dcc0' },
   rows: [
-    '.KKKKKKKKKKKKKK.',
-    'KBBBBBBBBBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KbbbbbbbbbbbbbbK',
-    'KKKKKKKKKKKKKKKK',
-    'KLLLLLLLLLLLLLLK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBYYBBBBBBK',
-    'KBBBBBYyyYBBBBBK',
-    'KBBBBBBYYBBBBBBK',
-    'KYYYYYYYYYYYYYYK',
-    'KBBBBBBBBBBBBBBK',
-    'KbbbbbbbbbbbbbbK',
-    'KKKKKKKKKKKKKKKK',
+    'KK............KK',
+    'KGGK........KGGK',
+    '.KGGK......KGGK.',
+    '..KGGKKKKKKGGK..',
+    '..KGWGGGGGGWGK..',
+    '.KGGGGGGGGGGGGK.',
+    'KGGWGGGWWGGGWGGK',
+    'KGGGGGGGGGGGGGGK',
+    'KGWGGGGWGGGGGWGK',
+    'KgGGGGGGGGGGGGgK',
+    '.KggggggggggggK.',
+    '..KKKKKKKKKKKK..',
   ],
 };
 
