@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { BackIcon } from '../components/icons';
+import { Sheet } from '../components/Sheet';
 import { SE } from '../lib/sound';
 import type { SoundPrefs, Theme } from '../lib/storage';
 
@@ -13,7 +13,7 @@ interface Props {
   onTheme: (t: Theme) => void;
   version: string;
   onHelp: () => void;
-  onBack: () => void;
+  onClose: () => void;
 }
 
 const CHANNELS = [
@@ -21,15 +21,12 @@ const CHANNELS = [
   ['se', 'seVol', 'settings.sound', 'settings.soundDesc'],
 ] as const;
 
+/** 店先のランタンから開く設定 */
 export function Settings(p: Props) {
   const { t, i18n } = useTranslation();
   const set = (patch: Partial<SoundPrefs>) => p.onSound({ ...p.sound, ...patch });
   return (
-    <section id="set">
-      <div className="ph">
-        <button className="ib" id="setBack" aria-label={t('settings.back')} onClick={p.onBack}><BackIcon /></button>
-        <h2>{t('settings.title')}</h2>
-      </div>
+    <Sheet id="set" title={t('settings.title')} onClose={p.onClose}>
       <div className="card rows">
         {CHANNELS.map(([on, vol, name, desc]) => (
           <div className="row snd" key={on}>
@@ -61,6 +58,6 @@ export function Settings(p: Props) {
         <div className="row"><div><b>{t('settings.music')}</b><small>{t('settings.credit')}</small><small>{t('settings.noCopy')}</small></div></div>
       </div>
       <p className="ver" id="ver">{t('settings.version', { v: p.version })}</p>
-    </section>
+    </Sheet>
   );
 }
