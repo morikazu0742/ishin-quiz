@@ -2,6 +2,8 @@
   python3 scripts/sprites.py --import 元絵.png oji   # 元絵 → resources/chars/oji.png（1ドット=1px の 256×144）
   python3 scripts/sprites.py --bg 元絵.jpg shop 256x342  # 背景も同じく 1ドット=1px に（サイズは元絵のドット数）
   python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,yomi-duel,haijima-sketch,faces}.png
+  python3 scripts/sprites.py --walk ヨミ.png 相談者.png 灰島.png  # 歩き素材 → src/assets/{yomi-walk,walk}.png（chars.png を作ったあとに）
+  python3 scripts/sprites.py --walk-one 元絵.png rei          # 1キャラ分の歩き素材（横並び、6コマまで）で walk.png のその行だけ差し替える。コマ数は Shop.tsx の WALK_FRAMES に
 元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、yomi-door は4ポーズで 飲む/缶を持つ/どうぞと手を差し出す/扉を押す、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
 chars.png / yomi.png のコマ並び: 待機6/よろこび4/がっかり4/手をふる4/掲げる1（CSS の chibiIdle などと対応）。"""
 import sys
@@ -158,25 +160,33 @@ def room_front(room):
 
 
 def sheet(rows):
-    out = Image.new('RGBA', (W * max(map(len, rows)), H * len(rows)))
+    w = rows[0][0].width
+    out = Image.new('RGBA', (w * max(map(len, rows)), H * len(rows)))
     for r, fs in enumerate(rows):
         for c, f in enumerate(fs):
-            out.alpha_composite(f, (c * W, r * H))
+            out.alpha_composite(f, (c * w, r * H))
     return out
 
 
-PROPS = ['sign', 'ledger', 'letter']
+PROPS = ['sign']
+# 2つの状態が横に並んだ小物（郵便受け=空/手紙入り、ランタン=点灯/消灯）→ prop-{name}-0.png, -1.png
+PAIRS = ['mailbox', 'lantern']
 
 
-def prop(name):
-    """店先に置く小物（看板・帳面・手紙）。余白を切って 1/4 に縮める。小さく表示するのでドットは補間で滑らかにする"""
-    img = Image.open(root / f'resources/props/{name}.png').convert('RGBA')
+def prop(name, img=None, scale=4):
+    """店先に置く小物。余白を切って 1/scale に縮める。小さく表示するのでドットは補間で滑らかにする"""
+    img = img or Image.open(root / f'resources/props/{name}.png').convert('RGBA')
     a = np.asarray(img).copy()
     a[a[..., 3] < 128] = 0
     a[..., 3] = np.where(a[..., 3] > 0, 255, 0)
     img = Image.fromarray(a)
     img = img.crop(img.getbbox())
-    return img.resize((img.width // 4, img.height // 4), Image.LANCZOS)
+    return img.resize((img.width // scale, img.height // scale), Image.LANCZOS)
+
+
+def pair(name):
+    a = np.asarray(Image.open(root / f'resources/props/{name}.png').convert('RGBA'))
+    return [prop(name, Image.fromarray(a[:, x0:x1]), 2) for x0, x1 in split_figs(a, 1)]
 
 
 DOOR_W = 96
@@ -219,6 +229,9 @@ def build():
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
     for name in PROPS:
         prop(name).save(OUT / f'prop-{name}.png')
+    for name in PAIRS:
+        for k, img in enumerate(pair(name)):
+            img.save(OUT / f'prop-{name}-{k}.png')
     room = Image.open(root / 'resources/bg/room.png')
     room.save(OUT / 'room.png')
     Image.open(root / 'resources/bg/room-empty.png').save(OUT / 'room-empty.png')
@@ -226,8 +239,92 @@ def build():
     print('ok')
 
 
+FOOT = 121
+WALK_COLS = 6  # 1キャラ用の素材はコマ数がまちまちなので、walk.png は最大コマ数の幅を取る
+WALK_W = 96  # 歩きは腕や髪飾りが横にはみ出すので待機コマより広くし、中心はそろえる
+
+
+def walk_cells(figs, height, head_x, smooth):
+    """歩きコマを待機コマと同じ縮尺・頭の位置にそろえる。コマごとの上下の揺れは元絵のまま残す"""
+    top = min(t for _, t, _ in figs)
+    s = height / (max(b for _, _, b in figs) - top)
+    cells = []
+    for img, t, _ in figs:
+        small = img.resize((round(img.width * s), round(img.height * s)), Image.BOX if smooth else Image.NEAREST)
+        a = np.asarray(small).copy()
+        a[..., 3] = np.where(a[..., 3] > 128, 255, 0)
+        a[a[..., 3] == 0] = 0
+        ys, xs = np.nonzero(a[..., 3])
+        head = xs[ys < ys.min() + 18]
+        cell = Image.new('RGBA', (WALK_W, H))
+        cell.alpha_composite(Image.fromarray(a), ((WALK_W - W) // 2 + head_x - (head.min() + head.max()) // 2, FOOT + 1 - height + round((t - top) * s)))
+        cells.append(cell)
+    return cells
+
+
+def split_figs(a, axis):
+    """透過の隙間で並んだポーズを切り分ける（axis=1 で横並び、0 で縦並び）"""
+    idx = np.nonzero((a[..., 3] > 128).any(1 - axis))[0]
+    runs = [r for r in np.split(idx, np.nonzero(np.diff(idx) > 1)[0] + 1) if len(r) > 20]
+    return [(r[0], r[-1] + 1) for r in runs]
+
+
+def crop_fig(a, x0, y0, x1, y1):
+    part = a[y0:y1, x0:x1].copy()
+    part[part[..., 3] <= 128] = 0
+    ys, xs = np.nonzero(part[..., 3])
+    return Image.fromarray(part[ys.min():ys.max() + 1, xs.min():xs.max() + 1]), y0 + ys.min(), y0 + ys.max() + 1
+
+
+def idle_metrics(sheet_img, row):
+    a = np.asarray(sheet_img)[row * H:(row + 1) * H, :W]
+    ys, xs = np.nonzero(a[..., 3])
+    head = xs[ys < ys.min() + 18]
+    return ys.max() - ys.min(), (head.min() + head.max()) // 2
+
+
+def walk(yomi_src, chars_src, haijima_src):
+    def figs_in_row(a, y0, y1):
+        return [crop_fig(a, x0, y0, x1, y1) for x0, x1 in split_figs(a[y0:y1], 1)]
+
+    coffee = Image.open(OUT / 'yomi-coffee.png')
+    a = np.asarray(Image.open(yomi_src).convert('RGBA'))
+    figs = figs_in_row(a, 0, a.shape[0])
+    sheet([walk_cells(figs, *idle_metrics(coffee.crop((W, 0, 2 * W, H)), 0), False)]).save(OUT / 'yomi-walk.png')
+
+    chars = Image.open(OUT / 'chars.png')
+    a = np.asarray(Image.open(chars_src).convert('RGBA'))
+    rows = []
+    for r, (y0, y1) in enumerate(split_figs(a, 0)):
+        rows.append(walk_cells(figs_in_row(a, y0, y1), *idle_metrics(chars, r), True))
+    a = np.asarray(Image.open(haijima_src).convert('RGBA'))
+    rows.append(walk_cells(figs_in_row(a, 0, a.shape[0]), *idle_metrics(chars, CHARS.index('haijima')), False))
+    assert len(rows) == len(CHARS), f'{len(rows)} rows'
+    sheet(rows).save(OUT / 'walk.png')
+    print('ok')
+
+
+def walk_one(src, name):
+    row = CHARS.index(name)
+    a = np.asarray(Image.open(src).convert('RGBA'))
+    figs = [crop_fig(a, x0, 0, x1, a.shape[0]) for x0, x1 in split_figs(a, 1)]
+    cells = walk_cells(figs, *idle_metrics(Image.open(OUT / 'chars.png'), row), False)
+    old = Image.open(OUT / 'walk.png')
+    out = Image.new('RGBA', (WALK_W * max(WALK_COLS, old.width // WALK_W), old.height))
+    out.alpha_composite(old)
+    out.paste(Image.new('RGBA', (out.width, H)), (0, row * H))
+    for c, cell in enumerate(cells):
+        out.alpha_composite(cell, (c * WALK_W, row * H))
+    out.save(OUT / 'walk.png')
+    print('ok')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) == 5 and sys.argv[1] == '--bg':
+    if len(sys.argv) == 5 and sys.argv[1] == '--walk':
+        walk(*sys.argv[2:])
+    elif len(sys.argv) == 4 and sys.argv[1] == '--walk-one':
+        walk_one(*sys.argv[2:])
+    elif len(sys.argv) == 5 and sys.argv[1] == '--bg':
         reduce(sys.argv[2], root / f'resources/bg/{sys.argv[3]}.png', tuple(map(int, sys.argv[4].split('x'))))
     elif len(sys.argv) == 4 and sys.argv[1] == '--import':
         reduce(sys.argv[2], SRC / f'{sys.argv[3]}.png')

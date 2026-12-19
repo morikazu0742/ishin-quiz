@@ -3,19 +3,22 @@ import { useTranslation } from 'react-i18next';
 import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
-import ledger from '../assets/prop-ledger.png';
-import letter from '../assets/prop-letter.png';
+import lanternOn from '../assets/prop-lantern-0.png';
+import mailboxEmpty from '../assets/prop-mailbox-0.png';
+import mailboxFull from '../assets/prop-mailbox-1.png';
 import signboard from '../assets/prop-sign.png';
 import shop from '../assets/shop.png';
+import walk from '../assets/walk.png';
+import yomiWalk from '../assets/yomi-walk.png';
 import { Chibi } from '../solo/Avatar';
 import { SE } from '../lib/sound';
-import { CHAR_COLORS, FINAL } from '../solo/chars';
+import { CHAR_COLORS, CHARS, FINAL, type CharId } from '../solo/chars';
 import { dailyChar, playedToday } from '../solo/daily';
 import { finalArrives, meetFinal } from '../solo/final';
 
 /** ヨミが店から出てきて缶コーヒー片手に空を見上げ、今日の相談者がいればやってくる。1セッション1回だけ通しで流す */
 const STEPS = [
-  { at: 0, frame: 0 }, // 扉から出てくる
+  { at: 0, frame: 0 }, // 扉から出て歩いてくる（yomi-walk.png）
   { at: 1300, frame: 1 }, // 夜空を見上げる
   { at: 3600, frame: 2 }, // 飲む
   { at: 4500, frame: 3 }, // ひと息
@@ -33,10 +36,18 @@ const ENTER_SAY = 250;
 const ENTER_FADE = 1500;
 const ENTER_DONE = 1900;
 
-const PROPS_SEEN = 'ishinPropsSeen';
-
 const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
+
+/** walk.png は6列。ユーザーが1キャラずつ描き直した歩きはコマ数がまちまちなので、使う列数をキャラごとに持つ */
+/** 読んだお知らせの文面。文面が変わると郵便受けに手紙が差さる */
+const NEWS_READ = 'ishinNewsRead';
+
+const WALK_COLS = 6;
+const WALK_FRAMES: Partial<Record<CharId, number>> = { oji: 5, eng: 5 };
+
+const walking = (src: string, frames: number, cycle: number, cols = frames, row = 0, rows = 1) =>
+  ({ '--sheet': `url(${src})`, '--n': frames, '--cols': cols, '--cycle': `${cycle}s`, '--y': `${rows > 1 ? (row * 100) / (rows - 1) : 0}%`, '--rows': rows }) as CSSProperties;
 
 /** 灰島の夜は店先の会話を優先し、それ以外は今日の相談者が来ていれば話を聞ける。扉（相談者がいない夜は店先のどこでも）で店に入る */
 export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }: {
@@ -58,10 +69,10 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
   const [line, setLine] = useState(0);
   const [idle, setIdle] = useState(HOLD);
   const [entering, setEntering] = useState(false);
-  const [propsSeen, setPropsSeen] = useState(() => !!localStorage.getItem(PROPS_SEEN));
   const [enter, setEnter] = useState(0);
   const lines = final ? (ts('final.arrive', { returnObjects: true }) as [string, string][]) : [];
   const done = step === steps.length - 1;
+  const [arrived, setArrived] = useState(done);
   const waiting = done && !guest && !entering;
 
   const goIn = () => {
@@ -71,7 +82,7 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
 
   const tap = () => {
     if (entering) return;
-    if (!done) { setStep(steps.length - 1); return; }
+    if (!done) { setStep(steps.length - 1); setArrived(true); return; }
     if (!guest) { goIn(); return; }
     SE.tap();
     if (!final) { onDaily(); return; }
@@ -106,15 +117,20 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
     return () => ids.forEach(clearTimeout);
   }, [entering, onEntered]);
 
+  const newsKey = (t('news.items', { returnObjects: true }) as string[]).join('\n');
+  const [newsRead, setNewsRead] = useState(() => localStorage.getItem(NEWS_READ) === newsKey);
+  const readNews = () => {
+    localStorage.setItem(NEWS_READ, newsKey);
+    setNewsRead(true);
+    onNews();
+  };
   const props = [
     { id: 'sign', src: signboard, label: t('title.help'), go: onHelp },
-    { id: 'ledger', src: ledger, label: t('title.settings'), go: onSettings },
-    { id: 'letter', src: letter, label: t('news.title'), go: onNews },
+    { id: 'lantern', src: lanternOn, label: t('title.settings'), go: onSettings },
+    { id: 'mailbox', src: newsRead ? mailboxEmpty : mailboxFull, label: t('news.title'), go: readNews },
   ];
   const useProp = (go: () => void) => {
     SE.tap();
-    localStorage.setItem(PROPS_SEEN, '1');
-    setPropsSeen(true);
     go();
   };
 
@@ -138,7 +154,7 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
         <button
           key={p.id}
           type="button"
-          className={`prop ${p.id}${propsSeen ? '' : ' hint'}`}
+          className={`prop ${p.id}`}
           aria-label={p.label}
           onClick={(e) => { e.stopPropagation(); useProp(p.go); }}
         >
@@ -155,11 +171,22 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
           {waiting ? (
             <div className="fig wait"><span className="sprite" style={sheet(door, idle, 4)} /></div>
           ) : (
-            <div className={`fig y${step < 0 ? ' out' : ''}`}>
-              <span className="sprite" style={facing ? sheet(duel, 0, 5) : sheet(coffee, frame, 5)} />
+            <div className={`fig y${step <= 0 ? ' walking' : ''}`}>
+              {step <= 0
+                ? <span className="walk" style={walking(yomiWalk, 6, 0.72)} />
+                : <span className="sprite" style={facing ? sheet(duel, 0, 5) : sheet(coffee, frame, 5)} />}
             </div>
           )}
-          {guest && step >= 3 && <div className="fig g"><Chibi id={guest} mood={final ? 'idle' : 'wave'} /></div>}
+          {guest && step >= 3 && (
+            <div
+              className={`fig g${arrived ? '' : ' walking'}`}
+              onAnimationEnd={(e) => { if (e.target === e.currentTarget) setArrived(true); }}
+            >
+              {arrived
+                ? <Chibi id={guest} mood={final ? 'idle' : 'wave'} />
+                : <span className="walk" style={walking(walk, WALK_FRAMES[guest] ?? 4, 0.14 * (WALK_FRAMES[guest] ?? 4), WALK_COLS, CHARS.indexOf(guest), CHARS.length)} />}
+            </div>
+          )}
           {(step === 1 || step === 2) && <p className="say sky">{t('mode.sky')}</p>}
           {done && !final && (
             <button type="button" className="doorspot" onClick={(e) => { e.stopPropagation(); goIn(); }}>
