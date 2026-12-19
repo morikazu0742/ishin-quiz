@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
-import shopDoor from '../assets/shop-door.png';
 import ledger from '../assets/prop-ledger.png';
 import letter from '../assets/prop-letter.png';
 import signboard from '../assets/prop-sign.png';
@@ -29,9 +28,8 @@ const SEEN = 'ishinOpeningSeen';
 const DRINK = 0;
 const HOLD = 1;
 const COME = 2;
-const PUSH = 3;
 /** 店に入るときの流れ（ms）: 扉を開ける → 笑って招く → 暗転して店内へ */
-const ENTER_SMILE = 450;
+const ENTER_SAY = 250;
 const ENTER_FADE = 1500;
 const ENTER_DONE = 1900;
 
@@ -101,7 +99,7 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
     if (!entering) return;
     SE.flip();
     const ids = [
-      setTimeout(() => setEnter(1), ENTER_SMILE),
+      setTimeout(() => setEnter(1), ENTER_SAY),
       setTimeout(() => setEnter(2), ENTER_FADE),
       setTimeout(onEntered, ENTER_DONE),
     ];
@@ -149,9 +147,7 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
       ))}
       {entering ? (
         <>
-          <i className="doorway" />
-          <div className="doorframe"><img className="leaf" src={shopDoor} alt="" /></div>
-          <div className="fig door"><span className="sprite" style={sheet(door, enter ? COME : PUSH, 4)} /></div>
+          <div className="fig door"><span className="sprite" style={sheet(door, COME, 4)} /></div>
           {enter > 0 && <p className="say come">{t('mode.come')}</p>}
         </>
       ) : (

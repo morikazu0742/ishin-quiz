@@ -180,13 +180,11 @@ def prop(name):
 
 
 DOOR_W = 96
-SHOP_DOOR = (167, 212, 209, 306)  # shop.png の扉板
-DOOR_AREA = (164, 205, 212, 306)  # 扉板と両脇の枠（蝶番つき）。中心は扉板と同じ
 HEAD_X = 40
 
 
 def door_sheet(img):
-    """ヨミの缶コーヒー待機と、扉を押し開けて案内するポーズ（元絵は4ポーズ）。手が横に伸びるので幅 96 のコマにし、頭の中心をそろえる"""
+    """ヨミの缶コーヒー待機と、店へ案内するポーズ（元絵は4ポーズ）。手が横に伸びるので幅 96 のコマにし、頭の中心をそろえる"""
     a = np.asarray(img)
     solid = a[..., 3] > 0
     cols = np.nonzero(solid.any(0))[0]
@@ -218,11 +216,7 @@ def build():
     door.save(OUT / 'yomi-door.png')
     sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
     sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
-    # 扉は右の柱が蝶番で店の奥へ開くので、元絵の扉まわりを左右反転して取っ手を左・蝶番を右にする。開く演出では扉板を CSS で回す
-    shop = Image.open(root / 'resources/bg/shop.png')
-    shop.paste(shop.crop(DOOR_AREA).transpose(Image.FLIP_LEFT_RIGHT), DOOR_AREA[:2])
-    shop.save(OUT / 'shop.png')
-    shop.crop(SHOP_DOOR).save(OUT / 'shop-door.png')
+    Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
     for name in PROPS:
         prop(name).save(OUT / f'prop-{name}.png')
     room = Image.open(root / 'resources/bg/room.png')
