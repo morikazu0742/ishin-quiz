@@ -134,9 +134,6 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
     go();
   };
 
-  const sign = t('mode.sign');
-  // 縦書きの看板に収まる大きさ。かな・漢字は1文字、英数字は約半分で数える
-  const ems = [...sign].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 1 : 0.62), 0);
   const frame = steps[Math.max(step, 0)].frame;
   const facing = final && done && line > 0;
   const [who, said] = lines[line] ?? [];
@@ -149,7 +146,6 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
       onClick={tap}
     >
       <img src={shop} alt="" />
-      <b className="sign" style={{ '--fs': `min(4.2cqw, ${(9 / ems).toFixed(2)}cqw)` } as CSSProperties}>{sign}</b>
       {!entering && props.map((p) => (
         <button
           key={p.id}
