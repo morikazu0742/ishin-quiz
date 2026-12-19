@@ -2,7 +2,7 @@
   python3 scripts/sprites.py --import 元絵.png oji   # 元絵 → resources/chars/oji.png（1ドット=1px の 256×144）
   python3 scripts/sprites.py --bg 元絵.jpg shop 256x342  # 背景も同じく 1ドット=1px に（サイズは元絵のドット数）
   python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,yomi-duel,haijima-sketch,faces}.png
-元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、yomi-door は4ポーズで 飲む/缶を持つ/扉を開けて笑う/扉を開ける、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
+元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、yomi-door は4ポーズで 飲む/缶を持つ/どうぞと手を差し出す/扉を押す、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
 chars.png / yomi.png のコマ並び: 待機6/よろこび4/がっかり4/手をふる4/掲げる1（CSS の chibiIdle などと対応）。"""
 import sys
 from pathlib import Path
@@ -180,12 +180,13 @@ def prop(name):
 
 
 DOOR_W = 96
-SHOP_DOOR = (167, 212, 209, 306)  # shop.png の扉板（蝶番が左、取っ手が右）
+SHOP_DOOR = (167, 212, 209, 306)  # shop.png の扉板
+DOOR_AREA = (164, 205, 212, 306)  # 扉板と両脇の枠（蝶番つき）。中心は扉板と同じ
 HEAD_X = 40
 
 
 def door_sheet(img):
-    """ヨミの缶コーヒー待機と、店の扉を開けるポーズ（元絵は4ポーズ、3・4は扉つき）。扉がはみ出すので幅 96 のコマにし、頭の中心をそろえる"""
+    """ヨミの缶コーヒー待機と、扉を押し開けて案内するポーズ（元絵は4ポーズ）。手が横に伸びるので幅 96 のコマにし、頭の中心をそろえる"""
     a = np.asarray(img)
     solid = a[..., 3] > 0
     cols = np.nonzero(solid.any(0))[0]
@@ -204,32 +205,6 @@ def door_sheet(img):
     return out
 
 
-def reach(sheet_img):
-    """扉を開けるコマ（3・4番目）から扉を消し、手を伸ばしたヨミだけにする。扉は店の背景の扉を CSS で開く"""
-    a = np.asarray(sheet_img).astype(int)
-    out = Image.new('RGBA', (DOOR_W * 2, H))
-    Y, X = np.mgrid[:H, :DOOR_W]
-    for n, k in enumerate((2, 3)):
-        c = a[:, k * DOOR_W:(k + 1) * DOOR_W].copy()
-        al = c[..., 3] > 0
-        r, g, b = c[..., 0], c[..., 1], c[..., 2]
-        mx = np.maximum(np.maximum(r, g), b)
-        green = (g >= r) & al & (mx < 140)
-        skin = (r > 150) & (g > 95) & (b > 70) & al & (r - g < 90)
-        dark = (mx < 45) & al
-        hand = (Y >= 63) & (Y <= 86)
-        body = X < 41
-        skin2 = skin & (body | hand | ((Y < 48) & (X < 44)))
-        m = green | skin2
-        near = m.copy()
-        near[1:] |= m[:-1]; near[:-1] |= m[1:]; near[:, 1:] |= m[:, :-1]; near[:, :-1] |= m[:, 1:]
-        hair = dark & (Y < 48) & (X < 47)
-        keep = al & (body | green | skin2 | hair | (dark & near & (body | hand | green)))
-        c[~keep] = 0
-        out.alpha_composite(Image.fromarray(c.astype(np.uint8)), (n * DOOR_W, 0))
-    return out
-
-
 def build():
     rows = [frames(c) for c in CHARS]
     sheet(rows).save(OUT / 'chars.png')
@@ -241,12 +216,13 @@ def build():
     sheet([figures(Image.open(SRC / 'yomi-coffee.png').convert('RGBA'))]).save(OUT / 'yomi-coffee.png')
     door = door_sheet(Image.open(SRC / 'yomi-door.png').convert('RGBA'))
     door.save(OUT / 'yomi-door.png')
-    reach(door).save(OUT / 'yomi-reach.png')
-    # 店の扉（閉じた1枚）。開く演出で背景の上に重ねて回す
-    Image.open(root / 'resources/bg/shop.png').crop(SHOP_DOOR).save(OUT / 'shop-door.png')
     sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
     sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
-    Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
+    # 扉は右の柱が蝶番で店の奥へ開くので、元絵の扉まわりを左右反転して取っ手を左・蝶番を右にする。開く演出では扉板を CSS で回す
+    shop = Image.open(root / 'resources/bg/shop.png')
+    shop.paste(shop.crop(DOOR_AREA).transpose(Image.FLIP_LEFT_RIGHT), DOOR_AREA[:2])
+    shop.save(OUT / 'shop.png')
+    shop.crop(SHOP_DOOR).save(OUT / 'shop-door.png')
     for name in PROPS:
         prop(name).save(OUT / f'prop-{name}.png')
     room = Image.open(root / 'resources/bg/room.png')
