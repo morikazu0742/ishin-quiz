@@ -11,6 +11,8 @@ import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, load
 import { Chest, type Prize } from './Chest';
 import { Records, loadBest, saveBest } from './Records';
 import { Receipt } from './Receipt';
+import counterImg from '../assets/counter.png';
+import roomEmpty from '../assets/room-empty.png';
 import { Story } from './Story';
 import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
 import { Gift } from './Gift';
@@ -167,6 +169,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [practice, setPractice] = useState(tutorial && !startDaily);
   const [prize, setPrize] = useState<Prize | null>(null);
   const [chestOpen, setChestOpen] = useState(false);
+  const [yomiSays, setYomiSays] = useState(false);
   const [zukan, setZukan] = useState<{ fresh?: string } | null>(null);
   const [shown, setShown] = useState(1);
   const [bag, setBag] = useState(loadBag);
@@ -420,39 +423,50 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   if (done) {
     const total = rounds.length;
     const rate = hits / total;
+    const truthOpen = episode && hits >= TRUTH_HITS;
+    const askTruth = () => {
+      if (!episode) return;
+      SE.tap();
+      if (truthOpen) setStory('truth');
+      else setYomiSays(true);
+    };
     return (
       <section id="res" className={billed ? undefined : 'billing'}>
-        <Receipt
-          rows={[
-            [t('bill.base', { n: hits }), sum(rounds.map((r) => r.parts[0]))],
-            [t('bill.speed'), sum(rounds.map((r) => r.parts[1]))],
-            [t('bill.streak'), sum(rounds.map((r) => r.parts[2]))],
-            [t('bill.spot', { n: spotted }), sum(rounds.map((r) => r.bonus))],
-          ]}
-          total={score}
-          boosted={boost.score}
-          rank={practice ? null : rate >= 0.9 ? 9 : rate >= 0.5 ? 5 : 0}
-          onDone={() => { setBilled(true); SE.fan((hits / total) * 100); }}
-        />
-        <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
-        {episode && (hits >= TRUTH_HITS ? (
-          <button className="go truthbtn" onClick={() => { SE.tap(); setStory('truth'); }}>{t('story.truthBtn')}</button>
-        ) : (
-          <div className="notyet">
-            <Chibi id="yomi" label={t('story.yomi')} mood="miss" />
-            <p className="bubble side">{t('story.notYet', { n: TRUTH_HITS })}</p>
-          </div>
-        ))}
-        {prize && !chestOpen && (
-          <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
-            <Gift char={prize.treasure.char} scale={0.56} />
-            {t('chestBtn')}
-          </button>
-        )}
-        <div className="reveal">
-          <Chibi id={char} label={name(char)} mood={rate >= 0.7 ? 'hit' : 'idle'} />
-          <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${rate >= 0.7 ? 'hit' : 'miss'}`)}</p>
+        <div className={`billwrap${truthOpen ? ' can' : ''}`} onClick={episode ? askTruth : undefined}>
+          <Receipt
+            rows={[
+              [t('bill.base', { n: hits }), sum(rounds.map((r) => r.parts[0]))],
+              [t('bill.speed'), sum(rounds.map((r) => r.parts[1]))],
+              [t('bill.streak'), sum(rounds.map((r) => r.parts[2]))],
+              [t('bill.spot', { n: spotted }), sum(rounds.map((r) => r.bonus))],
+            ]}
+            total={score}
+            boosted={boost.score}
+            rank={practice ? null : rate >= 0.9 ? 9 : rate >= 0.5 ? 5 : 0}
+            onDone={() => { setBilled(true); SE.fan((hits / total) * 100); }}
+          />
         </div>
+        <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
+        <div className={`desk${billed ? ' in' : ''}`}>
+          <img className="room" src={roomEmpty} alt="" />
+          <button type="button" className={`host${truthOpen ? ' can' : ''}`} onClick={askTruth} disabled={!episode} aria-label={t('story.yomi')}>
+            <Chibi id="yomi" mood={yomiSays ? 'miss' : 'idle'} />
+          </button>
+          {yomiSays && <p className="bubble say">{t('story.notYet', { n: TRUTH_HITS })}</p>}
+          <div className="guest"><Chibi id={char} label={name(char)} mood={rate >= 0.7 ? 'hit' : 'idle'} /></div>
+          {!yomiSays && <p className="bubble guestsay" style={{ borderColor: CHAR_COLORS[char] }}>{t(`chars.${char}.${rate >= 0.7 ? 'hit' : 'miss'}`)}</p>}
+          <div className="counter">
+            <img className="desk-img" src={counterImg} alt="" />
+            {prize && !chestOpen && (
+              <button type="button" className="parcel" onClick={() => { SE.flip(); setChestOpen(true); }} aria-label={t('chestBtn')}>
+                <i className="shade" />
+                <Gift char={prize.treasure.char} scale={0.9} />
+              </button>
+            )}
+          </div>
+        </div>
+        {prize && !chestOpen && <p className="deskhint">☝ {t('chestTap')}</p>}
+        {truthOpen && <p className="deskhint">{t('story.tapTruth')}</p>}
         <ul className="log">
           {rounds.map((r, k) => {
             const qd = item(r, char);
@@ -469,6 +483,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         {prize && chestOpen && (
           <Chest
             prize={prize}
+            start="open"
             onClose={() => setPrize(null)}
             onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); }}
           />
@@ -488,6 +503,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     if (i + 1 < rounds.length) { setShown(1); setI(i + 1); return; }
     setDone(true);
     setBilled(false);
+    setYomiSays(false);
     window.scrollTo(0, 0);
     if (daily) saveDaily(score, hits, rounds.length);
     const col = loadCollection();

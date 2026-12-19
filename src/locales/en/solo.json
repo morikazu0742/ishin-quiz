@@ -1616,6 +1616,7 @@
     "yomi": "Yomi",
     "file": "Visitor Log No.{{n}}",
     "truthBtn": "📜 Hear the truth",
+    "tapTruth": "Tap Yomi or the bill to hear the truth",
     "notYet": "…I can't see past your polite words yet. Get {{n}} or more right to reach the truth.",
     "goal": "Get {{n}} or more right to reach the truth",
     "noteTitle": "Yomi's notes"

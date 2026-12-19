@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { SE } from '../lib/sound';
 import counter from '../assets/counter.png';
 import countertop from '../assets/countertop.png';
-import room from '../assets/room.png';
+import room from '../assets/room-empty.png';
 import { Chibi } from './Avatar';
 import { Gift, giftKind } from './Gift';
 import { Pixel } from './Pixel';
@@ -24,9 +24,9 @@ export interface Prize {
 type Phase = 'place' | 'bow' | 'open' | 'log';
 
 // 相談者がカウンターに包みを置く → ヨミが会釈して受け取る → タップで包みが開く → 相談記録に書き留めてハンコ
-export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () => void; onZukan: () => void }) {
+export function Chest({ prize, start = 'place', onClose, onZukan }: { prize: Prize; start?: Phase; onClose: () => void; onZukan: () => void }) {
   const { t } = useTranslation('solo');
-  const [phase, setPhase] = useState<Phase>('place');
+  const [phase, setPhase] = useState<Phase>(start);
   const [stamped, setStamped] = useState(false);
   const { treasure, isNew, shards, perfect } = prize;
   const opened = phase === 'open' || phase === 'log';
@@ -77,9 +77,11 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
           </dl>
           <p className={isNew ? 'new' : 'dup'}>{isNew ? t('new') : t('dup', { n: shards })}</p>
           {stamped && <b className="stamp logged">{t('logged')}</b>}
+          <nav>
+            <button className="pagelink" onClick={() => { SE.tap(); onZukan(); }}>{t('toZukan')} ›</button>
+            <button className="pagelink" onClick={() => { SE.tap(); onClose(); }}>{t('close')}</button>
+          </nav>
         </div>
-          <button className="go" onClick={() => { SE.tap(); onZukan(); }}>{t('toZukan')}</button>
-          <button className="sub2" onClick={() => { SE.tap(); onClose(); }}>{t('close')}</button>
         </div>
       ) : (
         <div className="tap">

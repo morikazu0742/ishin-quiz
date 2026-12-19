@@ -1616,6 +1616,7 @@
     "yomi": "Yomi",
     "file": "諮詢紀錄 No.{{n}}",
     "truthBtn": "📜 聽真相",
+    "tapTruth": "點擊Yomi或明細單，就能聽到真相",
     "notYet": "……還看不透你的場面話。答對{{n}}題以上，就能問出真相",
     "goal": "答對{{n}}題以上，就能找到真相",
     "noteTitle": "Yomi的手記"
