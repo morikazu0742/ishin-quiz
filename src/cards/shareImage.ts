@@ -1,5 +1,7 @@
 import { encode } from 'uqr';
 import charsSheet from '../assets/chars.png';
+import roomImg from '../assets/room-empty.png';
+import yomiSheet from '../assets/yomi.png';
 import { PAL, type Sprite } from '../solo/sprites';
 import { ALL_CARDS, tierOfCard, type Tier } from './cards';
 import { CARD_SPRITES } from './sprites';
@@ -11,7 +13,17 @@ const CHAR_W = 64;
 const CHAR_H = 124;
 const W = 1080;
 const H = 1350;
-const INK = '#1f1a2e';
+const INK = '#2b1f18';
+/** styles.css の --bg / --card / --g-ink / --acc（ライト側）に合わせる */
+const BG = '#2d4a39';
+const PAPER = '#fbf4e4';
+const CREAM = '#f6ebd4';
+const AMBER = '#ffc861';
+const WOOD = ['#8a5a34', '#6b4426', '#4e301a'];
+const WOOD_EDGE = '#2e1c10';
+const STAMP = '#c8332b';
+/** chars.png / yomi.png のコマ番号（CSS の chibiIdle / chibiJoy / chibiWave の先頭） */
+const FRAME = { idle: 0, joy: 6, wave: 14 };
 const FONT = '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans CJK JP",sans-serif';
 
 /** CSS の .t0〜.t4 と同じ色 */
@@ -111,7 +123,7 @@ function drawCard(ctx: Ctx, input: ShareCardInput, cx: number, cy: number) {
   ctx.rotate((-4 * Math.PI) / 180);
   ctx.translate(-w / 2, -h / 2);
 
-  ctx.shadowColor = 'rgb(31 26 46 / .35)';
+  ctx.shadowColor = 'rgb(0 0 0 / .45)';
   ctx.shadowBlur = 40;
   ctx.shadowOffsetY = 18;
   roundRect(ctx, 0, 0, w, h, 34, gradient(ctx, 0, 0, w, h, st.frame));
@@ -164,80 +176,163 @@ function drawCard(ctx: Ctx, input: ShareCardInput, cx: number, cy: number) {
   ctx.restore();
 }
 
-/** 黄色の地にタイトルの帯まで描いたキャンバス。canvas は @font-face の読み込みを待たないので、使う字を先に読ませる */
+function loadImage(src: string) {
+  const img = new Image();
+  img.src = src;
+  return img.decode().then(() => img);
+}
+
+/** 店内の絵を上に敷き、下へ深緑に溶かす。中央上にはランプの暖かい灯り */
+function drawShop(ctx: Ctx, room: HTMLImageElement) {
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, W, H);
+  const rh = (W / room.width) * room.height;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(room, 0, 0, W, rh);
+  ctx.imageSmoothingEnabled = true;
+  const fade = ctx.createLinearGradient(0, 0, 0, rh + 40);
+  fade.addColorStop(0, 'rgb(28 49 37 / .55)');
+  fade.addColorStop(0.55, 'rgb(45 74 57 / .82)');
+  fade.addColorStop(1, BG);
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, W, rh + 40);
+
+  const glow = ctx.createRadialGradient(W / 2, 260, 0, W / 2, 260, 620);
+  glow.addColorStop(0, 'rgb(255 200 97 / .22)');
+  glow.addColorStop(1, 'rgb(255 200 97 / 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  const vig = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8);
+  vig.addColorStop(0, 'rgb(0 0 0 / 0)');
+  vig.addColorStop(1, 'rgb(0 0 0 / .4)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/** 店の看板。木の板に釘、文字は生成り色 */
+function drawSign(ctx: Ctx, title: string) {
+  ctx.font = font(800, 38);
+  const tw = Math.min(W - 80, ctx.measureText(title).width + 96);
+  const x = (W - tw) / 2;
+  const y = 40;
+  const h = 78;
+  ctx.strokeStyle = WOOD_EDGE;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(x + 40, 0);
+  ctx.lineTo(x + 40, y + 10);
+  ctx.moveTo(x + tw - 40, 0);
+  ctx.lineTo(x + tw - 40, y + 10);
+  ctx.stroke();
+  ctx.shadowColor = 'rgb(0 0 0 / .45)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 8;
+  roundRect(ctx, x, y, tw, h, 10, WOOD_EDGE);
+  ctx.shadowColor = 'transparent';
+  roundRect(ctx, x + 5, y + 5, tw - 10, h - 10, 7, gradient(ctx, 0, y, 0, y + h, WOOD));
+  ctx.fillStyle = 'rgb(0 0 0 / .12)';
+  for (let k = 1; k < 4; k++) ctx.fillRect(x + 8, y + 5 + ((h - 10) * k) / 4, tw - 16, 2);
+  ctx.fillStyle = '#d9b27a';
+  for (const nx of [x + 18, x + tw - 18]) {
+    ctx.beginPath();
+    ctx.arc(nx, y + h / 2, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = CREAM;
+  fitText(ctx, title, 800, 38, tw - 80);
+  ctx.fillText(title, W / 2, y + h / 2 + 2);
+}
+
+/** 店の地に看板まで描いたキャンバス。canvas は @font-face の読み込みを待たないので、使う字を先に読ませる */
 async function newCanvas(lang: string, title: string, texts: string[]) {
   const all = [title, ...texts].join('');
-  await Promise.all([document.fonts.load(font(800, 40), all), document.fonts.load(font(500, 40), all)]).catch(() => {});
+  const [room] = await Promise.all([
+    loadImage(roomImg),
+    document.fonts.load(font(800, 40), all).catch(() => {}),
+    document.fonts.load(font(500, 40), all).catch(() => {}),
+  ]);
 
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   canvas.lang = lang;
   const ctx = canvas.getContext('2d')!;
-
-  ctx.fillStyle = '#ffd84d';
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgb(255 255 255 / .28)';
-  for (let y = 0; y < H; y += 54) for (let x = (y / 54) % 2 ? 27 : 0; x < W; x += 54) ctx.fillRect(x, y, 8, 8);
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = font(800, 36);
-  const tw = ctx.measureText(title).width + 64;
-  roundRect(ctx, (W - tw) / 2, 48, tw, 68, 34, INK);
-  ctx.fillStyle = '#ffd84d';
-  ctx.fillText(title, W / 2, 84);
+  drawShop(ctx, room);
+  drawSign(ctx, title);
   return { canvas, ctx };
+}
+
+function drawChar(ctx: Ctx, sheet: HTMLImageElement, row: number, frame: number, cx: number, bottom: number, scale: number) {
+  const w = CHAR_W * scale;
+  const h = CHAR_H * scale;
+  ctx.fillStyle = 'rgb(0 0 0 / .3)';
+  ctx.beginPath();
+  ctx.ellipse(cx, bottom - 4, w * 0.3, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet, frame * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H, cx - w / 2, bottom - h, w, h);
+  ctx.imageSmoothingEnabled = true;
 }
 
 const FOOT_TOP = H - 190;
 
 function drawFooter(ctx: Ctx, footer: string) {
-  roundRect(ctx, 40, FOOT_TOP + 16, W - 80, 150, 28, 'rgb(255 255 255 / .85)');
-  drawQr(ctx, SHARE_URL, 70, FOOT_TOP + 31, 120);
+  const y = FOOT_TOP + 16;
+  roundRect(ctx, 40, y, W - 80, 150, 24, WOOD_EDGE);
+  roundRect(ctx, 46, y + 6, W - 92, 138, 19, PAPER);
+  drawQr(ctx, SHARE_URL, 72, FOOT_TOP + 31, 120);
   ctx.textAlign = 'left';
   ctx.fillStyle = INK;
   fitText(ctx, footer, 800, 34, W - 340);
   ctx.fillText(footer, 236, FOOT_TOP + 70);
   ctx.font = font(500, 26);
-  ctx.globalAlpha = 0.7;
+  ctx.fillStyle = '#6f5d4e';
   ctx.fillText(SHARE_URL.replace('https://', ''), 236, FOOT_TOP + 118);
-  ctx.globalAlpha = 1;
 }
 
-/** SNS に貼りやすい 4:5 の結果画像 */
+/** SNS に貼りやすい 4:5 の結果画像。カードの右下でヨミが手をふる */
 export async function renderShareImage(input: ShareCardInput): Promise<HTMLCanvasElement> {
-  const { canvas, ctx } = await newCanvas(input.lang, input.title, Object.values(input).map(String));
+  const [{ canvas, ctx }, yomi] = await Promise.all([
+    newCanvas(input.lang, input.title, Object.values(input).map(String)),
+    loadImage(yomiSheet),
+  ]);
 
-  ctx.fillStyle = INK;
-  let y = 160;
+  ctx.textAlign = 'center';
+  let y = 172;
   if (input.who) {
+    ctx.fillStyle = CREAM;
     fitText(ctx, input.who, 800, 44, W - 120);
     ctx.fillText(input.who, W / 2, y);
     y += 58;
   }
   ctx.font = font(800, 32);
-  ctx.globalAlpha = 0.75;
+  ctx.fillStyle = AMBER;
   ctx.fillText(input.rateLabel, W / 2, y);
-  ctx.globalAlpha = 1;
 
-  ctx.font = font(800, 170);
-  ctx.fillStyle = '#fff';
-  ctx.lineWidth = 18;
-  ctx.lineJoin = 'round';
-  ctx.strokeStyle = INK;
   const pctY = y + 112;
+  ctx.font = font(800, 170);
+  ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgb(255 200 97 / .55)';
+  ctx.shadowBlur = 40;
+  ctx.lineWidth = 18;
+  ctx.strokeStyle = WOOD_EDGE;
   ctx.strokeText(`${input.pct}%`, W / 2, pctY);
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = gradient(ctx, 0, pctY - 70, 0, pctY + 70, ['#fff6dc', AMBER]);
   ctx.fillText(`${input.pct}%`, W / 2, pctY);
 
   let cardTop = pctY + 110;
   if (input.message) {
-    ctx.fillStyle = INK;
+    ctx.fillStyle = CREAM;
     fitText(ctx, input.message, 800, 40, W - 120);
     ctx.fillText(input.message, W / 2, pctY + 112);
     cardTop += 50;
   }
-  drawCard(ctx, input, W / 2, (cardTop + FOOT_TOP) / 2);
+  drawCard(ctx, input, W / 2 - 40, (cardTop + FOOT_TOP) / 2);
+  drawChar(ctx, yomi, 0, FRAME.wave, W - 150, FOOT_TOP + 8, 2.2);
   drawFooter(ctx, input.footer);
   return canvas;
 }
@@ -261,102 +356,122 @@ export interface ZukanShareInput {
 }
 
 const RARITY_STYLE = {
-  1: { border: '#b9b4c4', bg: ['#ffffff', '#ffffff'], star: '#9a94a8' },
-  2: { border: '#5b8def', bg: ['#eef6ff', '#d8e8ff'], star: '#3a6ee0' },
-  3: { border: '#d49a00', bg: ['#fff8d6', '#ffe08a'], star: '#c07a00' },
+  1: { border: '#b9a58a', bg: ['#fffaf0', '#f6ecd8'], star: '#9a8670' },
+  2: { border: '#3a6e52', bg: ['#eef4ea', '#d6e6d0'], star: '#3a6e52' },
+  3: { border: '#c9900e', bg: ['#fff6d8', '#ffe3a0'], star: '#b87800' },
 } as const;
 
-function loadImage(src: string) {
-  const img = new Image();
-  img.src = src;
-  return img.decode().then(() => img);
-}
-
-/** お宝図鑑の1キャラ分のページ。全体の集まり具合も下に添える */
+/** 相談記録の1人分のページ。帳面の紙に、店内に立つ相談者とお礼の品を並べ、全体の集まり具合も下に添える */
 export async function renderZukanImage(input: ZukanShareInput): Promise<HTMLCanvasElement> {
-  const [{ canvas, ctx }, sheet] = await Promise.all([
+  const [{ canvas, ctx }, sheet, room] = await Promise.all([
     newCanvas(input.lang, input.title, [input.label, input.name, input.count, input.complete ?? '', input.allLabel, input.footer]),
     loadImage(charsSheet),
+    loadImage(roomImg),
   ]);
 
-  ctx.fillStyle = INK;
+  ctx.fillStyle = AMBER;
   ctx.font = font(800, 40);
-  ctx.fillText(input.label, W / 2, 166);
+  ctx.textAlign = 'center';
+  ctx.fillText(input.label, W / 2, 172);
 
   const px = 60;
   const pw = W - px * 2;
-  ctx.shadowColor = 'rgb(31 26 46 / .25)';
+  const top = 214;
+  const ph = 926;
+  ctx.shadowColor = 'rgb(0 0 0 / .45)';
   ctx.shadowBlur = 30;
   ctx.shadowOffsetY = 12;
-  roundRect(ctx, px, 210, pw, 930, 36, '#fff');
+  roundRect(ctx, px, top, pw, ph, 14, WOOD_EDGE);
   ctx.shadowColor = 'transparent';
-  ctx.strokeStyle = input.color;
-  ctx.lineWidth = 8;
+  roundRect(ctx, px + 8, top + 8, pw - 16, ph - 16, 8, PAPER);
+  ctx.fillStyle = input.color;
+  ctx.fillRect(px + 8, top + 8, 14, ph - 16);
+
+  // 窓の中に店内と相談者。全部そろったらよろこびのコマ
+  const wx = px + 46;
+  const wy = top + 36;
+  const ws = 280;
+  ctx.save();
   ctx.beginPath();
-  ctx.roundRect(px + 4, 214, pw - 8, 922, 32);
+  ctx.roundRect(wx, wy, ws, ws, 12);
+  ctx.clip();
+  ctx.imageSmoothingEnabled = false;
+  const sh0 = room.height;
+  ctx.drawImage(room, (room.width - sh0) / 2 + 20, 0, sh0, sh0, wx, wy, ws, ws);
+  ctx.fillStyle = 'rgb(28 49 37 / .25)';
+  ctx.fillRect(wx, wy, ws, ws);
+  drawChar(ctx, sheet, input.charRow, input.complete ? FRAME.joy : FRAME.idle, wx + ws / 2, wy + ws + 6, 2.1);
+  ctx.restore();
+  ctx.strokeStyle = WOOD_EDGE;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.roundRect(wx, wy, ws, ws, 12);
   ctx.stroke();
 
-  ctx.beginPath();
-  ctx.arc(px + 170, 400, 140, 0, Math.PI * 2);
-  ctx.fillStyle = input.color;
-  ctx.globalAlpha = 0.25;
-  ctx.fill();
-  ctx.globalAlpha = 1;
-  // 全部そろったらよろこびのコマ、それ以外は立ちのコマ
-  const frame = input.complete ? 6 : 0;
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(sheet, frame * CHAR_W, input.charRow * CHAR_H, CHAR_W, CHAR_H, px + 170 - CHAR_W, 400 - CHAR_H, CHAR_W * 2, CHAR_H * 2);
-
-  const tx = px + 340;
-  const tw = pw - 370;
+  const tx = wx + ws + 36;
+  const tw = px + pw - 30 - tx;
   ctx.textAlign = 'left';
   ctx.fillStyle = INK;
   fitText(ctx, input.name, 800, 56, tw);
-  ctx.fillText(input.name, tx, 320);
+  ctx.fillText(input.name, tx, top + 100);
+  ctx.fillStyle = '#c9b99c';
+  ctx.fillRect(tx, top + 146, tw, 3);
+  ctx.fillStyle = INK;
   ctx.font = font(800, 120);
-  ctx.fillText(input.count, tx, 420);
+  ctx.fillText(input.count, tx, top + 222);
   if (input.complete) {
+    // 明細書のランク印と同じ、朱色のハンコ
+    ctx.save();
     ctx.font = font(800, 40);
-    const cw = ctx.measureText(input.complete).width + 56;
-    roundRect(ctx, tx, 485, cw, 64, 32, gradient(ctx, tx, 0, tx + cw, 0, ['#ff6b8b', '#ffd23f', '#6ee7a8', '#5bc0ff', '#b18cff']));
-    ctx.fillStyle = '#fff';
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = INK;
-    ctx.lineJoin = 'round';
-    ctx.strokeText(input.complete, tx + 28, 518);
-    ctx.fillText(input.complete, tx + 28, 518);
+    const cw = ctx.measureText(input.complete).width + 48;
+    ctx.translate(tx + cw / 2 + 4, top + 306);
+    ctx.rotate((-8 * Math.PI) / 180);
+    ctx.globalAlpha = 0.9;
+    ctx.strokeStyle = STAMP;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.roundRect(-cw / 2, -34, cw, 68, 10);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(-cw / 2 + 7, -27, cw - 14, 54, 6);
+    ctx.stroke();
+    ctx.fillStyle = STAMP;
+    ctx.textAlign = 'center';
+    ctx.fillText(input.complete, 0, 2);
+    ctx.restore();
   }
 
   const gap = 20;
   const cols = 4;
-  const sw = (pw - 60 - gap * (cols - 1)) / cols;
+  const sw = (pw - 76 - gap * (cols - 1)) / cols;
   const sh = 210;
   input.items.forEach((it, k) => {
-    const x = px + 30 + (k % cols) * (sw + gap);
-    const y = 590 + Math.floor(k / cols) * (sh + gap);
+    const x = px + 46 + (k % cols) * (sw + gap);
+    const y = top + 378 + Math.floor(k / cols) * (sh + gap);
     const st = RARITY_STYLE[it.rarity];
-    roundRect(ctx, x, y, sw, sh, 20, it.have ? st.border : '#ddd8e6');
-    roundRect(ctx, x + 6, y + 6, sw - 12, sh - 12, 15, it.have ? gradient(ctx, 0, y, 0, y + sh, [...st.bg]) : '#f4f1f8');
+    roundRect(ctx, x, y, sw, sh, 14, it.have ? st.border : '#d9ccb2');
+    roundRect(ctx, x + 5, y + 5, sw - 10, sh - 10, 10, it.have ? gradient(ctx, 0, y, 0, y + sh, [...st.bg]) : '#efe4cb');
     ctx.textAlign = 'center';
-    ctx.fillStyle = it.have ? st.star : '#c9c4d4';
+    ctx.fillStyle = it.have ? st.star : '#cdbd9f';
     ctx.font = font(800, 26);
     ctx.fillText('★'.repeat(it.rarity), x + sw / 2, y + 32);
     const dot = 9;
     const sx = x + (sw - it.sprite.rows[0].length * dot) / 2;
     const sy = y + 50 + (16 - it.sprite.rows.length) * dot / 2;
-    drawSprite(ctx, it.sprite, sx, sy, dot, it.have ? undefined : 'rgb(31 26 46 / .18)');
+    drawSprite(ctx, it.sprite, sx, sy, dot, it.have ? undefined : 'rgb(43 31 24 / .16)');
   });
 
-  const by = 1085;
+  const by = top + ph - 56;
   ctx.textAlign = 'left';
   ctx.fillStyle = INK;
   ctx.font = font(800, 32);
   const allText = `${input.allLabel} ${input.all}/${input.allTotal}`;
-  ctx.fillText(allText, px + 30, by);
-  const bx = px + 60 + ctx.measureText(allText).width;
+  ctx.fillText(allText, px + 46, by);
+  const bx = px + 76 + ctx.measureText(allText).width;
   const bw = px + pw - 30 - bx;
-  roundRect(ctx, bx, by - 14, bw, 28, 14, '#eee9f5');
-  if (input.all > 0) roundRect(ctx, bx, by - 14, Math.max(28, (bw * input.all) / input.allTotal), 28, 14, gradient(ctx, bx, 0, bx + bw, 0, ['#ffd23f', '#ff9f43']));
+  roundRect(ctx, bx, by - 14, bw, 28, 14, '#e3d6bb');
+  if (input.all > 0) roundRect(ctx, bx, by - 14, Math.max(28, (bw * input.all) / input.allTotal), 28, 14, gradient(ctx, bx, 0, bx + bw, 0, [AMBER, '#e08a3c']));
 
   drawFooter(ctx, input.footer);
   return canvas;
