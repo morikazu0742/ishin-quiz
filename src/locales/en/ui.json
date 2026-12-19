@@ -83,8 +83,11 @@
   "settings": {
     "title": "Settings",
     "back": "Back",
+    "bgm": "Music",
+    "bgmDesc": "Background music in the shop",
     "sound": "Sound effects",
     "soundDesc": "Sounds for hits, misses and more",
+    "volume": "{{name}} volume",
     "theme": "Theme",
     "themeAuto": "Auto",
     "themeLight": "Light",
@@ -93,7 +96,10 @@
     "privacy": "Privacy policy",
     "contact": "Contact",
     "mailSubject": "About Yomi the Listener",
-    "version": "Version {{v}}"
+    "version": "Version {{v}}",
+    "music": "Music credits",
+    "credit": "OpenTracks \"Tender Night\", \"Fleeting Paradise\"",
+    "noCopy": "Extracting, redistributing or reposting the music in this app is prohibited."
   },
   "help": {
     "title": "How to play",

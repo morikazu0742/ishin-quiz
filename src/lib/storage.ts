@@ -31,8 +31,19 @@ export const saveNames = (a: string, b: string) => set('ishin', JSON.stringify({
 export const loadPacks = (): Record<string, number> => getJson<Record<string, number>>('ishinPacks') || {};
 export const savePacks = (got: Record<string, number>) => set('ishinPacks', JSON.stringify(got));
 
-export const loadMute = () => get('ishinMute') === '1';
-export const saveMute = (m: boolean) => set('ishinMute', m ? '1' : '0');
+export interface SoundPrefs {
+  bgm: boolean;
+  bgmVol: number;
+  se: boolean;
+  seVol: number;
+}
+const DEFAULT_SOUND: SoundPrefs = { bgm: true, bgmVol: 0.6, se: true, seVol: 1 };
+export const loadSound = (): SoundPrefs => {
+  // ishinMute は BGM と効果音を分ける前の「音を消す」。消していた人は両方消したままにする
+  const off = get('ishinMute') === '1';
+  return { ...DEFAULT_SOUND, bgm: !off, se: !off, ...getJson<Partial<SoundPrefs>>('ishinSound') };
+};
+export const saveSound = (s: SoundPrefs) => set('ishinSound', JSON.stringify(s));
 
 export const loadTheme = (): Theme => {
   const t = get('ishinTheme');

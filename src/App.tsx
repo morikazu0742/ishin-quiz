@@ -7,10 +7,10 @@ import { answererOf, other, shuffle, type Game } from './lib/game';
 import {
   IAP_ENABLED, NATIVE, adInit, appVersionLabel, exitApp, loadPrices, onBackButton, restorePurchases, syncPurchases,
 } from './lib/native';
-import { playBgm, stopBgm } from './lib/bgm';
-import { SE, setMuted } from './lib/sound';
+import { playBgm, setBgm } from './lib/bgm';
+import { SE, setSe } from './lib/sound';
 import {
-  isFirstRun, loadMute, loadNames, loadPacks, loadTheme, saveMute, saveNames, savePacks, saveOnboarded, saveTheme, type Theme,
+  isFirstRun, loadNames, loadPacks, loadSound, loadTheme, saveNames, savePacks, saveOnboarded, saveSound, saveTheme, type Theme,
 } from './lib/storage';
 import { Album } from './cards/Album';
 import { Help } from './screens/Help';
@@ -47,7 +47,7 @@ export function App() {
   const [got, setGot] = useState<Record<string, number>>(loadPacks);
   const [prices, setPrices] = useState<Record<string, string>>({});
 
-  const [muted, setMutedState] = useState(loadMute);
+  const [sound, setSound] = useState(loadSound);
   const [theme, setThemeState] = useState<Theme>(loadTheme);
   const [version, setVersion] = useState(__APP_VERSION__);
 
@@ -77,13 +77,16 @@ export function App() {
     saveTheme(theme);
   }, [theme]);
 
-  useEffect(() => { setMuted(muted); saveMute(muted); }, [muted]);
+  useEffect(() => {
+    setSe(sound.se, sound.seVol);
+    setBgm(sound.bgm, sound.bgmVol);
+    saveSound(sound);
+  }, [sound]);
   useEffect(() => {
     // ひとりで遊ぶは画面ごとに曲を変えるので Solo 側に任せる
     if (screen === 'solo') return;
-    if (!muted && (screen === 'mode' || screen === 'title' || screen === 'set' || screen === 'help' || screen === 'album')) playBgm('title');
-    else stopBgm();
-  }, [screen, muted]);
+    playBgm(screen === 'mode' || screen === 'title' || screen === 'set' || screen === 'help' || screen === 'album' ? 'top' : null);
+  }, [screen]);
 
   useEffect(() => {
     if (!NATIVE) return;
@@ -262,8 +265,8 @@ export function App() {
       {screen === 'album' && <Album fresh={albumFresh} onBack={toMode} />}
       {screen === 'set' && (
         <Settings
-          muted={muted}
-          onToggleSound={() => { setMuted(!muted); setMutedState(!muted); SE.tap(); }}
+          sound={sound}
+          onSound={setSound}
           theme={theme}
           onTheme={(t) => { SE.tap(); setThemeState(t); }}
           version={version}

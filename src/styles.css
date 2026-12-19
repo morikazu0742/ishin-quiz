@@ -88,6 +88,7 @@ button.row{background:transparent;border-radius:0;width:100%;text-align:left;fon
 .sw{flex:none;width:58px;height:34px;min-height:0;padding:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 25%,transparent);position:relative;transition:background .15s}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
 .sw[aria-checked=true]{background:var(--a)}.sw[aria-checked=true]::after{transform:translateX(24px)}
+.snd{flex-wrap:wrap}.snd input{flex:1 0 100%;margin:0;accent-color:var(--a)}.snd input:disabled{opacity:.4}
 .row .seg{margin:0;flex:none;gap:4px}.row .seg button{min-height:38px;padding:4px 10px;font-size:14px;border-width:2px}
 .ver{text-align:center;color:var(--mute);font-size:13px;margin:16px 0 0}
 #help .card{margin-bottom:14px}

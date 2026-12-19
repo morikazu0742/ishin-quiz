@@ -1,13 +1,28 @@
-import { loadMute } from './storage';
+import { loadSound } from './storage';
 
 let ctx: AudioContext | null = null;
-let muted = loadMute();
+let bus: GainNode | null = null;
+let { se: on, seVol: vol } = loadSound();
 
-export const setMuted = (m: boolean) => {
-  muted = m;
+export const setSe = (enabled: boolean, volume: number) => {
+  on = enabled;
+  vol = volume;
+  if (bus) bus.gain.value = volume;
 };
 
-export const isMuted = () => muted;
+export const isMuted = () => !on;
+
+/** 効果音の出口。音量設定はここで掛ける */
+export function seOut(): AudioNode | null {
+  const c = ac();
+  if (!c) return null;
+  if (!bus) {
+    bus = c.createGain();
+    bus.gain.value = vol;
+    bus.connect(c.destination);
+  }
+  return bus;
+}
 
 export function ac(): AudioContext | null {
   if (!ctx) {
@@ -23,9 +38,10 @@ export function ac(): AudioContext | null {
 }
 
 function tone(f: number, t0: number, d: number, type: OscillatorType = 'sine', v = 0.18, f2?: number) {
-  if (muted) return;
+  if (!on) return;
   const c = ac();
-  if (!c) return;
+  const out = seOut();
+  if (!c || !out) return;
   const o = c.createOscillator();
   const g = c.createGain();
   const t = c.currentTime + t0;
@@ -36,7 +52,7 @@ function tone(f: number, t0: number, d: number, type: OscillatorType = 'sine', v
   g.gain.exponentialRampToValueAtTime(v, t + 0.012);
   g.gain.exponentialRampToValueAtTime(0.0001, t + d);
   o.connect(g);
-  g.connect(c.destination);
+  g.connect(out);
   o.start(t);
   o.stop(t + d + 0.05);
 }
