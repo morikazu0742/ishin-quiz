@@ -7,8 +7,8 @@ import { CARD_SPRITES } from './sprites';
 export const SHARE_URL = 'https://morikazu0742.github.io/ishin-quiz/';
 
 /** chars.png の1コマ */
-const CHAR_W = 40;
-const CHAR_H = 48;
+const CHAR_W = 64;
+const CHAR_H = 124;
 const W = 1080;
 const H = 1350;
 const INK = '#1f1a2e';
@@ -305,7 +305,7 @@ export async function renderZukanImage(input: ZukanShareInput): Promise<HTMLCanv
   // 全部そろったらよろこびのコマ、それ以外は立ちのコマ
   const frame = input.complete ? 6 : 0;
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(sheet, frame * CHAR_W, input.charRow * CHAR_H, CHAR_W, CHAR_H, px + 170 - CHAR_W * 3, 400 - CHAR_H * 3 + 10, CHAR_W * 6, CHAR_H * 6);
+  ctx.drawImage(sheet, frame * CHAR_W, input.charRow * CHAR_H, CHAR_W, CHAR_H, px + 170 - CHAR_W, 400 - CHAR_H, CHAR_W * 2, CHAR_H * 2);
 
   const tx = px + 340;
   const tw = pw - 370;

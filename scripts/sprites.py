@@ -1,0 +1,190 @@
+"""キャラのスプライトシートを作る。元絵は Gemini で描いた 5ポーズ横並びのドット絵（2720×1530、1ドット=10.625px）。
+  python3 scripts/sprites.py --import 元絵.png oji   # 元絵 → resources/chars/oji.png（1ドット=1px の 256×144）
+  python3 scripts/sprites.py --bg 元絵.jpg shop 256x342  # 背景も同じく 1ドット=1px に（サイズは元絵のドット数）
+  python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,faces}.png
+元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く）。
+chars.png / yomi.png のコマ並び: 待機6/よろこび4/がっかり4/手をふる4/掲げる1（CSS の chibiIdle などと対応）。"""
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+root = Path(__file__).parent.parent
+SRC = root / 'resources/chars'
+OUT = root / 'src/assets'
+CHARS = ['oji', 'eng', 'ol', 'jk', 'kid', 'univ', 'baa', 'tetsu', 'shizue', 'tokyo', 'kyoto', 'osaka', 'hokkaido', 'okinawa', 'rei', 'luna']
+ART = (256, 144)
+W, H = 64, 124
+TOP = 6  # 元絵の何行目からをコマの上端にするか（足元は 128 行目付近）
+FACE = 36
+
+
+def reduce(src, dest, art=ART):
+    """拡大されたドット絵を 1ドット=1px に戻す。各ドットの中央付近の色の中央値を取る"""
+    a = np.asarray(Image.open(src).convert('RGBA')).astype(np.uint8)
+    h, w = a.shape[:2]
+    sx, sy = w / art[0], h / art[1]
+    out = np.zeros((art[1], art[0], 4), np.uint8)
+    r = max(1, int(min(sx, sy) * .3))
+    for j in range(art[1]):
+        cy = int((j + .5) * sy)
+        for i in range(art[0]):
+            cx = int((i + .5) * sx)
+            out[j, i] = np.median(a[cy - r: cy + r + 1, cx - r: cx + r + 1].reshape(-1, 4), 0)
+    out[..., 3] = np.where(out[..., 3] > 128, 255, 0)
+    out[out[..., 3] == 0] = 0
+    Image.fromarray(out).save(dest)
+    print(dest)
+
+
+def figures(img):
+    """つながった塊ごとに1ポーズとして切り出す（隣のポーズと列が重なっても分けられる）"""
+    a = np.asarray(img)
+    solid = a[..., 3] > 0
+    label = np.zeros(solid.shape, int)
+    n = 0
+    for sy, sx in zip(*np.nonzero(solid)):
+        if label[sy, sx]:
+            continue
+        n += 1
+        stack = [(sy, sx)]
+        label[sy, sx] = n
+        while stack:
+            y, x = stack.pop()
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < solid.shape[0] and 0 <= nx < solid.shape[1] and solid[ny, nx] and not label[ny, nx]:
+                    label[ny, nx] = n
+                    stack.append((ny, nx))
+    sizes = np.bincount(label.ravel())[1:]
+    keep = sorted((i + 1 for i in np.nonzero(sizes > sizes.max() * .2)[0]), key=lambda i: np.nonzero(label == i)[1].min())
+    # 髪先などの離れた小さな塊は、いちばん近いポーズに付ける
+    centers = [np.nonzero(label == i)[1].mean() for i in keep]
+    for i in range(1, n + 1):
+        if i not in keep and sizes[i - 1]:
+            label[label == i] = keep[int(np.argmin([abs(np.nonzero(label == i)[1].mean() - c) for c in centers]))]
+    masks = []
+    slot = a.shape[1] / 5
+    for i in keep:
+        m = label == i
+        xs = np.nonzero(m.any(0))[0]
+        # 隣のポーズと手が触れて1つにつながった塊は、ポーズの間でいちばん細い列で分ける
+        inside = [slot * (k + .5) for k in range(5) if xs.min() <= slot * (k + .5) <= xs.max()]
+        cuts = [int(lo + np.argmin(m[:, int(lo):int(hi)].sum(0))) for lo, hi in zip(inside, inside[1:])]
+        for lo, hi in zip([0] + cuts, cuts + [a.shape[1]]):
+            part = m.copy()
+            part[:, :lo] = part[:, hi:] = False
+            masks.append(part)
+    poses = []
+    for m in masks:
+        ys, xs = np.nonzero(m)
+        feet = xs[ys > ys.max() - 12]
+        cx = round((feet.min() + feet.max()) / 2)
+        cell = np.zeros((H, W, 4), np.uint8)
+        part = np.where(m[..., None], a, 0)
+        for y in range(H):
+            sy = y + TOP
+            if 0 <= sy < a.shape[0]:
+                lo, hi = max(0, cx - W // 2), min(a.shape[1], cx + W // 2)
+                cell[y, lo - (cx - W // 2): hi - (cx - W // 2)] = part[sy, lo:hi]
+        poses.append(Image.fromarray(cell))
+    assert len(poses) == 5, f'{len(poses)} poses'
+    return poses
+
+
+def shift(img, dy, rows=None):
+    a = np.asarray(img).copy()
+    top, bottom = rows or (0, H)
+    part = a[top:bottom].copy()
+    a[top:bottom] = 0
+    lo, hi = max(0, top + dy), min(H, bottom + dy)
+    a[lo:hi] = part[lo - top - dy: hi - top - dy]
+    return Image.fromarray(a)
+
+
+def plus(img, pts, size, color, core):
+    a = np.asarray(img).copy()
+    for x, y in pts:
+        for dx, dy in [(0, 0)] + [(d * s, e * s) for s in range(1, size + 1) for d, e in ((1, 0), (-1, 0), (0, 1), (0, -1))]:
+            if 0 <= x + dx < W and 0 <= y + dy < H:
+                a[y + dy, x + dx] = (*(core if (dx, dy) == (0, 0) else color), 255)
+    return Image.fromarray(a)
+
+
+def sparkle(img, off):
+    return plus(img, [(W - 6, 14 + off), (5, 8 - off)], 2, (255, 216, 74), (255, 246, 194))
+
+
+def gloom(img, off):
+    a = np.asarray(img).copy()
+    for x in (W // 2 - 10, W // 2 - 4, W // 2 + 4, W // 2 + 10):
+        for y in range(1 + off + x % 3, 6 + off + x % 3):
+            a[y, x] = (90, 168, 240, 255)
+    return Image.fromarray(a)
+
+
+def frames(name):
+    idle, blink, joy, sad, wave = figures(Image.open(SRC / f'{name}.png').convert('RGBA'))
+    chest = H * 55 // 100
+    breath = shift(idle, 1, (0, chest))
+    return [
+        idle, breath, breath, blink, idle, idle,
+        joy, sparkle(shift(joy, -2), 0), sparkle(shift(joy, -2), 2), sparkle(joy, 0),
+        gloom(sad, 0), gloom(shift(sad, 1, (0, chest)), 2), gloom(shift(sad, 1, (0, chest)), 4), gloom(sad, 2),
+        wave, shift(wave, -1), wave, shift(wave, -1),
+        joy,
+    ]
+
+
+def face(img):
+    """待機コマの頭のまわりを正方形に切り出す（丸く切り抜くのは CSS）"""
+    a = np.asarray(img)
+    ys, xs = np.nonzero(a[..., 3])
+    top = ys.min()
+    head = xs[ys < top + 26]
+    cx = (head.min() + head.max()) // 2
+    return img.crop((cx - FACE // 2, top - 2, cx + FACE // 2, top - 2 + FACE))
+
+
+def room_front(room):
+    """店内のカウンター（とその上の小物）だけを残した前面レイヤー。ヨミの腰から下を隠す"""
+    a = np.asarray(room.convert('RGBA')).copy()
+    y, x = np.mgrid[: a.shape[0], : a.shape[1]]
+    front = (x < 152) & (y >= 101 - .12 * x)
+    for x0, y0, x1, y1 in ((64, 93, 75, 105), (110, 84, 119, 95), (86, 92, 108, 100)):
+        front[y0:y1, x0:x1] = True
+    a[~front] = 0
+    return Image.fromarray(a)
+
+
+def sheet(rows):
+    out = Image.new('RGBA', (W * max(map(len, rows)), H * len(rows)))
+    for r, fs in enumerate(rows):
+        for c, f in enumerate(fs):
+            out.alpha_composite(f, (c * W, r * H))
+    return out
+
+
+def build():
+    rows = [frames(c) for c in CHARS]
+    sheet(rows).save(OUT / 'chars.png')
+    faces = Image.new('RGBA', (FACE, FACE * len(CHARS)))
+    for r, fs in enumerate(rows):
+        faces.alpha_composite(face(fs[0]), (0, r * FACE))
+    faces.save(OUT / 'faces.png')
+    sheet([frames('yomi')]).save(OUT / 'yomi.png')
+    sheet([figures(Image.open(SRC / 'yomi-coffee.png').convert('RGBA'))]).save(OUT / 'yomi-coffee.png')
+    Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
+    room = Image.open(root / 'resources/bg/room.png')
+    room.save(OUT / 'room.png')
+    room_front(room).save(OUT / 'room-front.png')
+    print('ok')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 5 and sys.argv[1] == '--bg':
+        reduce(sys.argv[2], root / f'resources/bg/{sys.argv[3]}.png', tuple(map(int, sys.argv[4].split('x'))))
+    elif len(sys.argv) == 4 and sys.argv[1] == '--import':
+        reduce(sys.argv[2], SRC / f'{sys.argv[3]}.png')
+    else:
+        build()

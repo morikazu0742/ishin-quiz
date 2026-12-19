@@ -38,5 +38,5 @@ const DEFAULT_APP_NAME = 'In Sync Quiz';
 strings = strings.replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${DEFAULT_APP_NAME}$2`);
 writeFileSync(stringsPath, strings);
 
-// 元絵は resources/icon.svg
+// アイコンは scripts/icon-sprite.py で作る
 cpSync('resources/android/res', 'android/app/src/main/res', { recursive: true });

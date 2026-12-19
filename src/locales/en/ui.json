@@ -134,9 +134,10 @@
     ],
     "soloTitle": "What's Their Real Answer? (solo)",
     "solo": [
-      "Pick a character",
-      "Use their one-line hint in the speech bubble to guess what they secretly chose",
-      "5 seconds per question. Faster answers and streaks score more"
+      "Pick a visitor and hear them out",
+      "Use the hints in their speech bubbles to guess what they secretly chose",
+      "One hint is a polite lie. Tap it to stamp it before you answer for a bonus",
+      "10 seconds per question. Faster answers and streaks score more"
     ],
     "tipsTitle": "Tips",
     "tips": [
@@ -168,7 +169,7 @@
   },
   "mode": {
     "solo": "Play solo",
-    "soloDesc": "Guess the characters' real answers",
+    "soloDesc": "Read your visitors' true feelings",
     "new": "NEW",
     "local": "Play on one phone",
     "localDesc": "Pass the phone between two",
@@ -177,7 +178,12 @@
     "group": "Play together",
     "groupDesc": "Match answers with friends, family, or stream viewers",
     "album": "Card Album",
-    "albumDesc": "See the cards you earned by syncing"
+    "albumDesc": "See the cards you earned by syncing",
+    "sub": "Welcome to the shop that hears what people really mean",
+    "sign": "YOMI",
+    "shopAlt": "The front of Yomi's listening shop, with Yomi and today's visitor",
+    "yomi": "Welcome. What's on your mind today?",
+    "sky": "…Wonder who drops by tonight."
   },
   "online": {
     "title": "Online room",

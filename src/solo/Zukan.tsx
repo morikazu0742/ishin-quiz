@@ -6,6 +6,7 @@ import { shareImage } from '../lib/share';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
 import { CHARS, CHAR_COLORS, type CharId } from './chars';
+import { hasEpisode } from './episodes';
 import { Pixel } from './Pixel';
 import { ITEM_SPRITES } from './sprites';
 import { TREASURES, TRADE_COST, loadCollection, owned, trade, treasuresOf, type Collection, type Treasure } from './treasure';
@@ -129,6 +130,9 @@ export function Zukan({ initial, fresh, onBack }: { initial: CharId; fresh?: str
           <div className="secret" style={{ borderColor: CHAR_COLORS[char] }}>
             <b>{t('secretTitle', { name })}</b>
             <p>{t(`secrets.${char}`)}</p>
+            {hasEpisode(char) && (
+              <p className="note"><b>{t('story.noteTitle')}</b>{t(`episodes.${char}.note`)}</p>
+            )}
           </div>
         ) : (
           <p className="locked">🔒 {t('secretLocked', { n: items.length - got, name })}</p>
