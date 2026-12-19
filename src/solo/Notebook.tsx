@@ -78,7 +78,33 @@ export function Notebook({ page, total, onTurn, onTap, children }: {
       <div className="leaf">{children}</div>
       <button className="turn prev" aria-label={t('book.prev')} disabled={page === 0} onClick={() => turn(-1)}>‹</button>
       <button className="turn next" aria-label={t('book.next')} disabled={page === total - 1} onClick={() => turn(1)}>›</button>
+      <svg className="pencil-def" aria-hidden="true">
+        {/* 鉛筆の線: 輪郭を少しゆらし、紙の目のようなかすれで抜く */}
+        <filter id="pencil" x="-5%" y="-10%" width="110%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves={2} seed={4} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="d" />
+          <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves={2} seed={9} result="g" />
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.8 0 0 0 1.3" result="grain" />
+          <feComposite in="d" in2="grain" operator="in" result="c" />
+          <feGaussianBlur in="c" stdDeviation="0.15" />
+        </filter>
+      </svg>
       <span className="folio">{t('book.page', { n: page + 1, total })}</span>
     </div>
   );
+}
+
+/** 手で書いたように、1文字ずつ少し傾けて上下にずらす。文字と位置から決めるので毎回同じ形になる */
+export function Scrawl({ text }: { text: string }) {
+  let k = 0;
+  return text.split(/(\s+)/).map((word, w) => /\s/.test(word) ? word : (
+    <span key={w} className="scrawl">
+      {[...word].map((ch) => {
+        const h = Math.sin((ch.codePointAt(0)! + 1) * 12.9898 + ++k * 78.233) * 43758.5453;
+        const f = h - Math.floor(h);
+        const g = (h * 7) - Math.floor(h * 7);
+        return <span key={k} style={{ '--r': `${(f - 0.5) * 9}deg`, '--y': `${(g - 0.5) * 0.12}em` } as CSSProperties}>{ch}</span>;
+      })}
+    </span>
+  ));
 }

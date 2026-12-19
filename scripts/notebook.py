@@ -4,8 +4,9 @@
       マゼンタ背景のドット絵手帳を元のマス目（96×128）に戻し、3コマ横並びの src/assets/notebook.png にする
   python3 scripts/notebook.py sketch 似顔絵.png <charId>
       鉛筆画（白い紙、または灰色の紙＋白いふち）から線だけを抜き、src/assets/sketch/<charId>.webp にする
-  python3 scripts/notebook.py font
-      手書き風フォント（Klee One）を各言語の名前・肩書き・帳面の文言だけに絞って woff2 にする
+  python3 scripts/notebook.py font [フォントのあるフォルダ]
+      鉛筆書き（Zen Kurenaido）とハンコ（Klee One）のフォントを、各言語の名前・肩書き・帳面の文言だけに絞って woff2 にする
+      元の TTF は google/fonts の ofl/zenkurenaido と ofl/kleeone
 """
 import json
 import sys
@@ -95,17 +96,18 @@ def font() -> None:
             text |= set(d[k])
         text |= set(json.dumps(d.get('book', {}), ensure_ascii=False)) | set(json.dumps(d['groups'], ensure_ascii=False))
         text |= set(d['final']['sealed']) | set(d['final']['hint']) | set(d['bag']['left'])
-    src = sys.argv[2] if len(sys.argv) > 2 else '/tmp/font/KleeOne-SemiBold.ttf'
-    dest = ASSETS / 'fonts' / 'KleeOne-SemiBold.woff2'
-    opts = subset.Options()
-    opts.flavor = 'woff2'
-    opts.layout_features = ['*']
-    fnt = subset.load_font(src, opts)
-    sub = subset.Subsetter(opts)
-    sub.populate(text=''.join(sorted(text)))
-    sub.subset(fnt)
-    subset.save_font(fnt, str(dest), opts)
-    print(dest.relative_to(ROOT), dest.stat().st_size)
+    folder = Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/font')
+    for name in ('ZenKurenaido-Regular', 'KleeOne-SemiBold'):
+        dest = ASSETS / 'fonts' / f'{name}.woff2'
+        opts = subset.Options()
+        opts.flavor = 'woff2'
+        opts.layout_features = ['*']
+        fnt = subset.load_font(str(folder / f'{name}.ttf'), opts)
+        sub = subset.Subsetter(opts)
+        sub.populate(text=''.join(sorted(text)))
+        sub.subset(fnt)
+        subset.save_font(fnt, str(dest), opts)
+        print(dest.relative_to(ROOT), dest.stat().st_size)
 
 
 if __name__ == '__main__':

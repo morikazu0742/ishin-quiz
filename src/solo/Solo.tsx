@@ -24,7 +24,7 @@ import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
 import { Seal } from './Seal';
 import { Gift } from './Gift';
 import { Pixel } from './Pixel';
-import { Notebook } from './Notebook';
+import { Notebook, Scrawl } from './Notebook';
 import { SKETCHES } from './sketches';
 
 const CHAR_KEY = 'ishinSoloChar';
@@ -379,7 +379,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
                   </figure>
                   {HARD.includes(c) && !sealed && <i className="hanko hard">{t('hard')}</i>}
                   <div className="about">
-                    <b className={c === FINAL && !revealed && !sealed ? 'unveil' : undefined}>{sealed ? t('final.sealed') : name(c)}</b>
+                    <b className={c === FINAL && !revealed && !sealed ? 'unveil' : undefined}><Scrawl text={sealed ? t('final.sealed') : name(c)} /></b>
                     <small>{sealed ? t('final.hint') : t(`chars.${c}.profile`)}</small>
                   </div>
                 </div>
