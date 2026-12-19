@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GROUP_PLAY } from '../lib/features';
 import { SE } from '../lib/sound';
+import { Inside } from './Inside';
 import { News } from './News';
 import { Shop } from './Shop';
 
@@ -21,7 +22,9 @@ export function Mode(p: Props) {
   const { t } = useTranslation();
   const [group, setGroup] = useState(false);
   const { onSolo } = p;
-  const entered = useCallback(() => onSolo(), [onSolo]);
+  const [inside, setInside] = useState(false);
+  const entered = useCallback(() => setInside(true), []);
+  const done = useCallback(() => onSolo(), [onSolo]);
   return (
     <section id="front">
       <div className="masthead">
@@ -55,6 +58,7 @@ export function Mode(p: Props) {
           </div>
         )}
       </div>
+      {inside && <Inside onDone={done} />}
       {p.news && <News onClose={() => p.onNews(false)} />}
     </section>
   );
