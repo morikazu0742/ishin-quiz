@@ -16,14 +16,16 @@ import counterImg from '../assets/counter.png';
 import roomEmpty from '../assets/room-empty.png';
 import { Story } from './Story';
 import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
-import { Gift } from './Gift';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
 import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
 import { ANSWERS, CHARS, CHAR_COLORS, FINAL, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type RegularId, type SoloQuestion } from './chars';
 import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
 import { Seal } from './Seal';
+import { Gift } from './Gift';
 import { Pixel } from './Pixel';
+import { Notebook, Scrawl } from './Notebook';
+import { SKETCHES } from './sketches';
 
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
@@ -39,6 +41,8 @@ const NO_PARTS = [0, 0, 0];
 const ASK_AD = NATIVE || import.meta.env.DEV;
 /** 初めての人が最初に遊ぶキャラ。ヒントが素直で、ウソとの違いが分かりやすい */
 const TUTORIAL_CHAR: CharId = 'oji';
+/** 帳面のページ順。グループごとにまとめる */
+const PAGES: CharId[] = GROUPS.flatMap((g) => g.chars);
 
 function AdAsk({ char, onDone, onCancel }: { char: CharId; onDone: () => void; onCancel: () => void }) {
   const { t } = useTranslation('solo');
@@ -243,7 +247,30 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     const ids = [setTimeout(() => SE.shatter(), 350), setTimeout(() => { revealFinal(); setRevealed(true); }, 1600)];
     return () => ids.forEach(clearTimeout);
   }, [unveiling]);
-  const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
+  const [page, setPage] = useState(() => Math.max(0, PAGES.indexOf(char ?? PAGES[0])));
+  /** 1回目のタップで相談開始のハンコが浮き、2回目で始まる */
+  const [primed, setPrimed] = useState(false);
+  const openPage = (n: number) => {
+    const c = PAGES[n];
+    setPage(n);
+    setPrimed(false);
+    setGroup(groupOf(c));
+    // まだ現れていない最後の相談者のページは見せるだけで、選ばない
+    if (c === FINAL && !finalMet()) return;
+    setChar(c);
+    localStorage.setItem(CHAR_KEY, c);
+  };
+  useEffect(() => {
+    if (rounds) return;
+    if (!char) openPage(page);
+    // デイリーから戻ったときなど、選んでいるキャラのページに合わせる
+    else if (PAGES[page] !== char && !(PAGES[page] === FINAL && !finalMet())) setPage(PAGES.indexOf(char));
+  });
+  const tapPage = () => {
+    if (PAGES[page] !== char) return;
+    if (primed) start();
+    else { SE.tap(); setPrimed(true); }
+  };
   const locked = char !== null && LOCKED.includes(char);
   const counted = ASK_AD && !locked;
   const begin = () => {
@@ -323,85 +350,79 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   if (!rounds || !char) {
     const col = loadCollection();
     return (
-      <section id="solo">
+      <section id="solo" className="book">
         <div className="ph">
           <button className="ib" aria-label={t('back')} onClick={() => { SE.tap(); onExit(); }}><BackIcon /></button>
-          <h2>{t('title')}</h2>
           <button className="recbtn" onClick={() => { SE.tap(); setRecords(true); }}>🏆 {t('records.btn')}</button>
         </div>
-        <div className="card">
-          <p className="desc">{t('intro')}</p>
-          <div className="groups" role="tablist">
-            {GROUPS.map((g) => (
-              <button key={g.id} role="tab" aria-selected={g.id === group} onClick={() => { SE.tap(); setGroup(g.id); }}>
-                {t(`groups.${g.id}`)}
-              </button>
-            ))}
-          </div>
-          <div className="cast" role="radiogroup" aria-label={t('pick')}>
-            {GROUPS.find((g) => g.id === group)!.chars.map((c) => c === FINAL && !finalMet() ? (
-              <button key={c} role="radio" aria-checked={false} className="sealed" disabled>
-                <Seal id={c} size={56} sealed breaking={false} />
-                <b>{t('final.sealed')}</b>
-                <small>{t('final.hint')}</small>
-              </button>
-            ) : (
-              <button
-                key={c}
-                role="radio"
-                aria-checked={c === char}
-                style={c === char ? { borderColor: CHAR_COLORS[c] } : undefined}
-                onClick={() => choose(c)}
-              >
-                {c === FINAL ? <Seal id={c} size={56} sealed={false} breaking={!revealed} /> : <Avatar id={c} size={56} />}
-                <b className={c === FINAL && !revealed ? 'unveil' : undefined}>{name(c)}</b>
-                <small>{t(`chars.${c}.profile`)}</small>
-                {treasuresOf(c).length > 0 && <small className="got">{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</small>}
-                {(HARD.includes(c) || (ASK_AD && LOCKED.includes(c))) && (
-                  <span className="tags">
-                    {HARD.includes(c) && <i className="tag hard">{t('hard')}</i>}
-                    {ASK_AD && LOCKED.includes(c) && <i className="tag ad">{t('locked')}</i>}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-          {ASK_AD && (
-            <button className="bagbtn" onClick={() => { SE.tap(); setNote(''); setBagOpen(true); }}>
-              <b>{t('bag.title')}</b>
-              <span className="have">
-                {BOOSTS.map((b) => (
-                  <span key={b} className={armed[b] ? 'on' : undefined}>
-                    <Pixel sprite={ICONS[b]} size={22} label={t(`bag.${b}`)} />×{bag[b]}
-                  </span>
-                ))}
-              </span>
-              {BOOSTS.some((b) => armed[b]) && <small>{t('bag.armed')}</small>}
-              <i aria-hidden="true">›</i>
+        <div className="groups" role="tablist">
+          {GROUPS.map((g) => (
+            <button key={g.id} role="tab" aria-selected={g.id === group} onClick={() => { SE.page(); openPage(PAGES.indexOf(g.chars[0])); }}>
+              {t(`groups.${g.id}`)}
             </button>
-          )}
-          {note && !bagOpen && <p className="note" role="status">{note}</p>}
-          {counted && char && bag.plays <= 0 ? (
-            <button className="go startbtn charge" disabled={adBusy} onClick={() => { SE.tap(); void charge(); }}>
-              {t('bag.charge', { n: PLAYS_PER_AD })}
-              <small>{t('bag.empty')}</small>
-            </button>
-          ) : (
-            <button className="go startbtn" disabled={!char} onClick={start}>
-              {char ? t('start', { name: name(char), n: char === FINAL ? OWN_ANSWERS[FINAL]!.length : ANSWERS.length }) : t('pick')}
-              {char && counted && <small>{t('bag.left', { n: bag.plays })}</small>}
-              {char && ASK_AD && locked && <small>{t('bag.lockedFree')}</small>}
-            </button>
-          )}
-          <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
-            <Gift scale={0.5} />
-            <span>
-              {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
-              <i style={{ width: `${(owned(col) / TREASURES.length) * 100}%` }} />
-            </span>
-            <b aria-hidden="true">›</b>
-          </button>
+          ))}
         </div>
+        <Notebook page={page} total={PAGES.length} onTurn={openPage} onTap={tapPage}>
+          {(() => {
+            const c = PAGES[page];
+            const sealed = c === FINAL && !finalMet();
+            // 最後の相談者は、影が砕けて正体が出るまで似顔絵を見せない
+            const face = c === FINAL && !revealed ? undefined : SKETCHES[c];
+            return (
+              <div className="pg" style={{ '--tilt': `${(page % 3) - 1}deg` } as CSSProperties}>
+                <p className="chap">{t(`groups.${groupOf(c)}`)}</p>
+                <div className="sitter">
+                  <figure className={face ? 'portrait' : 'portrait px'}>
+                    {face ? <img src={face} alt="" draggable={false} />
+                      : c === FINAL ? <Seal id={c} size={104} sealed={sealed} breaking={!sealed && !revealed} />
+                        : <Avatar id={c} size={104} />}
+                  </figure>
+                  {HARD.includes(c) && !sealed && <i className="hanko hard">{t('hard')}</i>}
+                  <div className="about">
+                    <b className={c === FINAL && !revealed && !sealed ? 'unveil' : undefined}><Scrawl text={sealed ? t('final.sealed') : name(c)} /></b>
+                    <small>{sealed ? t('final.hint') : t(`chars.${c}.profile`)}</small>
+                  </div>
+                </div>
+                <div className="foot">
+                  <div className="tally">
+                    {treasuresOf(c).length > 0 && <span>{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</span>}
+                    <button onClick={() => { SE.tap(); setZukan({}); }}>{t('zukanBtn', { n: owned(col), total: TREASURES.length })}</button>
+                  </div>
+                  {!sealed && (
+                    <div className="act">
+                      {ASK_AD && LOCKED.includes(c) && <small>{t('locked')}</small>}
+                      {counted && bag.plays > 0 && <small>{t('bag.left', { n: bag.plays })}</small>}
+                      {counted && bag.plays <= 0 ? (
+                        <button className="hanko go-stamp charge" disabled={adBusy} onClick={() => { SE.tap(); void charge(); }}>
+                          {t('bag.charge', { n: PLAYS_PER_AD })}
+                        </button>
+                      ) : (
+                        <button className={primed ? 'hanko go-stamp primed' : 'hanko go-stamp'} onClick={start}>
+                          <span>{t('book.start')}</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+        </Notebook>
+        {ASK_AD && (
+          <button className="bagbtn" onClick={() => { SE.tap(); setNote(''); setBagOpen(true); }}>
+            <b>{t('bag.title')}</b>
+            <span className="have">
+              {BOOSTS.map((b) => (
+                <span key={b} className={armed[b] ? 'on' : undefined}>
+                  <Pixel sprite={ICONS[b]} size={22} label={t(`bag.${b}`)} />×{bag[b]}
+                </span>
+              ))}
+            </span>
+            {BOOSTS.some((b) => armed[b]) && <small>{t('bag.armed')}</small>}
+            <i aria-hidden="true">›</i>
+          </button>
+        )}
+        {note && !bagOpen && <p className="note" role="status">{note}</p>}
         {adAsk}
         {bagOpen && (
           <div id="modal" role="dialog" aria-modal="true" aria-label={t('bag.title')} onClick={() => { if (!adBusy) setBagOpen(false); }}>
@@ -582,7 +603,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       <div className="card">
         {coaching && <p className={`coach${answered ? ' after' : ''}`}>{t(answered ? 'coachAfter' : 'coach')}</p>}
         <div className={`talker${r.spot === LIE ? ' flustered' : ''}`} key={`talker-${i}`}>
-          <div className="who">
+          <div className="sitter">
             {char === FINAL
               ? <span className={`sketch${r.spot === LIE ? ' shaken' : ''}`} style={{ '--sheet': `url(${haijimaSketch})` } as CSSProperties} role="img" aria-label={name(char)} />
               : <Chibi id={char} label={name(char)} mood={answered ? (ok ? 'hit' : 'miss') : 'idle'} />}

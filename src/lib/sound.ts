@@ -57,6 +57,33 @@ function tone(f: number, t0: number, d: number, type: OscillatorType = 'sine', v
   o.stop(t + d + 0.05);
 }
 
+/** 紙がこすれる音。帯域を絞ったノイズを、こすり始めと終わりで2回ふくらませる */
+function rustle(d = 0.26) {
+  if (!on) return;
+  const c = ac();
+  const out = seOut();
+  if (!c || !out) return;
+  const buf = c.createBuffer(1, Math.ceil(c.sampleRate * d), c.sampleRate);
+  const ch = buf.getChannelData(0);
+  for (let k = 0; k < ch.length; k++) ch[k] = Math.random() * 2 - 1;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const bp = c.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.Q.value = 0.8;
+  const g = c.createGain();
+  const t = c.currentTime;
+  bp.frequency.setValueAtTime(1800, t);
+  bp.frequency.linearRampToValueAtTime(3600, t + d);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.12, t + d * 0.25);
+  g.gain.linearRampToValueAtTime(0.04, t + d * 0.55);
+  g.gain.linearRampToValueAtTime(0.09, t + d * 0.75);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  src.connect(bp).connect(g).connect(out);
+  src.start(t);
+}
+
 export const SE = {
   tap: () => tone(700, 0, 0.07, 'triangle', 0.14),
   start: () => {
@@ -93,6 +120,7 @@ export const SE = {
     for (let k = 0; k < 14; k++) tone(2000 + Math.random() * 2600, 0.02 + k * 0.022, 0.07, 'square', 0.035, 700);
   },
   rip: () => { for (let k = 0; k < 9; k++) tone(900 + Math.random() * 1400, k * 0.025, 0.04, 'square', 0.04); },
+  page: () => rustle(),
   flip: () => tone(500, 0, 0.18, 'sine', 0.16, 1400),
   unlock: () => [1047, 1319, 1568, 2093].forEach((f, k) => tone(f, k * 0.07, 0.3, 'sine', 0.13)),
   fan: (p: number) => {
