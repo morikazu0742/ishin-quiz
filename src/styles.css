@@ -519,7 +519,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .fig.wait,.shop .fig.door{width:37.5%}
 .shop .fig.wait .sprite,.shop .fig.door .sprite{aspect-ratio:96/124}
 .shop .fig.wait{left:34.4%}
-.shop .fig.door{left:54.7%;top:54.4%;animation:fadeIn .25s both}
+.shop .fig.door{left:55.1%;top:54.4%;animation:fadeIn .25s both}
+/* 店の扉は左が蝶番なので、扉を開けるコマは左右反転して右側から引く */
+.shop .fig.door .sprite{transform:scaleX(-1)}
 .shop .doorway{position:absolute;left:64.8%;top:56.1%;width:16.8%;height:33.3%;background:linear-gradient(#ffe7a8,#f3b45a 70%,#d98a3a);box-shadow:0 0 24px 10px rgb(255 190 90 / .55);animation:fadeIn .25s both}
 .shop .say.come{left:6%;top:44%;animation-delay:.05s}
 .shop::after{content:"";position:absolute;inset:0;background:#120c08;opacity:0;pointer-events:none;transition:opacity .4s}
@@ -671,3 +673,29 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shopicon{display:grid;justify-items:center;gap:2px;min-height:0;padding:2px 4px;background:transparent;color:var(--g-ink);box-shadow:none}
 .shopicon svg{filter:drop-shadow(0 0 6px rgb(255 190 90 / .35))}
 .shopicon small{font-size:11px;font-weight:800;opacity:.85}
+.shop .doorspot{position:absolute;left:64.8%;top:56.1%;width:16.8%;height:33.3%;min-height:0;padding:0;background:transparent;border:2px solid rgb(255 214 140 / .0);border-radius:4px;box-shadow:none;animation:doorGlow 2.4s ease-in-out infinite}
+.shop .doorspot small{position:absolute;left:50%;top:-1.6em;translate:-50% 0;white-space:nowrap;padding:1px 6px;border-radius:6px;background:rgb(27 20 16 / .8);color:#f6ebd4;font-size:clamp(9px,2.8cqw,11px);font-weight:800}
+@keyframes doorGlow{50%{box-shadow:0 0 14px 4px rgb(255 200 110 / .55);border-color:rgb(255 214 140 / .7)}}
+
+/* 相談中: 名前の行のかわりに4頭身の相談者がしゃべる */
+.talker{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start;margin-top:10px}
+.talker .who{position:relative;display:grid;justify-items:center;padding-top:4px}
+.talker .who .chibi{height:auto;width:100%}
+.talker .who .sketch{width:100%;aspect-ratio:64/124;background:var(--sheet) 0 0/500% 100% no-repeat;image-rendering:pixelated;animation:sketching 1.6s step-end infinite}
+.talker .who .sketch.shaken{background-position-x:75%;animation:none}
+.talker.flustered .who .chibi,.talker.flustered .who .sketch{animation:fluster .07s linear .32s 8}
+.talker .sweat{position:absolute;right:6px;top:6px;width:11px;height:11px;background:#9ad6ff;border:2px solid #2b1f18;border-radius:0 50% 50% 50%;rotate:45deg;animation:sweat 1.4s ease-in .35s both}
+.talker .gulp{position:absolute;left:50%;bottom:-4px;translate:-50% 0;padding:1px 8px;border:2px solid #6e5434;border-radius:12px;background:var(--card);color:#6e3c20;font-size:12px;font-weight:800;white-space:nowrap;animation:pop .3s ease-out .4s both}
+.talker .said{min-width:0}
+.talker .hints{margin:0}
+.talker .hints .bubble.side::before{bottom:auto;top:14px}
+.talker .hints .bubble.side::after{bottom:auto;top:17px}
+.talker .bubble.reason{margin:0 0 8px;padding:8px 12px;font-size:15px;line-height:1.45;border-radius:16px}
+.talker .bubble.reason::before{bottom:auto;top:14px}
+.talker .bubble.reason::after{bottom:auto;top:17px}
+.talker .bubble.reason~.hints .bubble.side::before,.talker .bubble.reason~.hints .bubble.side::after{display:none}
+#solo .talker~.spothelp{margin-top:10px}
+
+/* 次へボタンはスクロールしなくても押せるよう画面下に固定 */
+#solo.docked{padding-bottom:96px}
+.go.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;z-index:5;width:min(calc(100% - 32px),448px);margin:0;box-shadow:0 6px 18px rgb(0 0 0 / .35)}

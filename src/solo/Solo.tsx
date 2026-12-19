@@ -563,7 +563,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   };
 
   return (
-    <section id="solo">
+    <section id="solo" className={answered ? 'docked' : undefined}>
       <div className="bar">
         <span>{t('qno', { n: i + 1, total: rounds.length })}</span>
         <div className="dots">{rounds.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>
@@ -580,41 +580,42 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         <p className="boosts">{BOOSTS.filter((b) => boost[b]).map((b) => <span key={b}>{t(`bag.${b}On`)}</span>)}</p>
       )}
       <div className="card">
-        <div className={`speaker${r.spot === LIE ? ' flustered' : ''}`} key={`speaker-${i}`}>
-          {char === FINAL
-            ? <span className={`sketch${r.spot === LIE ? ' shaken' : ''}`} style={{ '--sheet': `url(${haijimaSketch})` } as CSSProperties} role="img" aria-label={name(char)} />
-            : <Avatar id={char} label={name(char)} size={52} />}
-          {r.spot === LIE && <i className="sweat" aria-hidden="true" />}
-          <div>
-            <b>{name(char)}</b>
-            <small>{t(`chars.${char}.profile`)}</small>
-          </div>
-          {r.spot === LIE && <span className="gulp">{t('gulp')}</span>}
-        </div>
         {coaching && <p className={`coach${answered ? ' after' : ''}`}>{t(answered ? 'coachAfter' : 'coach')}</p>}
-        <div className="hints" key={`hints-${i}`}>
-          {r.hints.map((h, k) => {
-            const tappable = !answered && r.spot === null && k < shown;
-            const mine = r.spot === h;
-            const cls = ['bubble', k && 'more', !answered && k >= shown && 'wait', tappable && 'tap', mine && 'spotted', mine && h !== LIE && 'wrong', (answered || r.spot === LIE) && h === LIE && 'lie'];
-            return (
-              <p
-                key={h}
-                className={cls.filter(Boolean).join(' ')}
-                style={{ borderColor: CHAR_COLORS[char] }}
-                role={tappable ? 'button' : undefined}
-                tabIndex={tappable ? 0 : undefined}
-                onClick={tappable ? () => spotLie(k) : undefined}
-                onKeyDown={tappable ? (e) => { if (e.key === 'Enter' || e.key === ' ') spotLie(k); } : undefined}
-              >
-                {qd.hints[h]}
-                {mine && h === LIE && <span className="stamp slam">{t('lie')}</span>}
-                {mine && h !== LIE && <span className="stamp miss">{t('spotMiss')}</span>}
-                {!mine && answered && h === LIE && <span className="stamp">{t('lie')}</span>}
-                {mine && h === LIE && <span className="spotpts">{t('spotHit', { n: r.bonus })}</span>}
-              </p>
-            );
-          })}
+        <div className={`talker${r.spot === LIE ? ' flustered' : ''}`} key={`talker-${i}`}>
+          <div className="who">
+            {char === FINAL
+              ? <span className={`sketch${r.spot === LIE ? ' shaken' : ''}`} style={{ '--sheet': `url(${haijimaSketch})` } as CSSProperties} role="img" aria-label={name(char)} />
+              : <Chibi id={char} label={name(char)} mood={answered ? (ok ? 'hit' : 'miss') : 'idle'} />}
+            {r.spot === LIE && <i className="sweat" aria-hidden="true" />}
+            {r.spot === LIE && <span className="gulp">{t('gulp')}</span>}
+          </div>
+          <div className="said">
+            {answered && <p className="bubble side reason" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reason}</p>}
+            <div className="hints" key={`hints-${i}`}>
+              {r.hints.map((h, k) => {
+                const tappable = !answered && r.spot === null && k < shown;
+                const mine = r.spot === h;
+                const cls = ['bubble', k ? 'more' : 'side', !answered && k >= shown && 'wait', tappable && 'tap', mine && 'spotted', mine && h !== LIE && 'wrong', (answered || r.spot === LIE) && h === LIE && 'lie'];
+                return (
+                  <p
+                    key={h}
+                    className={cls.filter(Boolean).join(' ')}
+                    style={{ borderColor: CHAR_COLORS[char] }}
+                    role={tappable ? 'button' : undefined}
+                    tabIndex={tappable ? 0 : undefined}
+                    onClick={tappable ? () => spotLie(k) : undefined}
+                    onKeyDown={tappable ? (e) => { if (e.key === 'Enter' || e.key === ' ') spotLie(k); } : undefined}
+                  >
+                    {qd.hints[h]}
+                    {mine && h === LIE && <span className="stamp slam">{t('lie')}</span>}
+                    {mine && h !== LIE && <span className="stamp miss">{t('spotMiss')}</span>}
+                    {!mine && answered && h === LIE && <span className="stamp">{t('lie')}</span>}
+                    {mine && h === LIE && <span className="spotpts">{t('spotHit', { n: r.bonus })}</span>}
+                  </p>
+                );
+              })}
+            </div>
+          </div>
         </div>
         {!answered && <p className="spothelp" style={r.spot === null ? undefined : { visibility: 'hidden' }}>{t('spotHelp')}</p>}
         <p className="hint">{t('ask', { name: name(char) })}</p>
@@ -639,11 +640,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
               {r.combo >= 2 && <span className="combo">{t('combo', { n: r.combo })}</span>}
             </p>
             <p className="answer">{t('theirAnswer', { name: name(char) })}<b>{qd.o[answer]}</b></p>
-            <div className="reveal">
-              <Chibi id={char} label={name(char)} mood={ok ? 'hit' : 'miss'} />
-              <p className="bubble side" style={{ borderColor: CHAR_COLORS[char] }}>{qd.reason}</p>
-            </div>
-            <button className="go auto" onClick={next} ref={(el) => el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}>
+            <button className="go auto dock" onClick={next}>
               {!coaching && <span className="fill" style={{ animationDuration: `${AUTO_NEXT_S}s` }} onAnimationEnd={next} />}
               {t(i + 1 < rounds.length ? 'next' : 'seeResult')}
             </button>

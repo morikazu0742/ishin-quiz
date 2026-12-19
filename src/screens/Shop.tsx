@@ -34,9 +34,8 @@ const ENTER_DONE = 1900;
 const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
 
-/** 灰島の夜は店先の会話を優先し、それ以外は今日の相談者が来ていれば話を聞ける */
-export function Shop({ entering, onEntered, onDaily, onFinal }: {
-  entering: boolean;
+/** 灰島の夜は店先の会話を優先し、それ以外は今日の相談者が来ていれば話を聞ける。扉（相談者がいない夜は店先のどこでも）で店に入る */
+export function Shop({ onEntered, onDaily, onFinal }: {
   onEntered: () => void;
   onDaily: () => void;
   onFinal: () => void;
@@ -51,15 +50,21 @@ export function Shop({ entering, onEntered, onDaily, onFinal }: {
   );
   const [line, setLine] = useState(0);
   const [idle, setIdle] = useState(HOLD);
+  const [entering, setEntering] = useState(false);
   const [enter, setEnter] = useState(0);
   const lines = final ? (ts('final.arrive', { returnObjects: true }) as [string, string][]) : [];
   const done = step === steps.length - 1;
   const waiting = done && !guest && !entering;
 
+  const goIn = () => {
+    SE.tap();
+    setEntering(true);
+  };
+
   const tap = () => {
     if (entering) return;
     if (!done) { setStep(steps.length - 1); return; }
-    if (!guest) return;
+    if (!guest) { goIn(); return; }
     SE.tap();
     if (!final) { onDaily(); return; }
     if (line + 1 < lines.length) { setLine(line + 1); return; }
@@ -126,7 +131,13 @@ export function Shop({ entering, onEntered, onDaily, onFinal }: {
           )}
           {guest && step >= 3 && <div className="fig g"><Chibi id={guest} mood={final ? 'idle' : 'wave'} /></div>}
           {(step === 1 || step === 2) && <p className="say sky">{t('mode.sky')}</p>}
+          {done && !final && (
+            <button type="button" className="doorspot" onClick={(e) => { e.stopPropagation(); goIn(); }}>
+              <small>{t('mode.enterShop')}</small>
+            </button>
+          )}
           {waiting && <p className="say yomi">{t('mode.next')}</p>}
+          {waiting && <p className="say enter">☝ {t('mode.tapEnter')}</p>}
           {done && guest && !final && (
             <>
               <p className="say yomi">{t('mode.yomi')}</p>

@@ -19,7 +19,6 @@ interface Props {
 export function Mode(p: Props) {
   const { t } = useTranslation();
   const [group, setGroup] = useState(false);
-  const [entering, setEntering] = useState(false);
   const { onSolo } = p;
   const entered = useCallback(() => onSolo(), [onSolo]);
   return (
@@ -34,14 +33,10 @@ export function Mode(p: Props) {
           <small>{t('title.settings')}</small>
         </button>
       </div>
-      <Shop entering={entering} onEntered={entered} onDaily={p.onDaily} onFinal={p.onSolo} />
+      <Shop onEntered={entered} onDaily={p.onDaily} onFinal={p.onSolo} />
       <h1>{t('title.heading')}</h1>
       <p className="sub">{t('mode.sub')}</p>
       <div className="modes">
-        <button className="mode solo enter" disabled={entering} onClick={() => { SE.tap(); setEntering(true); }}>
-          <b>{t('mode.enterShop')}</b>
-          <small>{t('mode.enterDesc')}</small>
-        </button>
         {GROUP_PLAY && (
           <button className="mode group" aria-expanded={group} onClick={() => { SE.tap(); setGroup(!group); }}>
             <b>{t('mode.group')}</b>
