@@ -519,11 +519,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .fig.wait,.shop .fig.door{width:37.5%}
 .shop .fig.wait .sprite,.shop .fig.door .sprite{aspect-ratio:96/124}
 .shop .fig.wait{left:34.4%}
-.shop .fig.door{left:55.1%;top:54.4%;animation:fadeIn .25s both}
-/* 店の扉は左が蝶番なので、扉を開けるコマは左右反転して右側から引く */
-.shop .fig.door .sprite{transform:scaleX(-1)}
+.shop .fig.door{left:54.7%;top:54.4%;animation:fadeIn .25s both}
 .shop .doorway{position:absolute;left:64.8%;top:56.1%;width:16.8%;height:33.3%;background:linear-gradient(#ffe7a8,#f3b45a 70%,#d98a3a);box-shadow:0 0 24px 10px rgb(255 190 90 / .55);animation:fadeIn .25s both}
-.shop .say.come{left:6%;top:44%;animation-delay:.05s}
+.shop .say.come{right:24%;top:47%;animation-delay:.05s}
 .shop::after{content:"";position:absolute;inset:0;background:#120c08;opacity:0;pointer-events:none;transition:opacity .4s}
 .shop.fade::after{opacity:1}
 .shop.entering{cursor:default}
@@ -699,3 +697,27 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 /* 次へボタンはスクロールしなくても押せるよう画面下に固定 */
 #solo.docked{padding-bottom:96px}
 .go.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;z-index:5;width:min(calc(100% - 32px),448px);margin:0;box-shadow:0 6px 18px rgb(0 0 0 / .35)}
+
+/* トップは店先を画面いっぱいに。上は夜空、下は石畳の色で延ばす */
+#front{position:relative;display:flex;flex-direction:column;min-height:100dvh;margin:-20px calc(50% - 50vw) -40px;background:linear-gradient(#0c1015,#171c22 30%,#171c22 50%,#3d3a37 50%,#15120f)}
+#front .sky,#front .street{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:0 16px}
+#front .sky{justify-content:flex-end;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:10px;background:radial-gradient(ellipse 70% 80% at 50% 100%,rgb(255 186 92 / .08),transparent 70%),#171c22}
+#front .street{background:linear-gradient(#3d3a37,#15120f 70%)}
+#front .street .modes{width:min(100%,528px);margin:14px 0 24px}
+#front h1{font-size:clamp(24px,7.4vw,36px);text-align:center;margin:0 0 2px;text-wrap:balance;color:#f6ebd4;text-shadow:0 2px 0 #000,0 0 12px rgb(255 180 90 / .35)}
+#front .sub{margin:0;text-align:center;color:#cdbf9f;font-size:14px}
+#front .shop{max-width:560px;width:100%;margin:0 auto;border-radius:0;box-shadow:none;flex:none}
+
+/* 店先の小物（看板=遊び方、帳面=設定、手紙=お知らせ）。タップ判定は絵より広く取る */
+.shop .prop{position:absolute;min-height:0;padding:0;background:none;border:0;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.shop .prop::before{content:"";position:absolute;inset:-12px}
+.shop .prop img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 1px rgb(0 0 0 / .5))}
+.shop .prop:active img{transform:scale(.94)}
+.shop .prop.sign{left:24.5%;top:36.4%;width:17%}
+.shop .prop.ledger{left:12%;top:75.6%;width:10%}
+.shop .prop.letter{left:30%;top:75.4%;width:6.5%;rotate:-8deg}
+.shop .prop.hint img{animation:propGlow 2s ease-in-out infinite}
+@keyframes propGlow{50%{filter:drop-shadow(0 0 5px rgb(255 214 140 / .95)) drop-shadow(0 0 2px #fff3c4)}}
+.shop .say.sky{top:22%}
+.news ul{text-align:left;margin:4px 0 14px;padding-left:1.2em;display:grid;gap:6px}
+.news .contact{display:block;margin:0 0 12px;font-weight:800;color:var(--a)}

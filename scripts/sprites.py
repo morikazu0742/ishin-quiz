@@ -165,6 +165,20 @@ def sheet(rows):
     return out
 
 
+PROPS = ['sign', 'ledger', 'letter']
+
+
+def prop(name):
+    """店先に置く小物（看板・帳面・手紙）。余白を切って 1/4 に縮める。小さく表示するのでドットは補間で滑らかにする"""
+    img = Image.open(root / f'resources/props/{name}.png').convert('RGBA')
+    a = np.asarray(img).copy()
+    a[a[..., 3] < 128] = 0
+    a[..., 3] = np.where(a[..., 3] > 0, 255, 0)
+    img = Image.fromarray(a)
+    img = img.crop(img.getbbox())
+    return img.resize((img.width // 4, img.height // 4), Image.LANCZOS)
+
+
 DOOR_W = 96
 HEAD_X = 40
 
@@ -202,6 +216,8 @@ def build():
     sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
     sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
+    for name in PROPS:
+        prop(name).save(OUT / f'prop-{name}.png')
     room = Image.open(root / 'resources/bg/room.png')
     room.save(OUT / 'room.png')
     Image.open(root / 'resources/bg/room-empty.png').save(OUT / 'room-empty.png')

@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
+import ledger from '../assets/prop-ledger.png';
+import letter from '../assets/prop-letter.png';
+import signboard from '../assets/prop-sign.png';
 import shop from '../assets/shop.png';
 import { Chibi } from '../solo/Avatar';
 import { SE } from '../lib/sound';
@@ -31,12 +34,17 @@ const ENTER_SMILE = 450;
 const ENTER_FADE = 1500;
 const ENTER_DONE = 1900;
 
+const PROPS_SEEN = 'ishinPropsSeen';
+
 const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
 
 /** 灰島の夜は店先の会話を優先し、それ以外は今日の相談者が来ていれば話を聞ける。扉（相談者がいない夜は店先のどこでも）で店に入る */
-export function Shop({ onEntered, onDaily, onFinal }: {
+export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }: {
   onEntered: () => void;
+  onHelp: () => void;
+  onSettings: () => void;
+  onNews: () => void;
   onDaily: () => void;
   onFinal: () => void;
 }) {
@@ -51,6 +59,7 @@ export function Shop({ onEntered, onDaily, onFinal }: {
   const [line, setLine] = useState(0);
   const [idle, setIdle] = useState(HOLD);
   const [entering, setEntering] = useState(false);
+  const [propsSeen, setPropsSeen] = useState(() => !!localStorage.getItem(PROPS_SEEN));
   const [enter, setEnter] = useState(0);
   const lines = final ? (ts('final.arrive', { returnObjects: true }) as [string, string][]) : [];
   const done = step === steps.length - 1;
@@ -98,6 +107,18 @@ export function Shop({ onEntered, onDaily, onFinal }: {
     return () => ids.forEach(clearTimeout);
   }, [entering, onEntered]);
 
+  const props = [
+    { id: 'sign', src: signboard, label: t('title.help'), go: onHelp },
+    { id: 'ledger', src: ledger, label: t('title.settings'), go: onSettings },
+    { id: 'letter', src: letter, label: t('news.title'), go: onNews },
+  ];
+  const useProp = (go: () => void) => {
+    SE.tap();
+    localStorage.setItem(PROPS_SEEN, '1');
+    setPropsSeen(true);
+    go();
+  };
+
   const sign = t('mode.sign');
   // 縦書きの看板に収まる大きさ。かな・漢字は1文字、英数字は約半分で数える
   const ems = [...sign].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 1 : 0.62), 0);
@@ -114,6 +135,17 @@ export function Shop({ onEntered, onDaily, onFinal }: {
     >
       <img src={shop} alt="" />
       <b className="sign" style={{ '--fs': `min(4.2cqw, ${(9 / ems).toFixed(2)}cqw)` } as CSSProperties}>{sign}</b>
+      {!entering && props.map((p) => (
+        <button
+          key={p.id}
+          type="button"
+          className={`prop ${p.id}${propsSeen ? '' : ' hint'}`}
+          aria-label={p.label}
+          onClick={(e) => { e.stopPropagation(); useProp(p.go); }}
+        >
+          <img src={p.src} alt="" />
+        </button>
+      ))}
       {entering ? (
         <>
           <i className="doorway" />

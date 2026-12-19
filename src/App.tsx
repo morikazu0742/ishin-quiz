@@ -39,6 +39,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>(inviteCode ? 'online' : firstRun ? 'solo' : 'mode');
   const [soloDaily, setSoloDaily] = useState(false);
   const [tutorial, setTutorial] = useState(firstRun);
+  const [news, setNews] = useState(false);
   const [helpFrom, setHelpFrom] = useState<'mode' | 'set'>('mode');
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
@@ -195,6 +196,7 @@ export function App() {
   const onBack = () => {
     // 広告の読み込み中・購入処理中に閉じると結果を受け取れないので無視する
     if (modal) { if (!busy.current) { SE.tap(); setModal(null); } return; }
+    if (news && screen === 'mode') { SE.tap(); setNews(false); return; }
     // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
     if (screen === 'play' || screen === 'pass' || screen === 'online' || screen === 'solo') {
       if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); if (screen === 'online' || screen === 'solo') toMode(); else toTitle(); }
@@ -223,6 +225,8 @@ export function App() {
           onAlbum={() => { SE.tap(); setAlbumFresh(undefined); setScreen('album'); }}
           onHelp={() => openHelp('mode')}
           onSettings={openSettings}
+          news={news}
+          onNews={setNews}
         />
       )}
       {screen === 'online' && (

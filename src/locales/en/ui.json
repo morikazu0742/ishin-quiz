@@ -173,6 +173,16 @@
     "restored": "Your purchased packs have been restored.",
     "restoreNone": "No purchases to restore were found."
   },
+  "news": {
+    "title": "News",
+    "items": [
+      "The shop front got a makeover. Tap the door to step inside",
+      "The sign shows how to play, the ledger opens settings, and this letter holds the news",
+      "One visitor drops by each day. Hear them out, and the next one comes tomorrow"
+    ],
+    "contact": "Need help? Contact us",
+    "close": "Close"
+  },
   "mode": {
     "solo": "Play solo",
     "soloDesc": "Read your visitors' true feelings",

@@ -4,7 +4,7 @@ import { SE } from '../lib/sound';
 import type { SoundPrefs, Theme } from '../lib/storage';
 
 const THEMES: [Theme, string][] = [['auto', 'settings.themeAuto'], ['light', 'settings.themeLight'], ['dark', 'settings.themeDark']];
-const MAIL = 'morifantasy.lab@gmail.com';
+export const MAIL = 'morifantasy.lab@gmail.com';
 
 interface Props {
   sound: SoundPrefs;
