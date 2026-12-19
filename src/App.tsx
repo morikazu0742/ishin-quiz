@@ -28,7 +28,7 @@ const inviteCode = new URLSearchParams(location.search).get('room') ?? '';
 // 初めての人はトップの2択で迷わせず、ひとりで遊ぶの練習1回に直行させる
 const firstRun = !inviteCode && isFirstRun();
 
-type Screen = 'mode' | 'online' | 'solo' | 'album' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
+type Screen = 'mode' | 'online' | 'solo' | 'album' | 'title' | 'play' | 'pass' | 'res';
 type Modal =
   | { type: 'msg'; title: string; text: string }
   | { type: 'pack'; pack: Pack }
@@ -40,7 +40,7 @@ export function App() {
   const [soloDaily, setSoloDaily] = useState(false);
   const [tutorial, setTutorial] = useState(firstRun);
   const [news, setNews] = useState(false);
-  const [helpFrom, setHelpFrom] = useState<'mode' | 'set'>('mode');
+  const [sheet, setSheet] = useState<'set' | 'help' | null>(null);
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
   const [len, setLen] = useState(10);
@@ -87,7 +87,7 @@ export function App() {
   useEffect(() => {
     // ひとりで遊ぶは画面ごとに曲を変えるので Solo 側に任せる
     if (screen === 'solo') return;
-    playBgm(screen === 'mode' || screen === 'title' || screen === 'set' || screen === 'help' || screen === 'album' ? 'top' : null);
+    playBgm(screen === 'mode' || screen === 'title' || screen === 'album' ? 'top' : null);
   }, [screen]);
 
   useEffect(() => {
@@ -100,9 +100,9 @@ export function App() {
     }
   }, []);
 
-  const openSettings = () => { SE.tap(); setScreen('set'); };
-  const openHelp = (from: 'mode' | 'set') => { SE.tap(); setHelpFrom(from); setScreen('help'); };
-  const closeSub = () => { SE.tap(); setScreen(screen === 'help' ? helpFrom : 'mode'); };
+  const openSettings = () => { SE.tap(); setSheet('set'); };
+  const openHelp = () => { SE.tap(); setSheet('help'); };
+  const closeSheet = () => { SE.tap(); setSheet(null); };
   const toMode = () => { SE.tap(); setScreen('mode'); };
   const toTitle = () => { SE.tap(); setGame((g) => g && { ...g, ans: null, guess: null }); setScreen('title'); };
 
@@ -196,6 +196,7 @@ export function App() {
   const onBack = () => {
     // 広告の読み込み中・購入処理中に閉じると結果を受け取れないので無視する
     if (modal) { if (!busy.current) { SE.tap(); setModal(null); } return; }
+    if (sheet) { closeSheet(); return; }
     if (news && screen === 'mode') { SE.tap(); setNews(false); return; }
     // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
     if (screen === 'play' || screen === 'pass' || screen === 'online' || screen === 'solo') {
@@ -203,7 +204,6 @@ export function App() {
       else { backAt.current = Date.now(); showToast(t('play.backToast')); }
       return;
     }
-    if (screen === 'set' || screen === 'help') { closeSub(); return; }
     if (screen === 'album') { toMode(); return; }
     if (screen === 'res') { SE.tap(); setScreen('title'); return; }
     if (screen === 'title') { toMode(); return; }
@@ -223,7 +223,7 @@ export function App() {
           onSolo={() => { setSoloDaily(false); setScreen('solo'); }}
           onDaily={() => { setSoloDaily(true); setScreen('solo'); }}
           onAlbum={() => { SE.tap(); setAlbumFresh(undefined); setScreen('album'); }}
-          onHelp={() => openHelp('mode')}
+          onHelp={openHelp}
           onSettings={openSettings}
           news={news}
           onNews={setNews}
@@ -268,18 +268,18 @@ export function App() {
         />
       )}
       {screen === 'album' && <Album fresh={albumFresh} onBack={toMode} />}
-      {screen === 'set' && (
+      {sheet === 'set' && (
         <Settings
           sound={sound}
           onSound={setSound}
           theme={theme}
           onTheme={(t) => { SE.tap(); setThemeState(t); }}
           version={version}
-          onHelp={() => openHelp('set')}
-          onBack={closeSub}
+          onHelp={openHelp}
+          onClose={closeSheet}
         />
       )}
-      {screen === 'help' && <Help onBack={closeSub} />}
+      {sheet === 'help' && <Help onClose={closeSheet} />}
 
       <Toast text={toast} />
       {modal?.type === 'msg' && <MessageModal title={modal.title} text={modal.text} onClose={() => setModal(null)} />}

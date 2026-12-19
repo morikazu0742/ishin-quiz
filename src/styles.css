@@ -102,6 +102,11 @@ button.row{background:transparent;border-radius:0;width:100%;text-align:left;fon
 #modal h2{font-size:24px;margin-bottom:6px}
 #modal p{color:var(--mute);margin:0 0 16px}
 #modal .demo{font-size:12px;margin:12px 0 0}
+#modal .sheet{max-height:calc(100dvh - 32px);display:flex;flex-direction:column;text-align:left}
+#modal .sheet h2{text-align:center}
+.sheet .body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:6px -6px 14px;padding:0 6px}
+#modal .sheet .body .card{background:var(--well);border-radius:18px;box-shadow:none;text-align:left}
+.sheet .row .seg button{white-space:nowrap;padding:4px 8px}
 #adbox{border-radius:20px;background:#1f1a2e;color:#fff;padding:28px 12px;margin-bottom:14px;font-size:15px}
 #adbox b{display:block;font-size:40px}
 .sub2{background:transparent;width:100%;min-height:46px;margin-top:8px;color:var(--mute);font-size:15px}

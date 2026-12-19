@@ -1,16 +1,13 @@
+import { Sheet } from '../components/Sheet';
 import { useTranslation } from 'react-i18next';
-import { BackIcon } from '../components/icons';
 import { GROUP_PLAY } from '../lib/features';
 
-export function Help({ onBack }: { onBack: () => void }) {
+/** 店先の看板から開く遊び方 */
+export function Help({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const list = (key: string) => t(key, { returnObjects: true }) as string[];
   return (
-    <section id="help">
-      <div className="ph">
-        <button className="ib" id="helpBack" aria-label={t('settings.back')} onClick={onBack}><BackIcon /></button>
-        <h2>{t('help.title')}</h2>
-      </div>
+    <Sheet id="help" title={t('help.title')} onClose={onClose}>
       {GROUP_PLAY && (
         <>
           <div className="card">
@@ -39,6 +36,6 @@ export function Help({ onBack }: { onBack: () => void }) {
         <h3>{t('help.tipsTitle')}</h3>
         <ul>{list('help.tips').map((s) => <li key={s}>{s}</li>)}</ul>
       </div>}
-    </section>
+    </Sheet>
   );
 }
