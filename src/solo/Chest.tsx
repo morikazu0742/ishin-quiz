@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SE } from '../lib/sound';
+import counter from '../assets/counter.png';
+import countertop from '../assets/countertop.png';
 import room from '../assets/room.png';
 import { Chibi } from './Avatar';
 import { Gift, giftKind } from './Gift';
@@ -55,6 +57,8 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
         <div className="host"><Chibi id="yomi" mood="idle" /></div>
         {!opened && <div className="guest"><Chibi id={treasure.char} mood="wave" /></div>}
         <div className={`counter ${giftKind(treasure.char)}`}>
+          <img className="desk" src={phase === 'log' ? countertop : counter} alt="" />
+          <i className="shade" />
           {opened && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={80} box={16} label={t(`items.${treasure.id}`)} className="item" />}
           <Gift char={treasure.char} open={opened} scale={1.3} className="wrap" />
         </div>
