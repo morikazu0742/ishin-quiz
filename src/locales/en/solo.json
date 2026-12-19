@@ -1573,6 +1573,8 @@
     }
   ],
   "bag": {
+    "close": "Close",
+    "armed": "Used in your next game",
     "title": "Items",
     "gift": "Today's gift",
     "giftDesc": "An ad gets you a new thank-you gift (1/day)",

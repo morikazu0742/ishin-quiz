@@ -527,7 +527,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .fig.g{left:76%;animation:walkIn 1.1s steps(6) both}
 .shop .coffee{width:100%;aspect-ratio:64/124;background:var(--sheet) var(--x) 0/500% 100% no-repeat;image-rendering:pixelated}
 .shop .say{--ink:var(--c-ink);position:absolute;margin:0;padding:5px 9px;max-width:46cqw;background:var(--card);color:var(--ink);border:2px solid #3a6e52;border-radius:10px;font-size:clamp(10px,3.3cqw,13px);font-weight:800;line-height:1.35;text-wrap:balance;animation:pop .3s ease-out both}
-.shop .say.yomi{left:4%;top:47%}
+.shop .say.yomi{left:4%;top:47%;word-break:keep-all;overflow-wrap:anywhere}
 .shop .say.guest{right:3%;top:36%;animation-delay:.6s}
 .shop.final .say.guest{animation-delay:0s}
 .shop .say.enter{left:50%;bottom:3%;translate:-50% 0;max-width:none;white-space:nowrap;background:rgb(27 20 16 / .8);color:#f6ebd4;border-color:#c9a66a;font-size:clamp(10px,3cqw,12px);animation:pop .3s ease-out .4s both,blink 1.6s step-end 1s infinite}
@@ -648,3 +648,28 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .speaker .sweat{position:absolute;left:42px;top:-4px;width:11px;height:11px;background:#9ad6ff;border:2px solid #2b1f18;border-radius:0 50% 50% 50%;rotate:45deg;animation:sweat 1.4s ease-in .35s both}
 @keyframes sweat{0%{opacity:0;transform:translate(-4px,-4px)}20%{opacity:1;transform:none}100%{opacity:1;transform:translate(5px,5px)}}
 .speaker .gulp{margin-left:auto;align-self:flex-start;padding:2px 10px;border:2px solid #6e5434;border-radius:12px;background:var(--card);color:#6e3c20;font-size:13px;font-weight:800;white-space:nowrap;animation:pop .3s ease-out .4s both}
+
+/* アイテム欄はモーダルで開く */
+.bagbtn{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;width:100%;margin:16px 0 4px;padding:10px 14px;border-radius:16px;background:transparent;color:var(--ink);border:3px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:left}
+.bagbtn>b{font-size:15px}
+.bagbtn .have{display:flex;gap:10px;margin-left:auto;font-weight:800;font-size:14px}
+.bagbtn .have span{display:inline-flex;align-items:center;gap:2px;opacity:.75}
+.bagbtn .have span.on{opacity:1;color:var(--a)}
+.bagbtn>i{font-style:normal;font-size:24px;line-height:1}
+.bagbtn small{order:9;flex-basis:100%;font-size:12px;font-weight:800;color:var(--a)}
+#modal .bagmodal{text-align:left;max-height:90vh;overflow:auto}
+.bagmodal .bag{margin-top:0}
+.bagmodal .go{width:100%;margin:14px 0 0}
+#modal .bagmodal .bag small{margin:0}
+
+/* 今日の相談者（その日はじめて開いたときのお知らせ） */
+#modal .dailymodal{position:relative;text-align:left;padding-top:40px}
+.dailymodal .daily{margin:0}
+.dailymodal .x{position:absolute;top:6px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font-size:26px;line-height:1}
+#modal .dailymodal p{margin:0}
+#modal .dailymodal .desc{margin:0 0 10px}
+#modal .dailymodal .wait{margin:4px 0 0}
+
+#zukan .sealedpage{display:grid;justify-items:center;gap:8px;text-align:center;padding:28px 16px}
+#zukan .sealedpage b{letter-spacing:.2em;font-size:20px}
+#zukan .sealedpage p{margin:0;color:var(--mute)}

@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GearIcon, HelpIcon } from '../components/icons';
+import { GROUP_PLAY } from '../lib/features';
 import { SE } from '../lib/sound';
-import { DailyCard } from '../solo/Daily';
 import { Shop } from './Shop';
 
 interface Props {
   onLocal: () => void;
   onOnline: () => void;
   onSolo: () => void;
-  onDaily: () => void;
   onAlbum: () => void;
   onHelp: () => void;
   onSettings: () => void;
@@ -32,10 +31,10 @@ export function Mode(p: Props) {
           <b>{t('mode.solo')}</b>
           <small>{t('mode.soloDesc')}</small>
         </button>
-        <button className="mode group" aria-expanded={group} onClick={() => { SE.tap(); setGroup(!group); }}>
+        {GROUP_PLAY && <button className="mode group" aria-expanded={group} onClick={() => { SE.tap(); setGroup(!group); }}>
           <b>{t('mode.group')}</b>
           <small>{t('mode.groupDesc')}</small>
-        </button>
+        </button>}
         {group && (
           <div className="submodes">
             <button className="mode" onClick={p.onLocal}>
@@ -53,7 +52,6 @@ export function Mode(p: Props) {
           </div>
         )}
       </div>
-      <DailyCard fresh onPlay={p.onDaily} />
     </section>
   );
 }

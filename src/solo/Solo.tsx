@@ -7,7 +7,7 @@ import { playBgm } from '../lib/bgm';
 import { NATIVE } from '../lib/native';
 import { SE } from '../lib/sound';
 import { Avatar, Chibi } from './Avatar';
-import { Bag } from './Bag';
+import { Bag, ICONS } from './Bag';
 import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, loadBag, pickGift, saveBag, watchAd, type Boost } from './bag';
 import { Chest, type Prize } from './Chest';
 import { Records, loadBest, saveBest } from './Records';
@@ -19,16 +19,18 @@ import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
 import { Gift } from './Gift';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
-import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
+import { DailyCard } from './Daily';
+import { OWN_ANSWERS, dailyChar, dailyRounds, playedToday, saveDaily, type OwnQuestion } from './daily';
 import { ANSWERS, CHARS, CHAR_COLORS, FINAL, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type RegularId, type SoloQuestion } from './chars';
 import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
 import { Seal } from './Seal';
+import { Pixel } from './Pixel';
 
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
-const LIMIT_S = 10;
+const LIMIT_S = 15;
 /** ヒントが出る秒。待つほどはっきりしたヒントが出るが、得点は減る */
-const HINT_AT_S = [0, 3, 6];
+const HINT_AT_S = [0, 5, 10];
 const TIME_UP = -1;
 const AUTO_NEXT_S = 4;
 /** タテマエ（ウソのヒント）を答える前に見抜いたときのボーナス */
@@ -133,7 +135,9 @@ const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, s
 
 const sum = (xs: number[]) => xs.reduce((a, v) => a + v, 0);
 
-const partsFor = (left: number, combo: number, mult: number) => [100, left * 20, (combo - 1) * 50].map((v) => Math.round(v * mult));
+/** 早さボーナスの上限。制限時間を変えても相談料の釣り合いが変わらないよう割合で出す */
+const SPEED_MAX = 200;
+const partsFor = (left: number, combo: number, mult: number) => [100, (left / LIMIT_S) * SPEED_MAX, (combo - 1) * 50].map((v) => Math.round(v * mult));
 
 const NO_BOOST: Record<Boost, boolean> = { time: false, score: false };
 
@@ -185,6 +189,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [giftOpen, setGiftOpen] = useState(false);
   const [daily, setDaily] = useState(startDaily);
   const [records, setRecords] = useState(false);
+  const [bagOpen, setBagOpen] = useState(false);
+  const dailyFromTop = useRef(startDaily);
   const [story, setStory] = useState<'intro' | 'truth' | null>(null);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
@@ -295,6 +301,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     if (!treasure) return;
     const { isNew, shards } = addTreasure(col, treasure);
     setPrize({ treasure, isNew, shards, perfect: false });
+    setBagOpen(false);
     setGiftOpen(true);
   });
   const quit = () => {
@@ -304,11 +311,24 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setRounds(null);
     if (!daily) return;
     // トップから始めたデイリーを途中でやめたらトップへ戻す
-    if (!done) { onExit(); return; }
+    if (!done && dailyFromTop.current) { onExit(); return; }
     const c = loadChar();
     setDaily(false);
     setChar(c);
     if (c) setGroup(groupOf(c));
+  };
+
+  const startDailyHere = () => {
+    SE.tap();
+    dailyFromTop.current = false;
+    setBoost(NO_BOOST);
+    setPrize(null);
+    setDaily(true);
+    setChar(dailyChar());
+    setRounds(dailyGame());
+    setI(0);
+    setDone(false);
+    setReady(true);
   };
 
   if (zukan) {
@@ -326,11 +346,11 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         <div className="card">
           <p className="desc">{t('intro')}</p>
+          {!playedToday() && <DailyCard onPlay={startDailyHere} />}
           <div className="groups" role="tablist">
             {GROUPS.map((g) => (
               <button key={g.id} role="tab" aria-selected={g.id === group} onClick={() => { SE.tap(); setGroup(g.id); }}>
                 {t(`groups.${g.id}`)}
-                {g.id === 'local' && <i className="tag new">NEW</i>}
               </button>
             ))}
           </div>
@@ -363,17 +383,20 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             ))}
           </div>
           {ASK_AD && (
-            <Bag
-              bag={bag}
-              armed={armed}
-              busy={adBusy}
-              giftLeft={pickGift(col, char) !== null}
-              onArm={(b) => setArmed((a) => ({ ...a, [b]: !a[b] }))}
-              onRefill={(b) => void refill(b)}
-              onGift={() => void gift()}
-            />
+            <button className="bagbtn" onClick={() => { SE.tap(); setNote(''); setBagOpen(true); }}>
+              <b>{t('bag.title')}</b>
+              <span className="have">
+                {BOOSTS.map((b) => (
+                  <span key={b} className={armed[b] ? 'on' : undefined}>
+                    <Pixel sprite={ICONS[b]} size={22} label={t(`bag.${b}`)} />×{bag[b]}
+                  </span>
+                ))}
+              </span>
+              {BOOSTS.some((b) => armed[b]) && <small>{t('bag.armed')}</small>}
+              <i aria-hidden="true">›</i>
+            </button>
           )}
-          {note && <p className="note" role="status">{note}</p>}
+          {note && !bagOpen && <p className="note" role="status">{note}</p>}
           {counted && char && bag.plays <= 0 ? (
             <button className="go startbtn charge" disabled={adBusy} onClick={() => { SE.tap(); void charge(); }}>
               {t('bag.charge', { n: PLAYS_PER_AD })}
@@ -396,6 +419,23 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
           </button>
         </div>
         {adAsk}
+        {bagOpen && (
+          <div id="modal" role="dialog" aria-modal="true" aria-label={t('bag.title')} onClick={() => { if (!adBusy) setBagOpen(false); }}>
+            <div className="card bagmodal" onClick={(e) => e.stopPropagation()}>
+              <Bag
+                bag={bag}
+                armed={armed}
+                busy={adBusy}
+                giftLeft={pickGift(col, char) !== null}
+                onArm={(b) => setArmed((a) => ({ ...a, [b]: !a[b] }))}
+                onRefill={(b) => void refill(b)}
+                onGift={() => void gift()}
+              />
+              {note && <p className="note" role="status">{note}</p>}
+              <button className="go" disabled={adBusy} onClick={() => { SE.tap(); setNote(''); setBagOpen(false); }}>{t('bag.close')}</button>
+            </div>
+          </div>
+        )}
         {records && <Records best={best} onClose={() => setRecords(false)} />}
         {prize && giftOpen && (
           <Chest

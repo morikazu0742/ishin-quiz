@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { SE } from '../lib/sound';
 import { Avatar } from './Avatar';
 import { CHAR_COLORS } from './chars';
 import { currentStreak, dailyChar, dayNumber, loadDaily } from './daily';
@@ -50,6 +51,19 @@ export function DailyCard({ fresh, onPlay }: { fresh?: boolean; onPlay: () => vo
             <button className="go" style={{ background: CHAR_COLORS[char] }} onClick={onPlay}>{t('play')}</button>
           </>
         )}
+      </div>
+    </div>
+  );
+}
+
+/** その日はじめてアプリを開いたときだけトップに出す。閉じても、ひとりで遊ぶの画面からいつでも遊べる */
+export function DailyModal({ onPlay, onClose }: { onPlay: () => void; onClose: () => void }) {
+  const { t } = useTranslation('daily');
+  return (
+    <div id="modal" role="dialog" aria-modal="true" aria-label={t('title')} onClick={onClose}>
+      <div className="card dailymodal" onClick={(e) => e.stopPropagation()}>
+        <button className="x" aria-label={t('close')} onClick={() => { SE.tap(); onClose(); }}>×</button>
+        <DailyCard fresh onPlay={onPlay} />
       </div>
     </div>
   );

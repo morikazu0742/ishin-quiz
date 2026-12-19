@@ -143,7 +143,7 @@
       "Pick a visitor and hear them out",
       "Use the hints in their speech bubbles to guess what they secretly chose",
       "One hint is a polite lie. Tap it to stamp it before you answer for a bonus",
-      "10 seconds per question. Faster answers and streaks raise your fee"
+      "15 seconds per question. Faster answers and streaks raise your fee"
     ],
     "tipsTitle": "Tips",
     "tips": [
@@ -187,8 +187,8 @@
     "albumDesc": "See the cards you earned by syncing",
     "sub": "Welcome to the shop that hears what people really mean",
     "sign": "YOMI",
-    "shopAlt": "The front of Yomi's listening shop, with Yomi and today's visitor",
-    "yomi": "Welcome. What's on your mind today?",
+    "shopAlt": "The front of Yomi's listening shop, where Yomi is having a coffee",
+    "yomi": "…Nobody tonight. Guess I'll have another coffee.",
     "sky": "…Wonder who drops by tonight."
   },
   "online": {
