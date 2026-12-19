@@ -40,7 +40,7 @@ const sheet = (src: string, frame: number, frames: number) =>
 
 /** walk.png は6列。ユーザーが1キャラずつ描き直した歩きはコマ数がまちまちなので、使う列数をキャラごとに持つ */
 const WALK_COLS = 6;
-const WALK_FRAMES: Partial<Record<CharId, number>> = { oji: 5 };
+const WALK_FRAMES: Partial<Record<CharId, number>> = { oji: 5, eng: 5 };
 
 const walking = (src: string, frames: number, cycle: number, cols = frames, row = 0, rows = 1) =>
   ({ '--sheet': `url(${src})`, '--n': frames, '--cols': cols, '--cycle': `${cycle}s`, '--y': `${rows > 1 ? (row * 100) / (rows - 1) : 0}%`, '--rows': rows }) as CSSProperties;
