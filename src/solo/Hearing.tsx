@@ -70,7 +70,7 @@ function Chat({ lines, char, upto, lie, spot, onSpot, canSpot }: {
 }
 
 /** 1問分の相談。チャットでタテマエにハンコ → 相談者の悩み → 「あんたは…」→ トゥルースヒアリングで過去を当てる */
-export function Hearing({ q, lie, order, char, name, state, onSpot, onPick, footer }: {
+export function Hearing({ q, lie, order, char, name, state, say, onSpot, onPick, footer }: {
   q: HearingQuestion;
   lie: number;
   /** 表示順 → 元の選択肢番号 */
@@ -78,6 +78,8 @@ export function Hearing({ q, lie, order, char, name, state, onSpot, onPick, foot
   char: CharId;
   name: string;
   state: HearingState;
+  /** 答えたあとのヨミのひとこと */
+  say: string;
   onSpot: (k: number, ms: number) => void;
   onPick: (k: number, ms: number) => void;
   footer: React.ReactNode;
@@ -191,7 +193,10 @@ export function Hearing({ q, lie, order, char, name, state, onSpot, onPick, foot
       {!answered && <p className="spothelp">{t('hearing.pick')}</p>}
       {answered && (
         <div className="said" ref={said}>
-          <p className={`verdict ${hit ? 'ok' : 'ng'}`}>{t(hit ? 'hit' : 'miss')}</p>
+          <div className={`msg yomi say ${hit ? 'ok' : 'ng'}`}>
+            <Face who="yomi" char={char} />
+            <p className="line">{say}</p>
+          </div>
           <div className="msg guest">
             <Avatar id={char} size={36} label={name} />
             <p className="line">{q.reason}</p>

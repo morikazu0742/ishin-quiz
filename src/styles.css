@@ -832,3 +832,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .hearlog .chat{display:grid;gap:10px;margin:0 0 14px}
 .hear .said .go{width:100%;margin-top:10px}
 .hear .said .msg{justify-content:flex-start}
+.hear .said .msg.say{margin-bottom:8px;justify-content:flex-start}
+.hear .said .msg.say .line{font-size:16px;font-weight:800;animation:pop .3s ease-out both}
+.hear .said .msg.say.ok .line{border-color:#ffc861;box-shadow:0 0 14px rgb(255 190 100 / .35)}
+.hear .said .msg.guest{animation-delay:.5s}
+.verdict.yomisay{font-size:18px;line-height:1.45}
+.chest .tap .hint.back{animation:fadeIn .4s ease-out 1.2s both,blinkTxt 2.4s ease-in-out 1.6s infinite}

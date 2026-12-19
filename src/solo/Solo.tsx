@@ -117,7 +117,16 @@ interface Round {
   hear?: true;
   spotMs?: number;
   pickMs?: number;
+  /** 答えたあとのヨミのひとこと（翻訳キー） */
+  say?: string;
 }
+
+/** 正解・不正解それぞれ3つから、直前の問題と同じセリフにならないように選ぶ */
+const SAYS = 3;
+const pickSay = (hit: boolean, prev?: string) => {
+  const keys = Array.from({ length: SAYS }, (_, n) => `yomiSay.${hit ? 'hit' : 'miss'}.${n}`).filter((k) => k !== prev);
+  return keys[Math.floor(Math.random() * keys.length)];
+};
 
 /** ぼんやり→はっきりの順は保ち、ウソはどこにでも入る（最後が本当と決まっていると見抜けるため） */
 const hintOrder = () => {
@@ -216,6 +225,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [records, setRecords] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
   const [story, setStory] = useState<'intro' | 'truth' | null>(null);
+  /** 包みを開いたあと帳面へ戻る途中（まだ見ていない真相があれば先に見せる） */
+  const [leaving, setLeaving] = useState(false);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
 
@@ -235,7 +246,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       (hit ? SE.ok : SE.ng)();
       const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
       const parts = hit ? partsFor(left, combo, mult) : NO_PARTS;
-      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, parts, points: parts.reduce((a, v) => a + v, 0) } : x));
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, combo, parts, points: parts.reduce((a, v) => a + v, 0), say: pickSay(hit, rs[i - 1]?.say) } : x));
     });
   }, [char, i, limit, boost.score]);
 
@@ -264,7 +275,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       const hit = k === 0;
       const combo = hit ? (rs[i - 1]?.combo ?? 0) + 1 : 0;
       const parts = hearingParts(hit, r.spot === lieOf(r), r.spotMs ?? 0, ms, mult, boost.time ? TIME_MULT : 1);
-      return rs.map((x, n) => (n === i ? { ...x, pick: k, pickMs: ms, combo, parts, points: sum(parts) } : x));
+      return rs.map((x, n) => (n === i ? { ...x, pick: k, pickMs: ms, combo, parts, points: sum(parts), say: pickSay(hit, rs[i - 1]?.say) } : x));
     });
   };
 
@@ -502,6 +513,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         onDone={() => {
           if (story === 'truth') markSolved(char);
           setStory(null);
+          if (leaving) { setLeaving(false); quit(); }
           window.scrollTo(0, 0);
         }}
       />
@@ -527,6 +539,11 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       SE.tap();
       if (truthOpen) setStory('truth');
       else setYomiSays(true);
+    };
+    const leave = () => {
+      setPrize(null);
+      if (truthOpen && !solved(char)) { setLeaving(true); setStory('truth'); }
+      else quit();
     };
     return (
       <section id="res" className={billed ? undefined : 'billing'}>
@@ -570,27 +587,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         {prize && !chestOpen && <p className="deskhint">☝ {t('chestTap')}</p>}
         {truthOpen && <p className="deskhint">{t('story.tapTruth')}</p>}
-        <ul className="log">
-          {rounds.map((r, k) => {
-            const qd = item(r, char);
-            return (
-              <li key={k}>
-                <b>{qd.q}</b>
-                {t('log', { name: name(char), answer: qd.o[qd.answer] })}
-                <span className={isHit(r) ? 'ok' : 'ng'}>{isHit(r) ? '○' : '×'}</span>
-              </li>
-            );
-          })}
-        </ul>
-        <button className="go" onClick={quit}>{t(practice ? 'practiceGo' : 'again')}</button>
-        {prize && chestOpen && (
-          <Chest
-            prize={prize}
-            start="open"
-            onClose={() => setPrize(null)}
-            onZukan={() => { setZukan({ fresh: prize.isNew ? prize.treasure.id : undefined }); setPrize(null); }}
-          />
-        )}
+        {!prize && <button className="go" onClick={quit}>{t(practice ? 'practiceGo' : 'again')}</button>}
+        {prize && chestOpen && <Chest prize={prize} start="open" brief onClose={leave} />}
       </section>
     );
   }
@@ -652,6 +650,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
           state={{ spot: r.spot, pick: r.pick }}
           onSpot={hearSpot}
           onPick={hearPick}
+          say={r.say ? t(r.say) : ''}
           footer={<button className="go" onClick={next}>{t(i + 1 < rounds.length ? 'next' : 'seeResult')}</button>}
         />
       </section>
@@ -726,8 +725,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         {answered && (
           <div style={{ marginTop: 16 }}>
-            <p className={`verdict ${ok ? 'ok' : 'ng'}`}>
-              {t(ok ? 'hit' : r.pick === TIME_UP ? 'timeUp' : 'miss')}
+            <p className={`verdict yomisay ${ok ? 'ok' : 'ng'}`}>
+              {r.pick === TIME_UP ? t('timeUp') : r.say && t(r.say)}
               {ok && <span className="pts">{t('plus', { n: r.points })}</span>}
               {r.combo >= 2 && <span className="combo">{t('combo', { n: r.combo })}</span>}
             </p>
