@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import sketch from '../assets/haijima-sketch.png';
+import duel from '../assets/yomi-duel.png';
 import room from '../assets/room.png';
 import roomFront from '../assets/room-front.png';
 import { SE } from '../lib/sound';
 import { Chibi, type Mood } from './Avatar';
-import { CHAR_COLORS, type CharId } from './chars';
-import { EPISODES, type Episode } from './episodes';
+import { CHAR_COLORS, FINAL, type CharId } from './chars';
+import { DUEL_POSES, EPISODES, SKETCH_POSES, type Episode } from './episodes';
 
 /** 店内での会話シーン。タップで1行ずつ進む */
 export function Story({ char, part, onDone }: { char: CharId; part: 'intro' | 'truth'; onDone: () => void }) {
@@ -31,8 +33,18 @@ export function Story({ char, part, onDone }: { char: CharId; part: 'intro' | 't
     <section id="story" onClick={next}>
       <div className="stage">
         <img src={room} alt="" />
-        <div className={`actor y${who === 'yomi' ? ' talk' : ''}`}><Chibi id="yomi" /></div>
-        {!alone && <div className={`actor g${guestTalks ? ' talk' : ''}`}><Chibi id={char} mood={guestMood} /></div>}
+        <div className={`actor y${who === 'yomi' ? ' talk' : ''}`}>
+          {char === FINAL
+            ? <span className="duel" style={{ '--sheet': `url(${duel})`, '--x': `${(DUEL_POSES[part][k] ?? 0) * 25}%` } as CSSProperties} />
+            : <Chibi id="yomi" />}
+        </div>
+        {!alone && (
+          <div className={`actor g${guestTalks ? ' talk' : ''}`}>
+            {char === FINAL
+              ? <span className="duel" style={{ '--sheet': `url(${sketch})`, '--x': `${(SKETCH_POSES[part][k] ?? 0) * 25}%` } as CSSProperties} />
+              : <Chibi id={char} mood={guestMood} />}
+          </div>
+        )}
         <img className="front" src={roomFront} alt="" />
         {k === 0 && part === 'intro' && (
           <p className="file">

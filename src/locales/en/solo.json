@@ -183,6 +183,13 @@
       "hit": "Lovely, we're perfectly in step!",
       "miss": "Oh dear, you missed a step.",
       "ready": "Good day. Would you lend me your ear for a moment?"
+    },
+    "haijima": {
+      "name": "Haijima",
+      "profile": "Portrait artist",
+      "hit": "…Well, well. Your eyes are the real thing.",
+      "miss": "See? Fooled again.",
+      "ready": "Just a customer. …I came for advice."
     }
   },
   "items": {
@@ -461,7 +468,8 @@
     "ol": "On my first day, I was so nervous I wore my name tag upside down. I still keep the note from the senior who quietly fixed it, tucked in my planner.",
     "univ": "I stand out in the band, but I've never really talked with my dad. I've learned every song on his CDs so we can play together someday.",
     "tetsu": "I may talk rough, but I actually love writing letters. Every year I write my wife a love letter and hide it inside a pillar. That's fifty now.",
-    "shizue": "After my husband passed, I stayed shut in at home. When my grandkid took me to a dance class and I waltzed again, it felt like he said, \"You finally came.\""
+    "shizue": "After my husband passed, I stayed shut in at home. When my grandkid took me to a dance class and I waltzed again, it felt like he said, \"You finally came.\"",
+    "haijima": "After vanishing, he lived across the river in the same town, hearing rumors of Yomi all along."
   },
   "lie": "Polite lie!",
   "gulp": "Gulp…",
@@ -2838,6 +2846,103 @@
         ]
       ],
       "note": "The day I stopped looking. From the day I hung the sign, I chose to wait not for that man, but for whoever walks in."
+    },
+    "haijima": {
+      "title": "A Customer Out of the Rain",
+      "intro": [
+        [
+          "narr",
+          "Haijima sits down at the counter, his sketchbook still tucked under his left arm."
+        ],
+        [
+          "guest",
+          "Nice place. Smells of wood. …You carved this counter yourself, didn't you?"
+        ],
+        [
+          "yomi",
+          "What's your problem?"
+        ],
+        [
+          "guest",
+          "So cold. I'm just a customer. I'll pay the fee, too."
+        ],
+        [
+          "yomi",
+          "…Here, everyone is a customer. I'll get past your polite face too. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Haijima. You came to apologize."
+        ],
+        [
+          "guest",
+          "…What makes you think so?"
+        ],
+        [
+          "yomi",
+          "On the last page of your sketchbook is my face. As it is now. Those aren't yesterday's lines. You've been watching from afar for years."
+        ],
+        [
+          "guest",
+          "…The day you hung your sign, I was across the street."
+        ],
+        [
+          "yomi",
+          "And the envelope in your inner pocket. The corners are worn. That's the envelope of someone who tried to hand it over and turned back again and again. …I hand out the same kind, so I know."
+        ],
+        [
+          "guest",
+          "I envied the way you listen. I could only see people's true feelings through drawing. …So I wanted to break it."
+        ],
+        [
+          "confess",
+          "I'm sorry. …It took me years just to say that."
+        ],
+        [
+          "narr",
+          "Yomi quietly sets down the pen that had been running across the bill."
+        ],
+        [
+          "yomi",
+          "I accept your apology. Whether I forgive you, I don't know yet."
+        ],
+        [
+          "yomi",
+          "But I heard you out to the end. …That's my job."
+        ],
+        [
+          "narr",
+          "After Haijima leaves, an envelope and a single portrait remain on the counter."
+        ],
+        [
+          "yomi",
+          "\"The better you listen, the easier you're fooled,\" huh."
+        ],
+        [
+          "yomi",
+          "…No. The better you listen, the more truly it reaches you. Today, at last, I can rewrite it that way."
+        ]
+      ],
+      "note": "Haijima. The first person who conned me. And the last visitor to come to this shop. I haven't opened the envelope. Whether I do is for tomorrow's me to decide."
     }
+  },
+  "final": {
+    "arrive": [
+      [
+        "guest",
+        "…Sharp eyes as ever. Your old partner, that nosy writer… I hear you saw right through them all."
+      ],
+      [
+        "yomi",
+        "…Haijima. How dare you show your face here now."
+      ],
+      [
+        "guest",
+        "I'm just a customer. …I came for advice."
+      ]
+    ],
+    "enter": "Tap Haijima to let him in"
   }
 }

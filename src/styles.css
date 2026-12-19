@@ -520,6 +520,8 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .say{--ink:var(--c-ink);position:absolute;margin:0;padding:5px 9px;max-width:46cqw;background:var(--card);color:var(--ink);border:2px solid #3a6e52;border-radius:10px;font-size:clamp(10px,3.3cqw,13px);font-weight:800;line-height:1.35;text-wrap:balance;animation:pop .3s ease-out both}
 .shop .say.yomi{left:4%;top:47%}
 .shop .say.guest{right:3%;top:36%;animation-delay:.6s}
+.shop.final .say.guest{animation-delay:0s}
+.shop .say.enter{left:50%;bottom:3%;translate:-50% 0;max-width:none;white-space:nowrap;background:rgb(27 20 16 / .8);color:#f6ebd4;border-color:#c9a66a;font-size:clamp(10px,3cqw,12px);animation:pop .3s ease-out .4s both,blink 1.6s step-end 1s infinite}
 .shop .say.sky{left:6%;top:34%;background:rgb(27 20 16 / .75);color:#f6ebd4;border-color:#6e5434;font-style:italic}
 @keyframes walkIn{from{transform:translateX(70%);opacity:0}30%{opacity:1}}
 
@@ -528,6 +530,10 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #story .stage img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 #story .actor{position:absolute;width:25%;transition:filter .2s,translate .2s;filter:brightness(.72)}
 #story .actor.talk{filter:none;translate:0 -2%}
+#story .actor .duel{display:block;width:100%;aspect-ratio:64/124;background:var(--sheet) var(--x) 0/500% 100% no-repeat;image-rendering:pixelated}
+.speaker .sketch{width:52px;aspect-ratio:64/124;flex:none;background:var(--sheet) 0 0/500% 100% no-repeat;image-rendering:pixelated;animation:sketching 1.6s step-end infinite}
+.speaker .sketch.shaken{background-position-x:75%;animation:none}
+@keyframes sketching{50%{background-position-x:25%}}
 #story .actor .chibi{width:100%;height:auto;aspect-ratio:64/124;animation:none}
 #story .actor .chibi.idle{animation:chibiIdle 1.94s step-end infinite}
 #story .actor .chibi.wave{animation:chibiWave .72s step-end infinite}
@@ -628,7 +634,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .chest .ledger .pagelink{min-height:0;padding:4px 0;border:0;background:none;box-shadow:none;color:#6e3c20;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .chest .ledger .stamp.logged{bottom:auto;top:52px}
 .speaker{position:relative}
-.speaker.flustered .avatar{animation:fluster .07s linear .32s 8}
+.speaker.flustered .avatar,.speaker.flustered .sketch{animation:fluster .07s linear .32s 8}
 @keyframes fluster{25%{transform:translateX(-2px) rotate(-4deg)}75%{transform:translateX(2px) rotate(4deg)}}
 .speaker .sweat{position:absolute;left:42px;top:-4px;width:11px;height:11px;background:#9ad6ff;border:2px solid #2b1f18;border-radius:0 50% 50% 50%;rotate:45deg;animation:sweat 1.4s ease-in .35s both}
 @keyframes sweat{0%{opacity:0;transform:translate(-4px,-4px)}20%{opacity:1;transform:none}100%{opacity:1;transform:translate(5px,5px)}}
