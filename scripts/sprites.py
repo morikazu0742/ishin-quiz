@@ -1,8 +1,8 @@
 """キャラのスプライトシートを作る。元絵は Gemini で描いた 5ポーズ横並びのドット絵（2720×1530、1ドット=10.625px）。
   python3 scripts/sprites.py --import 元絵.png oji   # 元絵 → resources/chars/oji.png（1ドット=1px の 256×144）
   python3 scripts/sprites.py --bg 元絵.jpg shop 256x342  # 背景も同じく 1ドット=1px に（サイズは元絵のドット数）
-  python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,faces}.png
-元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く）。
+  python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,yomi-duel,haijima-sketch,faces}.png
+元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
 chars.png / yomi.png のコマ並び: 待機6/よろこび4/がっかり4/手をふる4/掲げる1（CSS の chibiIdle などと対応）。"""
 import sys
 from pathlib import Path
@@ -13,7 +13,7 @@ from PIL import Image
 root = Path(__file__).parent.parent
 SRC = root / 'resources/chars'
 OUT = root / 'src/assets'
-CHARS = ['oji', 'eng', 'ol', 'jk', 'kid', 'univ', 'baa', 'tetsu', 'shizue', 'tokyo', 'kyoto', 'osaka', 'hokkaido', 'okinawa', 'rei', 'luna']
+CHARS = ['oji', 'eng', 'ol', 'jk', 'kid', 'univ', 'baa', 'tetsu', 'shizue', 'tokyo', 'kyoto', 'osaka', 'hokkaido', 'okinawa', 'rei', 'luna', 'haijima']
 ART = (256, 144)
 W, H = 64, 124
 TOP = 6  # 元絵の何行目からをコマの上端にするか（足元は 128 行目付近）
@@ -174,6 +174,8 @@ def build():
     faces.save(OUT / 'faces.png')
     sheet([frames('yomi')]).save(OUT / 'yomi.png')
     sheet([figures(Image.open(SRC / 'yomi-coffee.png').convert('RGBA'))]).save(OUT / 'yomi-coffee.png')
+    sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
+    sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
     room = Image.open(root / 'resources/bg/room.png')
     room.save(OUT / 'room.png')

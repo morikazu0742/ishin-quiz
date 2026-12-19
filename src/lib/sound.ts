@@ -88,6 +88,10 @@ export const SE = {
     tone(620, 0.42, 0.09, 'triangle', 0.16, 380);
     tone(520, 0.54, 0.16, 'triangle', 0.16, 240);
   },
+  shatter: () => {
+    tone(110, 0, 0.3, 'sine', 0.3, 45);
+    for (let k = 0; k < 14; k++) tone(2000 + Math.random() * 2600, 0.02 + k * 0.022, 0.07, 'square', 0.035, 700);
+  },
   rip: () => { for (let k = 0; k < 9; k++) tone(900 + Math.random() * 1400, k * 0.025, 0.04, 'square', 0.04); },
   flip: () => tone(500, 0, 0.18, 'sine', 0.16, 1400),
   unlock: () => [1047, 1319, 1568, 2093].forEach((f, k) => tone(f, k * 0.07, 0.3, 'sine', 0.13)),
