@@ -194,18 +194,15 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
             </button>
           )}
           {waiting && <p className="say yomi">{t('mode.next')}</p>}
-          {waiting && <p className="say enter">☝ {t('mode.tapEnter')}</p>}
           {done && guest && !final && (
             <>
               <p className="say yomi">{t('mode.yomi')}</p>
               <p className="say guest" style={guestColor}>{ts(`chars.${guest}.ready`)}</p>
-              <p className="say enter">☝ {t('mode.listen')}</p>
             </>
           )}
           {done && final && (
             <p key={line} className={`say ${who === 'yomi' ? 'yomi' : 'guest'}`} style={who === 'yomi' ? undefined : guestColor}>{said}</p>
           )}
-          {done && final && line === lines.length - 1 && <p className="say enter">☝ {ts('final.enter')}</p>}
         </>
       )}
     </div>

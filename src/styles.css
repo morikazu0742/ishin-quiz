@@ -537,10 +537,9 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .say.yomi::after{right:-7px;top:calc(50% - 6px);rotate:-45deg}
 .shop .say.guest::after{right:9cqw;bottom:-7px;rotate:45deg}
 .shop .say.come::after{left:12px;right:auto;top:auto;bottom:-7px;rotate:45deg}
-.shop .say.enter::after,.shop .say.sky::after{content:none}
+.shop .say.sky::after{content:none}
 .shop .say.guest{right:5%;bottom:49%;max-width:40cqw;animation-delay:.6s}
 .shop.final .say.guest{animation-delay:0s}
-.shop .say.enter{left:50%;bottom:14.7%;translate:-50% 0;max-width:none;white-space:nowrap;background:rgb(27 20 16 / .8);color:#f6ebd4;border-color:#c9a66a;font-size:clamp(10px,3cqw,12px);animation:pop .3s ease-out .4s both,blink 1.6s step-end 1s infinite}
 .shop .say.sky{left:18%;top:34%;background:rgb(27 20 16 / .75);color:#f6ebd4;border-color:#6e5434;font-style:italic}
 
 #story{min-height:calc(100vh - 60px);display:flex;flex-direction:column;gap:14px;padding-top:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
