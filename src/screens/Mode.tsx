@@ -24,7 +24,7 @@ export function Mode(p: Props) {
         <button className="ib" aria-label={t('title.help')} onClick={p.onHelp}><HelpIcon /></button>
         <button className="ib" aria-label={t('title.settings')} onClick={p.onSettings}><GearIcon /></button>
       </div>
-      <Shop />
+      <Shop onFinal={p.onSolo} />
       <h1>{t('title.heading')}</h1>
       <p className="sub">{t('mode.sub')}</p>
       <div className="modes">
