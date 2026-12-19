@@ -504,32 +504,44 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .records .legend span{display:inline-flex;align-items:center;gap:2px}
 #zukan .sharebtn{margin:14px 0 0}
 
-.shop{position:relative;width:100%;max-width:384px;aspect-ratio:256/342;margin:0 auto 10px;container-type:inline-size;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #1b1410;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shop{position:relative;width:100%;aspect-ratio:256/455;container-type:inline-size;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .shop>img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.shop .sign{position:absolute;left:57.2%;width:5.6%;top:65%;height:7.6%;display:grid;place-items:center;writing-mode:vertical-rl;color:#ffc861;font-size:var(--fs);font-weight:800;line-height:1;white-space:nowrap;text-shadow:0 0 4px rgb(255 160 60 / .8)}
-.shop .fig{position:absolute;top:59%;width:25%;display:grid;transition:left 1.2s steps(8),opacity .4s}
+.shop .sign{position:absolute;left:57.2%;width:5.6%;top:61.2%;height:5.7%;display:grid;place-items:center;writing-mode:vertical-rl;color:#ffc861;font-size:var(--fs);font-weight:800;line-height:1;white-space:nowrap;text-shadow:0 0 4px rgb(255 160 60 / .8)}
+.shop .fig{position:absolute;top:56.7%;width:25%;display:grid}
 .shop .fig .chibi{width:100%;height:auto;aspect-ratio:64/124;animation:none}
 .shop .fig .chibi.idle{animation:chibiIdle 1.94s step-end infinite}
 .shop .fig .chibi.wave{animation:chibiWave .72s step-end 4,chibiIdle 1.94s step-end 2.9s infinite}
 .shop .fig.y{left:38.3%}
-.shop .fig.y.out{left:60.5%;opacity:0}
-.shop .fig.g{left:76%;animation:walkIn 1.1s steps(6) both}
+.shop .fig.g{left:71%}
+/* 歩きコマ（幅96）は待機コマ（幅64）と中心をそろえて重ねる。扉から出るヨミと、画面の外から来る相談者 */
+.shop .fig .walk{width:150%;margin-left:-25%;aspect-ratio:96/124;background:var(--sheet) 0 var(--y,0)/calc(var(--n) * 100%) calc(var(--rows,1) * 100%) no-repeat;image-rendering:pixelated;animation:walkCycle var(--cycle) steps(var(--n)) infinite}
+.shop .fig.y.walking{animation:yomiOut 1.25s linear both}
+.shop .fig.g.walking{animation:guestIn 1.7s linear both}
+@keyframes walkCycle{to{background-position-x:calc(100% * var(--n) / (var(--n) - 1))}}
+@keyframes yomiOut{from{left:60.5%;opacity:0}12%{opacity:1}}
+@keyframes guestIn{from{left:100%}}
 .shop .sprite{width:100%;aspect-ratio:64/124;background:var(--sheet) var(--x) 0/calc(var(--n) * 100%) 100% no-repeat;image-rendering:pixelated}
 /* yomi-door.png は幅96のコマ。入店時は待機と同じ位置で「どうぞ」の手に切り替える */
 .shop .fig.wait,.shop .fig.door{width:37.5%}
 .shop .fig.wait .sprite,.shop .fig.door .sprite{aspect-ratio:96/124}
 .shop .fig.wait,.shop .fig.door{left:34.4%}
-.shop .say.come{left:42.5%;top:51.5%;animation-delay:.05s}
+.shop .say.come{left:42.5%;top:51.1%;animation-delay:.05s}
 .shop::after{content:"";position:absolute;inset:0;background:#120c08;opacity:0;pointer-events:none;transition:opacity .4s}
 .shop.fade::after{opacity:1}
 .shop.entering{cursor:default}
 .shop .say{--ink:var(--c-ink);position:absolute;margin:0;padding:5px 9px;max-width:46cqw;background:var(--card);color:var(--ink);border:2px solid #3a6e52;border-radius:10px;font-size:clamp(10px,3.3cqw,13px);font-weight:800;line-height:1.35;text-wrap:balance;animation:pop .3s ease-out both}
-.shop .say.yomi{left:4%;top:47%;word-break:keep-all;overflow-wrap:anywhere}
-.shop .say.guest{right:3%;top:36%;animation-delay:.6s}
+/* 吹き出し: ヨミは深緑で横から、相談者は明るい色で下からしっぽを出す */
+.shop .say::after{content:"";position:absolute;width:10px;height:10px;background:inherit;border:inherit;border-width:0 2px 2px 0}
+.shop .say.yomi,.shop .say.come{--ink:#f3ead6;background:#1f3a2c;border-color:#c9a66a}
+.shop .say.yomi{right:54%;top:55%;max-width:30cqw;word-break:keep-all;overflow-wrap:anywhere}
+.shop .say.yomi::after{right:-7px;top:calc(50% - 6px);rotate:-45deg}
+.shop .say.guest::after{right:9cqw;bottom:-7px;rotate:45deg}
+.shop .say.come::after{left:12px;right:auto;top:auto;bottom:-7px;rotate:45deg}
+.shop .say.enter::after,.shop .say.sky::after{content:none}
+.shop .say.guest{right:5%;bottom:49%;max-width:40cqw;animation-delay:.6s}
 .shop.final .say.guest{animation-delay:0s}
-.shop .say.enter{left:50%;bottom:3%;translate:-50% 0;max-width:none;white-space:nowrap;background:rgb(27 20 16 / .8);color:#f6ebd4;border-color:#c9a66a;font-size:clamp(10px,3cqw,12px);animation:pop .3s ease-out .4s both,blink 1.6s step-end 1s infinite}
-.shop .say.sky{left:6%;top:34%;background:rgb(27 20 16 / .75);color:#f6ebd4;border-color:#6e5434;font-style:italic}
-@keyframes walkIn{from{transform:translateX(70%);opacity:0}30%{opacity:1}}
+.shop .say.enter{left:50%;bottom:14.7%;translate:-50% 0;max-width:none;white-space:nowrap;background:rgb(27 20 16 / .8);color:#f6ebd4;border-color:#c9a66a;font-size:clamp(10px,3cqw,12px);animation:pop .3s ease-out .4s both,blink 1.6s step-end 1s infinite}
+.shop .say.sky{left:18%;top:34%;background:rgb(27 20 16 / .75);color:#f6ebd4;border-color:#6e5434;font-style:italic}
 
 #story{min-height:calc(100vh - 60px);display:flex;flex-direction:column;gap:14px;padding-top:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 #story .stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #1b1410,0 0 40px rgb(255 186 92 / .25);container-type:inline-size}
@@ -669,7 +681,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shopicon{display:grid;justify-items:center;gap:2px;min-height:0;padding:2px 4px;background:transparent;color:var(--g-ink);box-shadow:none}
 .shopicon svg{filter:drop-shadow(0 0 6px rgb(255 190 90 / .35))}
 .shopicon small{font-size:11px;font-weight:800;opacity:.85}
-.shop .doorspot{position:absolute;left:64.8%;top:56.1%;width:16.8%;height:33.3%;min-height:0;padding:0;background:transparent;border:2px solid rgb(255 214 140 / .0);border-radius:4px;box-shadow:none;animation:doorGlow 2.4s ease-in-out infinite}
+.shop .doorspot{position:absolute;left:64.8%;top:54.5%;width:16.8%;height:25%;min-height:0;padding:0;background:transparent;border:2px solid rgb(255 214 140 / .0);border-radius:4px;box-shadow:none;animation:doorGlow 2.4s ease-in-out infinite}
 .shop .doorspot small{position:absolute;left:50%;top:-1.6em;translate:-50% 0;white-space:nowrap;padding:1px 6px;border-radius:6px;background:rgb(27 20 16 / .8);color:#f6ebd4;font-size:clamp(9px,2.8cqw,11px);font-weight:800}
 @keyframes doorGlow{50%{box-shadow:0 0 14px 4px rgb(255 200 110 / .55);border-color:rgb(255 214 140 / .7)}}
 
@@ -696,26 +708,28 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #solo.docked{padding-bottom:96px}
 .go.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;z-index:5;width:min(calc(100% - 32px),448px);margin:0;box-shadow:0 6px 18px rgb(0 0 0 / .35)}
 
-/* トップは店先を画面いっぱいに。上は夜空、下は石畳の色で延ばす */
-#front{position:relative;display:flex;flex-direction:column;min-height:100dvh;margin:-20px calc(50% - 50vw) -40px;background:linear-gradient(#0c1015,#171c22 30%,#171c22 50%,#3d3a37 50%,#15120f)}
-#front .sky,#front .street{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:0 16px}
-#front .sky{justify-content:flex-end;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:10px;background:radial-gradient(ellipse 70% 80% at 50% 100%,rgb(255 186 92 / .08),transparent 70%),#171c22}
-#front .street{background:linear-gradient(#3d3a37,#15120f 70%)}
+/* トップは店先の絵で画面の高さを埋める。細い画面は左右を切り、広い画面は同じ絵をぼかして左右に敷く */
+#front{position:relative;height:100dvh;margin:-20px calc(50% - 50vw) -40px;overflow:hidden;background:#0d0f12}
+#front::before{content:"";position:absolute;inset:-24px;background:url(./assets/shop.png) center/cover;filter:blur(14px) brightness(.45)}
+/* 細い画面では右より左を多く切る（右端は相談者が立つ） */
+#front .shop{--w:calc(100dvh * 256 / 455);position:absolute;top:0;left:min(calc((100% - var(--w)) / 2),calc(100% - var(--w) * .95));width:var(--w);height:100%}
+#front .shop>img{image-rendering:pixelated}
+#front .masthead{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-direction:column;align-items:center;padding:max(calc(14px + env(safe-area-inset-top)),15dvh) 16px 0;pointer-events:none}
+#front .street{position:absolute;inset:auto 0 0;z-index:2;display:flex;justify-content:center;padding:0 16px}
 #front .street .modes{width:min(100%,528px);margin:14px 0 24px}
-#front h1{font-size:clamp(24px,7.4vw,36px);text-align:center;margin:0 0 2px;text-wrap:balance;color:#f6ebd4;text-shadow:0 2px 0 #000,0 0 12px rgb(255 180 90 / .35)}
-#front .sub{margin:0;text-align:center;color:#cdbf9f;font-size:14px}
-#front .shop{max-width:560px;width:100%;margin:0 auto;border-radius:0;box-shadow:none;flex:none}
+#front h1{font-size:clamp(24px,7.4vw,36px);text-align:center;margin:0 0 2px;text-wrap:balance;color:#f6ebd4;text-shadow:0 2px 0 #000,0 0 12px rgb(255 180 90 / .35),0 0 24px rgb(0 0 0 / .8)}
+#front .sub{margin:0;text-align:center;color:#e3d6b8;font-size:14px;text-shadow:0 1px 0 #000,0 0 10px rgb(0 0 0 / .9)}
 
 /* 店先の小物（看板=遊び方、帳面=設定、手紙=お知らせ）。タップ判定は絵より広く取る */
 .shop .prop{position:absolute;min-height:0;padding:0;background:none;border:0;box-shadow:none;-webkit-tap-highlight-color:transparent}
 .shop .prop::before{content:"";position:absolute;inset:-12px}
 .shop .prop img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 1px rgb(0 0 0 / .5))}
 .shop .prop:active img{transform:scale(.94)}
-.shop .prop.sign{left:24.5%;top:36.4%;width:17%}
-.shop .prop.ledger{left:12%;top:75.6%;width:10%}
-.shop .prop.letter{left:30%;top:75.4%;width:6.5%;rotate:-8deg}
-.shop .prop.hint img{animation:propGlow 2s ease-in-out infinite}
+.shop .prop.sign{left:24.5%;top:39.7%;width:17%}
+.shop .prop.ledger{left:17%;top:69.2%;width:10%}
+.shop .prop.letter{left:30%;top:69.1%;width:6.5%;rotate:-8deg}
+.shop .prop img{animation:propGlow 2s ease-in-out infinite}
 @keyframes propGlow{50%{filter:drop-shadow(0 0 5px rgb(255 214 140 / .95)) drop-shadow(0 0 2px #fff3c4)}}
-.shop .say.sky{top:22%}
+.shop .say.sky{top:28.9%}
 .news ul{text-align:left;margin:4px 0 14px;padding-left:1.2em;display:grid;gap:6px}
 .news .contact{display:block;margin:0 0 12px;font-weight:800;color:var(--a)}

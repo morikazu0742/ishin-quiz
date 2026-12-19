@@ -24,7 +24,7 @@ export function Mode(p: Props) {
   const entered = useCallback(() => onSolo(), [onSolo]);
   return (
     <section id="front">
-      <div className="sky">
+      <div className="masthead">
         <h1>{t('title.heading')}</h1>
         <p className="sub">{t('mode.sub')}</p>
       </div>
