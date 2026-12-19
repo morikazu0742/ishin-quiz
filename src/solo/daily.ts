@@ -1,4 +1,4 @@
-import { ANSWERS, CHARS, LIE, LOCKED, type CharId } from './chars';
+import { ANSWERS, CHARS, FINAL, LIE, LOCKED, type CharId } from './chars';
 
 /** キャラ専用問題の答え（各言語の daily.json の own と同じ並び） */
 export const OWN_ANSWERS: Partial<Record<CharId, number[]>> = {
@@ -17,6 +17,7 @@ export const OWN_ANSWERS: Partial<Record<CharId, number[]>> = {
   hokkaido: [1, 1, 3, 0, 2, 0, 0, 3],
   okinawa: [3, 2, 2, 3, 0, 3, 1, 0],
   rei: [1, 0, 0, 2, 2, 3, 1, 2],
+  haijima: [2, 2, 2, 2, 1, 1, 0, 2, 0, 0],
 };
 
 export interface OwnQuestion {
@@ -32,7 +33,7 @@ const OWN_PER_DAY = 3;
 const COMMON_PER_DAY = 2;
 
 // 広告キャラは毎回広告のまま残すので、デイリーには出さない
-const DAILY_CHARS = CHARS.filter((c) => !LOCKED.includes(c) && OWN_ANSWERS[c]);
+const DAILY_CHARS = CHARS.filter((c) => c !== FINAL && !LOCKED.includes(c) && OWN_ANSWERS[c]);
 
 // サーバーを使わずに全員同じ問題を出すため、端末の日付だけから決まる乱数を使う
 function mulberry32(seed: number) {

@@ -1839,6 +1839,158 @@
         ],
         "reason": "The culprit and the trick are built on the chalkboard first"
       }
+    ],
+    "haijima": [
+      {
+        "q": "When Haijima draws a portrait, what does he look at first?",
+        "o": [
+          "The eyes",
+          "The mouth",
+          "The hands",
+          "The shoes"
+        ],
+        "hints": [
+          "A face can be made up any way you like.",
+          "The eyes say as much as the mouth. Eyes first.",
+          "How the fingertips tense tells you what someone really feels."
+        ],
+        "reason": "Hands can't lie. Faces can be put on, though."
+      },
+      {
+        "q": "What happened to the money he took that day?",
+        "o": [
+          "Spent it on fun",
+          "Lost to debts",
+          "Still in an envelope",
+          "Doesn't remember"
+        ],
+        "hints": [
+          "Let's just say I couldn't spend it.",
+          "Money just vanishes before you know it.",
+          "I tried to hand it back and turned around, again and again."
+        ],
+        "reason": "It's been in an envelope for years. I never managed to give it back."
+      },
+      {
+        "q": "What did he think of the young Yomi?",
+        "o": [
+          "Just an easy mark",
+          "An apprentice",
+          "He envied Yomi",
+          "Nothing at all"
+        ],
+        "hints": [
+          "You had something I didn't.",
+          "An easy kid to fool. That's all.",
+          "People opened up just because you listened. I never could."
+        ],
+        "reason": "I envied the way you listened. Desperately."
+      },
+      {
+        "q": "Where was he after he vanished?",
+        "o": [
+          "A faraway town",
+          "Overseas",
+          "Across the same town",
+          "A cabin in the mountains"
+        ],
+        "hints": [
+          "Maybe I was closer than you thought.",
+          "Far away. I never meant to come back to this town.",
+          "The day you hung your sign, I was watching from across the street."
+        ],
+        "reason": "Across the river, in the same town. I heard rumors of you all along."
+      },
+      {
+        "q": "Is he still conning people?",
+        "o": [
+          "Still at it",
+          "He quit",
+          "Can't quit",
+          "Won't say"
+        ],
+        "hints": [
+          "What's in my sketchbook has changed.",
+          "Conning is like breathing. You can't just stop.",
+          "I washed my hands of it the day I heard you opened this shop."
+        ],
+        "reason": "I quit. The day I heard you opened this shop."
+      },
+      {
+        "q": "Who was the line on the back of the portrait really for?",
+        "o": [
+          "Yomi",
+          "Himself",
+          "The next mark",
+          "No one"
+        ],
+        "hints": [
+          "It was less a warning than a confession.",
+          "A warning for you. Call it tuition.",
+          "I was a young man who listened well once, too."
+        ],
+        "reason": "I wrote it to my younger self, the one who got fooled."
+      },
+      {
+        "q": "What does Haijima always drink?",
+        "o": [
+          "Canned coffee",
+          "Hot tea",
+          "Liquor",
+          "Water"
+        ],
+        "hints": [
+          "Something that suits a night alley.",
+          "I loosen up my hand with a drink before I draw.",
+          "The one you're drinking now. Who do you think taught you that?"
+        ],
+        "reason": "Canned coffee. Your habit is my habit."
+      },
+      {
+        "q": "What did he do outside this shop?",
+        "o": [
+          "Walked right in",
+          "Drew the sign",
+          "Walked past many times",
+          "Waited for the rain to stop"
+        ],
+        "hints": [
+          "The door was heavier than I thought.",
+          "Just sheltering from the rain. I happened to be nearby.",
+          "I walked past three times. On the fourth, my hand finally reached the door."
+        ],
+        "reason": "I walked past again and again. I couldn't find the nerve to come in."
+      },
+      {
+        "q": "What's on the last page of his sketchbook?",
+        "o": [
+          "A portrait of Yomi",
+          "Nothing",
+          "A debt memo",
+          "A self-portrait"
+        ],
+        "hints": [
+          "The drawing I've redrawn the most.",
+          "Blank. I always leave the last page empty.",
+          "Not you when you were young. Your face as it is now."
+        ],
+        "reason": "I drew you as you are now. I've been watching from afar all this time."
+      },
+      {
+        "q": "What did he really come here to do?",
+        "o": [
+          "To apologize",
+          "To con Yomi again",
+          "To ask for advice",
+          "To draw"
+        ],
+        "hints": [
+          "There's only one thing I want to say.",
+          "Advice. I told you I came as a customer.",
+          "I came to put that day properly to rest."
+        ],
+        "reason": "To apologize. It took me years just to say it."
+      }
     ]
   }
 }

@@ -9,7 +9,8 @@ export interface Treasure {
   rarity: Rarity;
 }
 
-const IDS: Record<CharId, string[]> = {
+// 灰島のお礼の品はまだ無い
+const IDS: Partial<Record<CharId, string[]>> = {
   oji: ['golf', 'cardcase', 'coffee', 'medicine', 'fan', 'familyphoto', 'trophy', 'diary'],
   jk: ['heartpin', 'lip', 'badge', 'tapioca', 'wordcards', 'purikura', 'silvertape', 'loveletter'],
   baa: ['umeboshi', 'readingglasses', 'teacup', 'scarf', 'radio', 'handmirror', 'pocketwatch', 'umepot'],
@@ -29,7 +30,7 @@ const IDS: Record<CharId, string[]> = {
 };
 const RARITY_BY_SLOT: Rarity[] = [1, 1, 1, 1, 1, 2, 2, 3];
 
-export const TREASURES: Treasure[] = CHARS.flatMap((char) => IDS[char].map((id, k) => ({ id, char, rarity: RARITY_BY_SLOT[k] })));
+export const TREASURES: Treasure[] = CHARS.flatMap((char) => (IDS[char] ?? []).map((id, k) => ({ id, char, rarity: RARITY_BY_SLOT[k] })));
 export const treasuresOf = (char: CharId) => TREASURES.filter((t) => t.char === char);
 
 export const SHARDS_PER_DUP: Record<Rarity, number> = { 1: 1, 2: 3, 3: 6 };

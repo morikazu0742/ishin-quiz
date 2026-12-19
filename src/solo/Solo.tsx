@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackIcon } from '../components/icons';
+import haijimaSketch from '../assets/haijima-sketch.png';
 import { shuffle } from '../lib/game';
 import { playBgm } from '../lib/bgm';
 import { NATIVE } from '../lib/native';
@@ -19,7 +20,9 @@ import { Gift } from './Gift';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
 import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
-import { ANSWERS, CHARS, CHAR_COLORS, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type SoloQuestion } from './chars';
+import { ANSWERS, CHARS, CHAR_COLORS, FINAL, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type RegularId, type SoloQuestion } from './chars';
+import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
+import { Seal } from './Seal';
 
 const CHAR_KEY = 'ishinSoloChar';
 const READY_MS = 2600;
@@ -123,6 +126,9 @@ const newRounds = (tutorial = false): Round[] =>
     combo: 0,
   }));
 
+const finalRounds = (): Round[] =>
+  shuffle(OWN_ANSWERS[FINAL]!.map((_, q) => q)).map((q) => ({ q, own: true, order: shuffle([0, 1, 2, 3]), hints: hintOrder(), pick: null, spot: null, points: 0, parts: NO_PARTS, bonus: 0, combo: 0 }));
+
 const dailyGame = (): Round[] => dailyRounds().map((r) => ({ ...r, pick: null, spot: null, points: 0, parts: NO_PARTS, bonus: 0, combo: 0 }));
 
 const sum = (xs: number[]) => xs.reduce((a, v) => a + v, 0);
@@ -148,7 +154,8 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const item = (r: Round, c: CharId) => {
     if (!r.own) {
       const qd = questions[r.q];
-      return { q: qd.q, o: qd.o, hints: qd.hints[c], reason: qd.reasons[c], answer: ANSWERS[r.q][c] };
+      const rc = c as RegularId;
+      return { q: qd.q, o: qd.o, hints: qd.hints[rc], reason: qd.reasons[rc], answer: ANSWERS[r.q][rc] };
     }
     const qd = own[c]![r.q];
     return { ...qd, answer: OWN_ANSWERS[c]![r.q] };
@@ -225,6 +232,13 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     return () => ids.forEach(clearTimeout);
   }, [waiting, pick, limit]);
 
+  const [revealed, setRevealed] = useState(finalRevealed);
+  const unveiling = !revealed && finalMet() && group === 'mystery' && !rounds;
+  useEffect(() => {
+    if (!unveiling) return;
+    const ids = [setTimeout(() => SE.shatter(), 350), setTimeout(() => { revealFinal(); setRevealed(true); }, 1600)];
+    return () => ids.forEach(clearTimeout);
+  }, [unveiling]);
   const choose = (c: CharId) => { SE.tap(); setChar(c); localStorage.setItem(CHAR_KEY, c); };
   const locked = char !== null && LOCKED.includes(char);
   const counted = ASK_AD && !locked;
@@ -242,7 +256,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setNote('');
     setCoachOn(false);
     setPractice(false);
-    setAsking(false); setPrize(null); setDaily(false); setRounds(newRounds()); setI(0); setDone(false); setReady(true);
+    setAsking(false); setPrize(null); setDaily(false); setRounds(char === FINAL ? finalRounds() : newRounds()); setI(0); setDone(false); setReady(true);
     if (char && hasEpisode(char) && !solved(char)) setStory('intro');
   };
   const go = useCallback(() => setReady(false), []);
@@ -298,7 +312,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   };
 
   if (zukan) {
-    return <Zukan initial={prize?.treasure.char ?? char ?? 'oji'} fresh={zukan.fresh} onBack={() => { setZukan(null); setRounds(null); }} />;
+    return <Zukan initial={prize?.treasure.char ?? (char && treasuresOf(char).length ? char : 'oji')} fresh={zukan.fresh} onBack={() => { setZukan(null); setRounds(null); }} />;
   }
 
   if (!rounds || !char) {
@@ -321,7 +335,13 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             ))}
           </div>
           <div className="cast" role="radiogroup" aria-label={t('pick')}>
-            {GROUPS.find((g) => g.id === group)!.chars.map((c) => (
+            {GROUPS.find((g) => g.id === group)!.chars.map((c) => c === FINAL && !finalMet() ? (
+              <button key={c} role="radio" aria-checked={false} className="sealed" disabled>
+                <Seal id={c} size={56} sealed breaking={false} />
+                <b>{t('final.sealed')}</b>
+                <small>{t('final.hint')}</small>
+              </button>
+            ) : (
               <button
                 key={c}
                 role="radio"
@@ -329,10 +349,10 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
                 style={c === char ? { borderColor: CHAR_COLORS[c] } : undefined}
                 onClick={() => choose(c)}
               >
-                <Avatar id={c} size={56} />
-                <b>{name(c)}</b>
+                {c === FINAL ? <Seal id={c} size={56} sealed={false} breaking={!revealed} /> : <Avatar id={c} size={56} />}
+                <b className={c === FINAL && !revealed ? 'unveil' : undefined}>{name(c)}</b>
                 <small>{t(`chars.${c}.profile`)}</small>
-                <small className="got">{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</small>
+                {treasuresOf(c).length > 0 && <small className="got">{t('got', { n: owned(col, c), total: treasuresOf(c).length })}</small>}
                 {(HARD.includes(c) || (ASK_AD && LOCKED.includes(c))) && (
                   <span className="tags">
                     {HARD.includes(c) && <i className="tag hard">{t('hard')}</i>}
@@ -361,7 +381,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             </button>
           ) : (
             <button className="go startbtn" disabled={!char} onClick={start}>
-              {char ? t('start', { name: name(char), n: ANSWERS.length }) : t('pick')}
+              {char ? t('start', { name: name(char), n: char === FINAL ? OWN_ANSWERS[FINAL]!.length : ANSWERS.length }) : t('pick')}
               {char && counted && <small>{t('bag.left', { n: bag.plays })}</small>}
               {char && ASK_AD && locked && <small>{t('bag.lockedFree')}</small>}
             </button>
@@ -498,16 +518,18 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setYomiSays(false);
     window.scrollTo(0, 0);
     if (daily) saveDaily(score, hits, rounds.length);
-    const col = loadCollection();
-    // 練習の全問正解で★★★確定にすると、本編の全問正解のごほうびが薄れる
-    const treasure = rollTreasure(col, char, practice ? Math.min(hits, rounds.length - 1) : hits, rounds.length);
-    const { isNew, shards } = addTreasure(col, treasure);
-    setPrize({ treasure, isNew, shards, perfect: !practice && hits === rounds.length });
+    if (!daily && !practice && hits / rounds.length >= 0.9) markMaster(char);
     setChestOpen(false);
     if (!daily && !practice && score > (best[char]?.score ?? 0)) {
       const items = BOOSTS.filter((b) => boost[b]);
       setBest(saveBest({ ...best, [char]: items.length ? { score, items } : { score } }));
     }
+    if (!treasuresOf(char).length) return;
+    const col = loadCollection();
+    // 練習の全問正解で★★★確定にすると、本編の全問正解のごほうびが薄れる
+    const treasure = rollTreasure(col, char, practice ? Math.min(hits, rounds.length - 1) : hits, rounds.length);
+    const { isNew, shards } = addTreasure(col, treasure);
+    setPrize({ treasure, isNew, shards, perfect: !practice && hits === rounds.length });
   };
 
   const optClass = (k: number) => {
@@ -535,7 +557,9 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
       )}
       <div className="card">
         <div className={`speaker${r.spot === LIE ? ' flustered' : ''}`} key={`speaker-${i}`}>
-          <Avatar id={char} label={name(char)} size={52} />
+          {char === FINAL
+            ? <span className={`sketch${r.spot === LIE ? ' shaken' : ''}`} style={{ '--sheet': `url(${haijimaSketch})` } as CSSProperties} role="img" aria-label={name(char)} />
+            : <Avatar id={char} label={name(char)} size={52} />}
           {r.spot === LIE && <i className="sweat" aria-hidden="true" />}
           <div>
             <b>{name(char)}</b>
@@ -570,7 +594,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         {!answered && <p className="spothelp" style={r.spot === null ? undefined : { visibility: 'hidden' }}>{t('spotHelp')}</p>}
         <p className="hint">{t('ask', { name: name(char) })}</p>
-        <h2 className="q">{qd.q}{r.own && <i className="tag own">{td('ownTag')}</i>}</h2>
+        <h2 className="q">{qd.q}{r.own && char !== FINAL && <i className="tag own">{td('ownTag')}</i>}</h2>
         <div className="opts" key={`opts-${i}`}>
           {r.order.map((k) => (
             <button
