@@ -575,7 +575,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 @keyframes placeIn{from{transform:translate(48px,-20px);opacity:0}}
 .chest.open .counter .wrap{animation:unwrap .4s ease-out}
 @keyframes unwrap{from{transform:scale(.92);opacity:.4}}
-.chest .counter .item{position:absolute;left:50%;bottom:86px;translate:-50% 0;animation:itemUp .9s ease-out .25s both}
+.chest .counter .item{position:absolute;z-index:2;left:50%;bottom:104px;translate:-50% 0;animation:itemUp .9s ease-out .25s both}
 @keyframes itemUp{from{transform:translateY(18px);opacity:0}}
 .chest .tap{margin-top:18px;min-height:56px;font-weight:800}
 .chest .tap p{margin:0}

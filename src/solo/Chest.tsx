@@ -55,7 +55,7 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
         <div className="host"><Chibi id="yomi" mood="idle" /></div>
         {!opened && <div className="guest"><Chibi id={treasure.char} mood="wave" /></div>}
         <div className="counter">
-          {opened && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={72} box={16} label={t(`items.${treasure.id}`)} className="item" />}
+          {opened && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={80} box={16} label={t(`items.${treasure.id}`)} className="item" />}
           <Gift char={treasure.char} open={opened} scale={1.3} className="wrap" />
         </div>
       </div>
