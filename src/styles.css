@@ -738,14 +738,14 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .say.sky{top:28.9%}
 .news ul{text-align:left;margin:4px 0 14px;padding-left:1.2em;display:grid;gap:6px}
 .news .contact{display:block;margin:0 0 12px;font-weight:800;color:var(--a)}
-/* 店内（256×455 の絵の座標を % で置く）。手帳は y≈65.9% の中央 */
+/* 店内（256×455 の絵の座標を % で置く）。手帳は y≈54% の中央 */
 .inside{position:fixed;inset:0;z-index:5;overflow:hidden;background:#120c08;animation:fadeIn .3s ease-out both}
 .inside::before{content:"";position:absolute;inset:-24px;background:url(./assets/room-tall.png) center/cover;filter:blur(14px) brightness(.45)}
 .inside::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .4s ease-in .1s}
 .inside.zoom::after{opacity:1}
-.inside .stage{--w:min(100%,calc(100dvh * 256 / 455));position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:256/455;translate:-50% -50%;transform-origin:50% 65.9%;transition:transform .5s cubic-bezier(.5,0,.9,.4)}
+.inside .stage{--w:calc(100dvh * 256 / 455);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:256/455;translate:-50% -50%;transform-origin:50% 54%;transition:transform .5s cubic-bezier(.5,0,.9,.4)}
 .inside.zoom .stage{transform:scale(6)}
 .inside .stage>*{position:absolute;image-rendering:pixelated}
 .inside .room{inset:0;width:100%;height:100%}
-.inside .yomi{left:36%;top:50.2%;width:28%;aspect-ratio:56/115;background:var(--sheet) var(--x) 0/400% 100% no-repeat}
-.inside .bar{left:1.95%;top:69.9%;width:96.1%}
+.inside .yomi{left:39%;top:41.6%;width:22%;aspect-ratio:56/115;background:var(--sheet) var(--x) 0/400% 100% no-repeat}
+.inside .bar{left:-15%;top:57.1%;width:130%}
