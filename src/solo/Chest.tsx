@@ -5,7 +5,8 @@ import { SE } from '../lib/sound';
 import room from '../assets/room.png';
 import { Chibi } from './Avatar';
 import { Pixel } from './Pixel';
-import { ITEM_SPRITES, WRAP_CLOSED, WRAP_OPEN } from './sprites';
+import { Gift } from './Gift';
+import { ITEM_SPRITES } from './sprites';
 import type { Treasure } from './treasure';
 
 const OPENING_MS = 1100;
@@ -53,13 +54,13 @@ export function Chest({ prize, onClose, onZukan }: { prize: Prize; onClose: () =
         {phase === 'shut' ? (
           <>
             <div className="guest"><Chibi id={treasure.char} mood="wave" /></div>
-            <Pixel sprite={WRAP_CLOSED} size={112} className="box" />
+            <Gift char={treasure.char} scale={1.6} className="box" />
           </>
         ) : (
           <div className="hero-get">
             <div className="prize">
               {open && <Pixel sprite={ITEM_SPRITES[treasure.id]} size={96} box={16} label={t(`items.${treasure.id}`)} className="item" />}
-              <Pixel sprite={open ? WRAP_OPEN : WRAP_CLOSED} size={96} className="wrap" />
+              <Gift char={treasure.char} open={open} scale={1.3} className="wrap" />
               {open && Array.from({ length: SPARKS }, (_, k) => (
                 <i key={k} className="spark" style={{ '--a': `${(360 / SPARKS) * k}deg`, animationDelay: `${1 + (k % 5) * 0.18}s` } as CSSProperties}>✦</i>
               ))}

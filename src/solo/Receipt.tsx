@@ -12,7 +12,7 @@ export function Receipt({ rows, total, boosted, rank, onDone }: {
   rows: [string, number][];
   total: number;
   boosted: boolean;
-  rank: string | null;
+  rank: 9 | 5 | 0 | null;
   onDone: () => void;
 }) {
   const { t } = useTranslation('solo');
@@ -44,14 +44,14 @@ export function Receipt({ rows, total, boosted, rank, onDone }: {
             value={total}
             unit={t('unit')}
             onDone={() => {
-              if (rank) SE.don();
+              if (rank !== null) SE.don();
               setStamped(true);
               onDone();
             }}
           />
         )}
       </div>
-      {rank && stamped && <b className="stamp rank">{rank}</b>}
+      {rank !== null && stamped && <b className="stamp rank" data-rank={rank}>{t(`rank.${rank}`)}</b>}
     </div>
   );
 }

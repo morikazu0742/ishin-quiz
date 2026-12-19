@@ -4,7 +4,7 @@ import { SE } from '../lib/sound';
 import { BOOST_MAX, BOOSTS, giftReady, untilTomorrow, type Bag as BagState, type Boost } from './bag';
 import { HOURGLASS, STAR_UP } from './bagSprites';
 import { Pixel } from './Pixel';
-import { WRAP_CLOSED } from './sprites';
+import { Gift } from './Gift';
 
 export const ICONS = { time: HOURGLASS, score: STAR_UP } as const;
 const HOUR = 3600_000;
@@ -40,7 +40,7 @@ export function Bag({ bag, armed, busy, giftLeft, onArm, onRefill, onGift }: {
     <div className="bag">
       <p className="lab">{t('bag.title')}</p>
       <div className="slot">
-        <Pixel sprite={WRAP_CLOSED} size={34} />
+        <Gift scale={0.48} />
         <div>
           <b>{t('bag.gift')}</b>
           <small>{t('bag.giftDesc')}</small>

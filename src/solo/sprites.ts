@@ -12,45 +12,6 @@ export const PAL: Readonly<Record<string, string>> = {
   e: '#2e7d4a', V: '#7b55c7', v: '#c3a8f0',
 };
 
-/** お礼の品の包み（深緑の風呂敷）。結び目のある包みと、ほどいて広げたところ */
-export const WRAP_CLOSED: Sprite = {
-  pal: { G: '#3a6e52', g: '#24493a', W: '#e8dcc0' },
-  rows: [
-    '......KKKK......',
-    '.....KGWWGK.....',
-    '....KGGKKGGK....',
-    '.....KGGGGK.....',
-    '....KKGGGGKK....',
-    '..KKGGGGGGGGKK..',
-    '.KGGWGGGGGGWGGK.',
-    'KGGGGGGWWGGGGGGK',
-    'KGWGGGGGGGGGGWGK',
-    'KGGGGGWGGWGGGGGK',
-    'KGGGGGGGGGGGGGGK',
-    'KgGGWGGGGGGWGGgK',
-    '.KggggggggggggK.',
-    '..KKKKKKKKKKKK..',
-  ],
-};
-
-export const WRAP_OPEN: Sprite = {
-  pal: { G: '#3a6e52', g: '#24493a', W: '#e8dcc0' },
-  rows: [
-    'KK............KK',
-    'KGGK........KGGK',
-    '.KGGK......KGGK.',
-    '..KGGKKKKKKGGK..',
-    '..KGWGGGGGGWGK..',
-    '.KGGGGGGGGGGGGK.',
-    'KGGWGGGWWGGGWGGK',
-    'KGGGGGGGGGGGGGGK',
-    'KGWGGGGWGGGGGWGK',
-    'KgGGGGGGGGGGGGgK',
-    '.KggggggggggggK.',
-    '..KKKKKKKKKKKK..',
-  ],
-};
-
 /** お宝。キャラごとに ★5・★★2・★★★1 の順で並べる */
 export const ITEM_SPRITES: Record<string, Sprite> = {
   golf: {

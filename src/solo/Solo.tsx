@@ -9,12 +9,11 @@ import { Avatar, Chibi } from './Avatar';
 import { Bag } from './Bag';
 import { BOOSTS, BOOST_MAX, PLAYS_PER_AD, SCORE_MULT, TIME_MULT, claimGift, loadBag, pickGift, saveBag, watchAd, type Boost } from './bag';
 import { Chest, type Prize } from './Chest';
-import { Pixel } from './Pixel';
 import { Records, loadBest, saveBest } from './Records';
 import { Receipt } from './Receipt';
 import { Story } from './Story';
 import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
-import { WRAP_CLOSED } from './sprites';
+import { Gift } from './Gift';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
 import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
@@ -373,7 +372,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
             </button>
           )}
           <button className="zukanbtn" onClick={() => { SE.tap(); setZukan({}); }}>
-            <Pixel sprite={WRAP_CLOSED} size={36} />
+            <Gift scale={0.5} />
             <span>
               {t('zukanBtn', { n: owned(col), total: TREASURES.length })}
               <i style={{ width: `${(owned(col) / TREASURES.length) * 100}%` }} />
@@ -432,7 +431,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
           ]}
           total={score}
           boosted={boost.score}
-          rank={practice ? null : t(`rank.${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`)}
+          rank={practice ? null : rate >= 0.9 ? 9 : rate >= 0.5 ? 5 : 0}
           onDone={() => { setBilled(true); SE.fan((hits / total) * 100); }}
         />
         <p className="msg">{practice ? t('practiceDone') : t(`msg${rate >= 0.9 ? 9 : rate >= 0.7 ? 7 : rate >= 0.4 ? 4 : 0}`, { name: name(char) })}</p>
@@ -446,7 +445,7 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         ))}
         {prize && !chestOpen && (
           <button className="go chestbtn" onClick={() => { SE.tap(); setChestOpen(true); }}>
-            <Pixel sprite={WRAP_CLOSED} size={40} />
+            <Gift char={prize.treasure.char} scale={0.56} />
             {t('chestBtn')}
           </button>
         )}

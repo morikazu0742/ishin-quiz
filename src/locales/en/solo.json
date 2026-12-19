@@ -24,7 +24,7 @@
   "resultLabel": "Consultation fee",
   "score": "¥{{n}}",
   "bill": {
-    "title": "STATEMENT OF FEES",
+    "title": "YOUR BILL",
     "base": "Base fee ({{n}} correct)",
     "speed": "Speed bonus",
     "streak": "Streak bonus",
@@ -34,8 +34,7 @@
   },
   "rank": {
     "9": "MIND READER",
-    "7": "SHARP",
-    "4": "NOT BAD",
+    "5": "NOT BAD",
     "0": "KEEP AT IT"
   },
   "unit": " yen",
