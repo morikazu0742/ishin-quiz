@@ -11,7 +11,7 @@ import walk from '../assets/walk.png';
 import yomiWalk from '../assets/yomi-walk.png';
 import { Chibi } from '../solo/Avatar';
 import { SE } from '../lib/sound';
-import { CHAR_COLORS, CHARS, FINAL } from '../solo/chars';
+import { CHAR_COLORS, CHARS, FINAL, type CharId } from '../solo/chars';
 import { dailyChar, playedToday } from '../solo/daily';
 import { finalArrives, meetFinal } from '../solo/final';
 
@@ -38,8 +38,12 @@ const ENTER_DONE = 1900;
 const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
 
-const walking = (src: string, frames: number, cycle: number, row = 0, rows = 1) =>
-  ({ '--sheet': `url(${src})`, '--n': frames, '--cycle': `${cycle}s`, '--y': `${rows > 1 ? (row * 100) / (rows - 1) : 0}%`, '--rows': rows }) as CSSProperties;
+/** walk.png は6列。ユーザーが1キャラずつ描き直した歩きはコマ数がまちまちなので、使う列数をキャラごとに持つ */
+const WALK_COLS = 6;
+const WALK_FRAMES: Partial<Record<CharId, number>> = { oji: 5 };
+
+const walking = (src: string, frames: number, cycle: number, cols = frames, row = 0, rows = 1) =>
+  ({ '--sheet': `url(${src})`, '--n': frames, '--cols': cols, '--cycle': `${cycle}s`, '--y': `${rows > 1 ? (row * 100) / (rows - 1) : 0}%`, '--rows': rows }) as CSSProperties;
 
 /** 灰島の夜は店先の会話を優先し、それ以外は今日の相談者が来ていれば話を聞ける。扉（相談者がいない夜は店先のどこでも）で店に入る */
 export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }: {
@@ -169,7 +173,7 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
             >
               {arrived
                 ? <Chibi id={guest} mood={final ? 'idle' : 'wave'} />
-                : <span className="walk" style={walking(walk, 4, 0.56, CHARS.indexOf(guest), CHARS.length)} />}
+                : <span className="walk" style={walking(walk, WALK_FRAMES[guest] ?? 4, 0.14 * (WALK_FRAMES[guest] ?? 4), WALK_COLS, CHARS.indexOf(guest), CHARS.length)} />}
             </div>
           )}
           {(step === 1 || step === 2) && <p className="say sky">{t('mode.sky')}</p>}

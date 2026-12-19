@@ -514,10 +514,10 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 .shop .fig.y{left:38.3%}
 .shop .fig.g{left:71%}
 /* 歩きコマ（幅96）は待機コマ（幅64）と中心をそろえて重ねる。扉から出るヨミと、画面の外から来る相談者 */
-.shop .fig .walk{width:150%;margin-left:-25%;aspect-ratio:96/124;background:var(--sheet) 0 var(--y,0)/calc(var(--n) * 100%) calc(var(--rows,1) * 100%) no-repeat;image-rendering:pixelated;animation:walkCycle var(--cycle) steps(var(--n)) infinite}
+.shop .fig .walk{width:150%;margin-left:-25%;aspect-ratio:96/124;background:var(--sheet) 0 var(--y,0)/calc(var(--cols) * 100%) calc(var(--rows,1) * 100%) no-repeat;image-rendering:pixelated;animation:walkCycle var(--cycle) steps(var(--n)) infinite}
 .shop .fig.y.walking{animation:yomiOut 1.25s linear both}
 .shop .fig.g.walking{animation:guestIn 1.7s linear both}
-@keyframes walkCycle{to{background-position-x:calc(100% * var(--n) / (var(--n) - 1))}}
+@keyframes walkCycle{to{background-position-x:calc(100% * var(--n) / (var(--cols) - 1))}}
 @keyframes yomiOut{from{left:60.5%;opacity:0}12%{opacity:1}}
 @keyframes guestIn{from{left:100%}}
 .shop .sprite{width:100%;aspect-ratio:64/124;background:var(--sheet) var(--x) 0/calc(var(--n) * 100%) 100% no-repeat;image-rendering:pixelated}

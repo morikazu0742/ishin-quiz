@@ -3,7 +3,7 @@
   python3 scripts/sprites.py --bg 元絵.jpg shop 256x342  # 背景も同じく 1ドット=1px に（サイズは元絵のドット数）
   python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,yomi-duel,haijima-sketch,faces}.png
   python3 scripts/sprites.py --walk ヨミ.png 相談者.png 灰島.png  # 歩き素材 → src/assets/{yomi-walk,walk}.png（chars.png を作ったあとに）
-  python3 scripts/sprites.py --walk-one 元絵.png rei          # 1キャラ分の歩き素材（4コマ横並び）で walk.png のその行だけ差し替える
+  python3 scripts/sprites.py --walk-one 元絵.png rei          # 1キャラ分の歩き素材（横並び、6コマまで）で walk.png のその行だけ差し替える。コマ数は Shop.tsx の WALK_FRAMES に
 元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、yomi-door は4ポーズで 飲む/缶を持つ/どうぞと手を差し出す/扉を押す、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
 chars.png / yomi.png のコマ並び: 待機6/よろこび4/がっかり4/手をふる4/掲げる1（CSS の chibiIdle などと対応）。"""
 import sys
@@ -230,6 +230,7 @@ def build():
 
 
 FOOT = 121
+WALK_COLS = 6  # 1キャラ用の素材はコマ数がまちまちなので、walk.png は最大コマ数の幅を取る
 WALK_W = 96  # 歩きは腕や髪飾りが横にはみ出すので待機コマより広くし、中心はそろえる
 
 
@@ -298,8 +299,10 @@ def walk_one(src, name):
     a = np.asarray(Image.open(src).convert('RGBA'))
     figs = [crop_fig(a, x0, 0, x1, a.shape[0]) for x0, x1 in split_figs(a, 1)]
     cells = walk_cells(figs, *idle_metrics(Image.open(OUT / 'chars.png'), row), False)
-    out = Image.open(OUT / 'walk.png')
-    out.paste(Image.new('RGBA', (WALK_W * len(cells), H)), (0, row * H))
+    old = Image.open(OUT / 'walk.png')
+    out = Image.new('RGBA', (WALK_W * max(WALK_COLS, old.width // WALK_W), old.height))
+    out.alpha_composite(old)
+    out.paste(Image.new('RGBA', (out.width, H)), (0, row * H))
     for c, cell in enumerate(cells):
         out.alpha_composite(cell, (c * WALK_W, row * H))
     out.save(OUT / 'walk.png')
