@@ -238,6 +238,36 @@ def door_sheet(img):
     return out
 
 
+NOTE_W = 56
+
+
+def notebook_sheet(img):
+    """手帳を開くヨミ（正面4ポーズ、元絵の背景はマゼンタ）。列の切れ目で分け、足元の中心をそろえる"""
+    a = np.asarray(img).copy()
+    r, g, b = (a[..., k].astype(int) for k in range(3))
+    a[(r > 150) & (b > 150) & (g < 120)] = 0
+    solid = a[..., 3] > 0
+    ys = np.nonzero(solid.any(1))[0]
+    top, bottom = ys.min(), ys.max() + 1
+    cols = solid.any(0)
+    runs, x = [], 0
+    while x < len(cols):
+        if cols[x]:
+            s = x
+            while x < len(cols) and cols[x]:
+                x += 1
+            runs.append((s, x))
+        else:
+            x += 1
+    assert len(runs) == 4, runs
+    out = Image.new('RGBA', (NOTE_W * 4, bottom - top))
+    for k, (lo, hi) in enumerate(runs):
+        feet = np.nonzero(solid[bottom - 6:bottom, lo:hi].any(0))[0] + lo
+        cx = (feet.min() + feet.max() + 1) // 2
+        out.alpha_composite(Image.fromarray(a[top:bottom, cx - NOTE_W // 2: cx + NOTE_W // 2]), (k * NOTE_W, 0))
+    return out
+
+
 def build():
     rows = [frames(c) for c in CHARS]
     sheet(rows).save(OUT / 'chars.png')
@@ -252,6 +282,8 @@ def build():
     sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
     sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')
+    Image.open(root / 'resources/bg/room-tall.png').save(OUT / 'room-tall.png')
+    notebook_sheet(Image.open(SRC / 'yomi-notebook.png').convert('RGBA')).save(OUT / 'yomi-notebook.png')
     for name in PROPS:
         prop(name).save(OUT / f'prop-{name}.png')
     for k, img in enumerate(letters()):

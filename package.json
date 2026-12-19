@@ -1,6 +1,6 @@
 {
   "name": "ishin-quiz",
-  "version": "0.27.2",
+  "version": "0.28.0",
   "private": true,
   "type": "module",
   "description": "聞き屋ヨミのホンネ相談（React + Capacitor版）",
