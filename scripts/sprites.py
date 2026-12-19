@@ -199,12 +199,6 @@ def door_sheet(img):
         cx = (head.min() + head.max()) // 2
         part = np.where(solid[..., None] & (np.arange(a.shape[1]) >= lo)[None, :, None] & (np.arange(a.shape[1]) < hi)[None, :, None], a, 0)
         cell = Image.fromarray(part.astype(np.uint8)).crop((cx - HEAD_X, TOP, cx - HEAD_X + DOOR_W, TOP + H))
-        if k >= 2:
-            # 扉の端から明かりの側へ飛び出した裏の取っ手を消し、扉の端を入口の枠にそろえる
-            c = np.asarray(cell).copy()
-            edge = np.nonzero((c[..., 3] > 0).sum(0) > 60)[0].max()
-            c[:, edge + 1:] = 0
-            cell = Image.fromarray(c)
         out.alpha_composite(cell, (k * DOOR_W, 0))
     return out
 
