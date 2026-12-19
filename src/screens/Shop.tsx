@@ -4,8 +4,8 @@ import coffee from '../assets/yomi-coffee.png';
 import door from '../assets/yomi-door.png';
 import duel from '../assets/yomi-duel.png';
 import lanternOn from '../assets/prop-lantern-0.png';
-import mailboxEmpty from '../assets/prop-mailbox-0.png';
-import mailboxFull from '../assets/prop-mailbox-1.png';
+import lettersPile from '../assets/prop-letters-0.png';
+import letterOne from '../assets/prop-letters-1.png';
 import signboard from '../assets/prop-sign.png';
 import shop from '../assets/shop.png';
 import walk from '../assets/walk.png';
@@ -40,7 +40,7 @@ const sheet = (src: string, frame: number, frames: number) =>
   ({ '--sheet': `url(${src})`, '--x': `${(frame * 100) / (frames - 1)}%`, '--n': frames }) as CSSProperties;
 
 /** walk.png は6列。ユーザーが1キャラずつ描き直した歩きはコマ数がまちまちなので、使う列数をキャラごとに持つ */
-/** 読んだお知らせの文面。文面が変わると郵便受けに手紙が差さる */
+/** 読んだお知らせの文面。文面が変わると道に手紙が散らばる（読むと1通だけ残る） */
 const NEWS_READ = 'ishinNewsRead';
 
 const WALK_COLS = 6;
@@ -127,7 +127,7 @@ export function Shop({ onEntered, onDaily, onFinal, onHelp, onSettings, onNews }
   const props = [
     { id: 'sign', src: signboard, label: t('title.help'), go: onHelp },
     { id: 'lantern', src: lanternOn, label: t('title.settings'), go: onSettings },
-    { id: 'mailbox', src: newsRead ? mailboxEmpty : mailboxFull, label: t('news.title'), go: readNews },
+    { id: 'letters', src: newsRead ? letterOne : lettersPile, label: t('news.title'), go: readNews },
   ];
   const useProp = (go: () => void) => {
     SE.tap();
