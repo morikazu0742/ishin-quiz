@@ -20,9 +20,6 @@ import { Play } from './screens/Play';
 import { Result } from './screens/Result';
 import { Settings } from './screens/Settings';
 import { Title } from './screens/Title';
-import { DailyModal } from './solo/Daily';
-import { firstOpenToday, playedToday } from './solo/daily';
-import { finalArrives } from './solo/final';
 
 const Online = lazy(() => import('./online/Online'));
 const Solo = lazy(() => import('./solo/Solo'));
@@ -30,8 +27,6 @@ const Solo = lazy(() => import('./solo/Solo'));
 const inviteCode = new URLSearchParams(location.search).get('room') ?? '';
 // 初めての人はトップの2択で迷わせず、ひとりで遊ぶの練習1回に直行させる
 const firstRun = !inviteCode && isFirstRun();
-// 今日の相談者は、その日はじめて開いたときだけトップで勧める。灰島が来る夜は店先の会話を優先する
-const dailyAtLaunch = firstOpenToday() && !inviteCode && !firstRun && !playedToday() && !finalArrives();
 
 type Screen = 'mode' | 'online' | 'solo' | 'album' | 'title' | 'play' | 'pass' | 'res' | 'set' | 'help';
 type Modal =
@@ -44,7 +39,6 @@ export function App() {
   const [screen, setScreen] = useState<Screen>(inviteCode ? 'online' : firstRun ? 'solo' : 'mode');
   const [soloDaily, setSoloDaily] = useState(false);
   const [tutorial, setTutorial] = useState(firstRun);
-  const [dailyAsk, setDailyAsk] = useState(dailyAtLaunch);
   const [helpFrom, setHelpFrom] = useState<'mode' | 'set'>('mode');
 
   const [names, setNames] = useState<[string, string]>(() => loadNames() ?? [t('title.defaultName1'), t('title.defaultName2')]);
@@ -201,7 +195,6 @@ export function App() {
   const onBack = () => {
     // 広告の読み込み中・購入処理中に閉じると結果を受け取れないので無視する
     if (modal) { if (!busy.current) { SE.tap(); setModal(null); } return; }
-    if (dailyAsk && screen === 'mode') { SE.tap(); setDailyAsk(false); return; }
     // 誤操作でゲームが消えないよう、2秒以内の2回押しでやめる
     if (screen === 'play' || screen === 'pass' || screen === 'online' || screen === 'solo') {
       if (Date.now() - backAt.current < 2000) { backAt.current = 0; setToast(null); if (screen === 'online' || screen === 'solo') toMode(); else toTitle(); }
@@ -225,7 +218,8 @@ export function App() {
         <Mode
           onLocal={() => { SE.tap(); setScreen('title'); }}
           onOnline={() => { SE.tap(); setScreen('online'); }}
-          onSolo={() => { SE.tap(); setSoloDaily(false); setScreen('solo'); }}
+          onSolo={() => { setSoloDaily(false); setScreen('solo'); }}
+          onDaily={() => { setSoloDaily(true); setScreen('solo'); }}
           onAlbum={() => { SE.tap(); setAlbumFresh(undefined); setScreen('album'); }}
           onHelp={() => openHelp('mode')}
           onSettings={openSettings}
@@ -283,12 +277,6 @@ export function App() {
       )}
       {screen === 'help' && <Help onBack={closeSub} />}
 
-      {dailyAsk && screen === 'mode' && (
-        <DailyModal
-          onPlay={() => { setDailyAsk(false); setSoloDaily(true); setScreen('solo'); }}
-          onClose={() => setDailyAsk(false)}
-        />
-      )}
       <Toast text={toast} />
       {modal?.type === 'msg' && <MessageModal title={modal.title} text={modal.text} onClose={() => setModal(null)} />}
       {modal?.type === 'pack' && (

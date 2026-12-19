@@ -19,8 +19,7 @@ import { TRUTH_HITS, hasEpisode, markSolved, solved } from './episodes';
 import { Gift } from './Gift';
 import { TREASURES, addTreasure, loadCollection, owned, rollTreasure, treasuresOf } from './treasure';
 import { Zukan } from './Zukan';
-import { DailyCard } from './Daily';
-import { OWN_ANSWERS, dailyChar, dailyRounds, playedToday, saveDaily, type OwnQuestion } from './daily';
+import { OWN_ANSWERS, dailyChar, dailyRounds, saveDaily, type OwnQuestion } from './daily';
 import { ANSWERS, CHARS, CHAR_COLORS, FINAL, GROUPS, HARD, LIE, LOCKED, groupOf, type CharId, type GroupId, type RegularId, type SoloQuestion } from './chars';
 import { finalMet, finalRevealed, markMaster, revealFinal } from './final';
 import { Seal } from './Seal';
@@ -190,7 +189,6 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
   const [daily, setDaily] = useState(startDaily);
   const [records, setRecords] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
-  const dailyFromTop = useRef(startDaily);
   const [story, setStory] = useState<'intro' | 'truth' | null>(null);
   const shownAt = useRef(0);
   const limit = LIMIT_S * (boost.time ? TIME_MULT : 1);
@@ -311,24 +309,11 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
     setRounds(null);
     if (!daily) return;
     // トップから始めたデイリーを途中でやめたらトップへ戻す
-    if (!done && dailyFromTop.current) { onExit(); return; }
+    if (!done) { onExit(); return; }
     const c = loadChar();
     setDaily(false);
     setChar(c);
     if (c) setGroup(groupOf(c));
-  };
-
-  const startDailyHere = () => {
-    SE.tap();
-    dailyFromTop.current = false;
-    setBoost(NO_BOOST);
-    setPrize(null);
-    setDaily(true);
-    setChar(dailyChar());
-    setRounds(dailyGame());
-    setI(0);
-    setDone(false);
-    setReady(true);
   };
 
   if (zukan) {
@@ -346,7 +331,6 @@ export default function Solo({ tutorial = false, daily: startDaily = false, onEx
         </div>
         <div className="card">
           <p className="desc">{t('intro')}</p>
-          {!playedToday() && <DailyCard onPlay={startDailyHere} />}
           <div className="groups" role="tablist">
             {GROUPS.map((g) => (
               <button key={g.id} role="tab" aria-selected={g.id === group} onClick={() => { SE.tap(); setGroup(g.id); }}>

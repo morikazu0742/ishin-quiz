@@ -2,7 +2,7 @@
   python3 scripts/sprites.py --import 元絵.png oji   # 元絵 → resources/chars/oji.png（1ドット=1px の 256×144）
   python3 scripts/sprites.py --bg 元絵.jpg shop 256x342  # 背景も同じく 1ドット=1px に（サイズは元絵のドット数）
   python3 scripts/sprites.py                         # resources/chars → src/assets/{chars,yomi,yomi-coffee,yomi-duel,haijima-sketch,faces}.png
-元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
+元絵のポーズ順: 1=待機, 2=まばたき, 3=よろこび, 4=がっかり, 5=手をふる（ヨミの缶コーヒー版は 出てくる/見上げる/飲む/ひと息/振り向く、yomi-door は4ポーズで 飲む/缶を持つ/扉を開けて笑う/扉を開ける、灰島と向き合う版 yomi-duel は にらむ/考える/指さす/笑う/目を閉じる、灰島のスケッチ版 haijima-sketch は 描く/描く/見せる/動揺/目を伏せる）。
 chars.png / yomi.png のコマ並び: 待機6/よろこび4/がっかり4/手をふる4/掲げる1（CSS の chibiIdle などと対応）。"""
 import sys
 from pathlib import Path
@@ -165,6 +165,30 @@ def sheet(rows):
     return out
 
 
+DOOR_W = 96
+HEAD_X = 40
+
+
+def door_sheet(img):
+    """ヨミの缶コーヒー待機と、店の扉を開けるポーズ（元絵は4ポーズ、3・4は扉つき）。扉がはみ出すので幅 96 のコマにし、頭の中心をそろえる"""
+    a = np.asarray(img)
+    solid = a[..., 3] > 0
+    cols = np.nonzero(solid.any(0))[0]
+    runs = np.split(cols, np.nonzero(np.diff(cols) > 1)[0] + 1)
+    assert len(runs) == 4, f'{len(runs)} poses'
+    out = Image.new('RGBA', (DOOR_W * 4, H))
+    for k, r in enumerate(runs):
+        lo, hi = r[0], r[-1] + 1
+        ys, xs = np.nonzero(solid[:, lo:hi])
+        top = ys.min()
+        head = xs[ys < top + 20] + lo
+        cx = (head.min() + head.max()) // 2
+        part = np.where(solid[..., None] & (np.arange(a.shape[1]) >= lo)[None, :, None] & (np.arange(a.shape[1]) < hi)[None, :, None], a, 0)
+        cell = Image.fromarray(part.astype(np.uint8)).crop((cx - HEAD_X, TOP, cx - HEAD_X + DOOR_W, TOP + H))
+        out.alpha_composite(cell, (k * DOOR_W, 0))
+    return out
+
+
 def build():
     rows = [frames(c) for c in CHARS]
     sheet(rows).save(OUT / 'chars.png')
@@ -174,6 +198,7 @@ def build():
     faces.save(OUT / 'faces.png')
     sheet([frames('yomi')]).save(OUT / 'yomi.png')
     sheet([figures(Image.open(SRC / 'yomi-coffee.png').convert('RGBA'))]).save(OUT / 'yomi-coffee.png')
+    door_sheet(Image.open(SRC / 'yomi-door.png').convert('RGBA')).save(OUT / 'yomi-door.png')
     sheet([figures(Image.open(SRC / 'yomi-duel.png').convert('RGBA'))]).save(OUT / 'yomi-duel.png')
     sheet([figures(Image.open(SRC / 'haijima-sketch.png').convert('RGBA'))]).save(OUT / 'haijima-sketch.png')
     Image.open(root / 'resources/bg/shop.png').save(OUT / 'shop.png')

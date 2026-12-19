@@ -188,7 +188,12 @@
     "sub": "Welcome to the shop that hears what people really mean",
     "sign": "YOMI",
     "shopAlt": "The front of Yomi's listening shop, where Yomi is having a coffee",
-    "yomi": "…Nobody tonight. Guess I'll have another coffee.",
+    "next": "Looks like the next visitor comes tomorrow.",
+    "listen": "Tap to hear them out",
+    "come": "Come on in.",
+    "enterShop": "Enter the shop",
+    "enterDesc": "Pick a visitor and see through their words",
+    "yomi": "Welcome. What's on your mind today?",
     "sky": "…Wonder who drops by tonight."
   },
   "online": {

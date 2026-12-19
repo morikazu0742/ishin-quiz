@@ -116,10 +116,3 @@ export const currentStreak = (rec: DailyRecord | null, day = dayNumber()) => (re
 
 export const playedToday = (day = dayNumber()) => loadDaily()?.day === day;
 
-const OPENED = 'ishinOpenedDay';
-/** 今日はじめての起動なら true。呼んだ時点で今日を開いた日として記録する */
-export function firstOpenToday(day = dayNumber()) {
-  const prev = localStorage.getItem(OPENED);
-  localStorage.setItem(OPENED, String(day));
-  return prev !== String(day);
-}
