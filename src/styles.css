@@ -534,7 +534,7 @@ a.go{display:grid;place-items:center;min-height:52px;border-radius:18px;font-wei
 #story .actor .chibi.hit{animation:chibiJoy .56s step-end 2,chibiIdle 1.94s step-end 1.12s infinite}
 #story .actor.y{left:4.7%;top:6.9%}
 #story .actor.g{left:64%;top:11.1%;animation:walkIn .9s steps(5) both}
-#story .file{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;background:rgb(27 20 16 / .86);color:#f6ebd4;border:2px solid #c9a66a;border-radius:6px;text-align:center;font-weight:800;font-size:clamp(15px,5cqw,22px);white-space:nowrap;animation:fileIn 2.6s ease-out both;pointer-events:none}
+#story .file{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:10px 18px;background:rgb(27 20 16 / .86);color:#f6ebd4;border:2px solid #c9a66a;border-radius:6px;text-align:center;font-weight:800;font-size:clamp(15px,5cqw,22px);width:max-content;max-width:86%;text-wrap:balance;line-height:1.35;animation:fileIn 2.6s ease-out both;pointer-events:none}
 #story .file small{display:block;font-size:12px;color:#e6cc96;letter-spacing:.1em}
 @keyframes fileIn{0%{opacity:0;transform:translate(-50%,-40%)}15%,75%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
 #story .box{--ink:var(--c-ink);--mute:var(--c-mute);position:relative;background:var(--card);color:var(--ink);border:3px solid #3a6e52;border-radius:14px;padding:18px 16px 26px;min-height:132px}

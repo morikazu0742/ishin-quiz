@@ -1,7 +1,10 @@
 import type { CharId } from './chars';
 
 /** エピソード（相談の背景→10問→真相）があるキャラ。並びが相談記録の番号になる */
-export const EPISODES: readonly CharId[] = ['oji'];
+export const EPISODES: readonly CharId[] = [
+  'oji', 'ol', 'jk', 'kid', 'okinawa', 'univ', 'tokyo', 'kyoto',
+  'eng', 'luna', 'hokkaido', 'baa', 'osaka', 'tetsu', 'rei', 'shizue',
+];
 /** 真相にたどり着くのに必要な正解数 */
 export const TRUTH_HITS = 7;
 

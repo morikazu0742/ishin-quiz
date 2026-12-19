@@ -1698,6 +1698,1146 @@
         ]
       ],
       "note": "Haijima. A man who drew portraits on the shopping street. The first person I trusted, and the first who conned me. I still can't throw that portrait away."
+    },
+    "ol": {
+      "title": "I Think My Mentor Hates Me",
+      "intro": [
+        [
+          "narr",
+          "As lunch break ends, a young woman with an ID badge around her neck rushes in, out of breath."
+        ],
+        [
+          "guest",
+          "I'm Yui. I joined the company six months ago… and lately the senior who trains me barely talks to me."
+        ],
+        [
+          "yomi",
+          "Do you know what might have started it?"
+        ],
+        [
+          "guest",
+          "No. Well, maybe. Not knowing is what scares me."
+        ],
+        [
+          "yomi",
+          "Before we get to her true feelings, let's get past your polite ones. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Your mentor doesn't hate you."
+        ],
+        [
+          "guest",
+          "How can you tell?"
+        ],
+        [
+          "yomi",
+          "Inside the cover of your planner, there's a faded sticky note. From your first day, I'd guess. You read it every morning before you start work."
+        ],
+        [
+          "guest",
+          "…She wrote it for me. \"It's okay to say when you don't understand.\""
+        ],
+        [
+          "yomi",
+          "She stopped talking to you because you can ask on your own now. She's practicing letting go."
+        ],
+        [
+          "guest",
+          "Then what should I do?"
+        ],
+        [
+          "yomi",
+          "You've never thanked her for that note, have you? Do it. That's all it takes."
+        ],
+        [
+          "confess",
+          "The truth is, it's not that she hates me… I was lonely because she doesn't need to look after me anymore."
+        ],
+        [
+          "narr",
+          "After Yui leaves, Yomi takes an old piece of metal type out of a drawer."
+        ],
+        [
+          "yomi",
+          "\"It's okay to say when you don't understand,\" huh."
+        ],
+        [
+          "yomi",
+          "When I was young, I worked at a small print shop in town. The boss was a man of few words. On my first day he said, \"Type is a job of holding other people's words.\""
+        ],
+        [
+          "yomi",
+          "Holding… It took me years to understand what he meant."
+        ]
+      ],
+      "note": "The boss at the print shop. The first person who taught me a trade. And I betrayed his words once."
+    },
+    "jk": {
+      "title": "Don't Tell Me It's Not Like Me",
+      "intro": [
+        [
+          "narr",
+          "After school, a high school girl with flashy nails walks in, phone still in hand."
+        ],
+        [
+          "guest",
+          "Hiii, I'm Misaki. It's not really a problem, but… I have a hobby I can't tell my friends about. If they find out, I'm done."
+        ],
+        [
+          "yomi",
+          "Done, meaning?"
+        ],
+        [
+          "guest",
+          "They'll say \"that's so not Misaki.\" That's the worst."
+        ],
+        [
+          "yomi",
+          "Let's find out who decides what's \"like you.\" Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Mind if I guess your hobby?"
+        ],
+        [
+          "guest",
+          "Ew, scary. No way."
+        ],
+        [
+          "yomi",
+          "A pencil callus on your middle finger. You don't get that from typing on a phone. And a library card sticking out of your bag. You're on the library committee. …You write poems."
+        ],
+        [
+          "guest",
+          "…How do you know?"
+        ],
+        [
+          "yomi",
+          "You've been counting my words under your breath. Five, seven, five. That's the ear of someone who cares how words sound."
+        ],
+        [
+          "guest",
+          "Ugh, this is the worst. …But kind of nice, too."
+        ],
+        [
+          "yomi",
+          "Just one poem. Show it to your closest friend. Whether it's \"like you\" isn't anyone else's call."
+        ],
+        [
+          "confess",
+          "The truth is, the flashy stuff and the poems are both me. …I didn't want to give up either one."
+        ],
+        [
+          "narr",
+          "After Misaki leaves, Yomi gazes at a pair of empty fingertips for a while."
+        ],
+        [
+          "yomi",
+          "I used to line up other people's words, one letter at a time."
+        ],
+        [
+          "yomi",
+          "At the print shop, I set business cards and wedding invitations. None of the words were mine, and I was fine with that."
+        ],
+        [
+          "yomi",
+          "…Back then, I had nothing I wanted to protect."
+        ]
+      ],
+      "note": "Days of picking type. I only ever handled other people's words. Maybe that's why I got carried away so easily the day someone praised me."
+    },
+    "kid": {
+      "title": "I Don't Want to Open the Time Capsule",
+      "intro": [
+        [
+          "narr",
+          "In the evening, a boy with a school backpack slides the door open just a crack and peeks in."
+        ],
+        [
+          "guest",
+          "I'm Sota. Fourth grade. …Um, can kids ask for advice here too?"
+        ],
+        [
+          "yomi",
+          "Of course. You can thank me with whatever you like."
+        ],
+        [
+          "guest",
+          "Next month we're supposed to open the time capsule we buried in the yard. But I don't want to."
+        ],
+        [
+          "yomi",
+          "I wonder why. Let me guess how you feel. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "It's the letter inside that scares you, isn't it?"
+        ],
+        [
+          "guest",
+          "…How'd you know?"
+        ],
+        [
+          "yomi",
+          "There's red under your fingernails. Shiso leaves. You've been watching your grandma make pickled plums, haven't you?"
+        ],
+        [
+          "guest",
+          "Only watching. I didn't help."
+        ],
+        [
+          "yomi",
+          "You wrote it in the letter. \"I'll learn how to make pickled plums from Grandma.\""
+        ],
+        [
+          "guest",
+          "…I did. But I never asked her even once. If we open it, she'll find out."
+        ],
+        [
+          "yomi",
+          "Then ask her before you open it. A promise kept late is still a promise kept."
+        ],
+        [
+          "confess",
+          "The truth is, I always wanted her to teach me. I was just too embarrassed to ask."
+        ],
+        [
+          "narr",
+          "After Sota runs home, Yomi stands in the doorway, watching the alley grow dark."
+        ],
+        [
+          "yomi",
+          "A box you don't want to open, huh."
+        ],
+        [
+          "yomi",
+          "One morning, the portrait artist's stool was gone from the corner of the shopping street. And with it, the money I'd given Haijima and the advice salon he'd promised."
+        ],
+        [
+          "yomi",
+          "All that was left was a stack of IOUs. …That's one day I still don't want to open."
+        ]
+      ],
+      "note": "The morning Haijima vanished. I waited on that corner until noon. That day I learned how long it feels to wait for someone who isn't coming."
+    },
+    "okinawa": {
+      "title": "Told to Give Up the Boat",
+      "intro": [
+        [
+          "narr",
+          "An old man smelling of the sea walks in with a sanshin on his back."
+        ],
+        [
+          "guest",
+          "Haisai. I'm Gen. Been a fisherman sixty years, and now my son says, \"Get off the boat already.\""
+        ],
+        [
+          "yomi",
+          "And what do you think?"
+        ],
+        [
+          "guest",
+          "I'd like to say nankurunaisa, it'll all work out. …But I don't really know myself."
+        ],
+        [
+          "yomi",
+          "Then let's find out how you really feel. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Gen, you're not afraid of leaving the boat. You're afraid you won't be able to see someone."
+        ],
+        [
+          "guest",
+          "…See who?"
+        ],
+        [
+          "yomi",
+          "A small pouch hanging from your neck, with a single pearl inside. People who've lived long on the sea keep their treasures close to their skin like that."
+        ],
+        [
+          "guest",
+          "You really can see things, can't you."
+        ],
+        [
+          "yomi",
+          "When you were young, a sea turtle saved you from drowning. You go to the same beach every year to see it."
+        ],
+        [
+          "guest",
+          "…It'll come again this year. Without a boat, I can't go meet it."
+        ],
+        [
+          "yomi",
+          "You can walk to the beach. Bring your son along and introduce him to the one who saved your life."
+        ],
+        [
+          "confess",
+          "The truth is, the sea's started to scare me. I didn't want my son to know that."
+        ],
+        [
+          "narr",
+          "After Grandpa Gen leaves, Yomi takes a folded sheet of paper from an inner coat pocket."
+        ],
+        [
+          "yomi",
+          "I carry a charm of my own, too."
+        ],
+        [
+          "yomi",
+          "The portrait Haijima drew of me. On the back, there's one line in his handwriting."
+        ],
+        [
+          "yomi",
+          "\"The better you listen, the easier you're fooled.\" …He knew all along when he drew it."
+        ]
+      ],
+      "note": "The line on the back of the portrait. I've tried to throw it away so many times. It's a curse, and also the first lesson I ever received."
+    },
+    "univ": {
+      "title": "I Can't Tell Dad About My Band",
+      "intro": [
+        [
+          "narr",
+          "Late at night, a college student with a guitar case stops in front of the sign a few times before coming in."
+        ],
+        [
+          "guest",
+          "I'm Takumi. I'm in a band at college, and we've got a real gig coming up."
+        ],
+        [
+          "yomi",
+          "Congratulations. So what's the problem?"
+        ],
+        [
+          "guest",
+          "I haven't told my dad. Actually, I've never really talked to my dad at all."
+        ],
+        [
+          "yomi",
+          "Not telling and not being able to tell are different things. Let's find out which. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Takumi, you don't dislike your father."
+        ],
+        [
+          "guest",
+          "…I don't like him either."
+        ],
+        [
+          "yomi",
+          "In your guitar case pocket, a CD with a handwritten label. Old handwriting. You've been secretly copying your father's rock records."
+        ],
+        [
+          "guest",
+          "How… I mean, that's just a coincidence."
+        ],
+        [
+          "yomi",
+          "Your first setlist has one old song on it. From your father's generation."
+        ],
+        [
+          "guest",
+          "…It was the most worn-out one on his shelf."
+        ],
+        [
+          "yomi",
+          "Leave a ticket on his desk without a word. When a father and son can't find the words, sound sometimes gets there faster."
+        ],
+        [
+          "confess",
+          "The truth is, I want him to hear it. Me playing his song."
+        ],
+        [
+          "narr",
+          "After Takumi leaves, Yomi spends a while pressing invisible strings with an empty hand."
+        ],
+        [
+          "yomi",
+          "There's a place I left without saying what I needed to."
+        ],
+        [
+          "yomi",
+          "After Haijima vanished, I couldn't tell the boss about my debt. I didn't want to trouble him, so I quit the print shop with nothing but a note."
+        ],
+        [
+          "yomi",
+          "…The truth is, I was just afraid to face him."
+        ]
+      ],
+      "note": "The day I quit the print shop. My note said \"for personal reasons.\" When I realized it was the same thing President Tanaka's employee said, I laughed a little."
+    },
+    "tokyo": {
+      "title": "The New Guy's Faster Than Me",
+      "intro": [
+        [
+          "narr",
+          "With a booming voice, a man in a happi coat bursts into the shop."
+        ],
+        [
+          "guest",
+          "Hey there! Name's Riki, I pull a rickshaw in Asakusa. …The new kid we just got is way too fast."
+        ],
+        [
+          "yomi",
+          "And you're worried he'll pass you."
+        ],
+        [
+          "guest",
+          "Worried? Me? No way! …Okay, maybe a little."
+        ],
+        [
+          "yomi",
+          "An Edo-born man's pride looks tough to crack. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Riki, you were slow to begin with, weren't you?"
+        ],
+        [
+          "guest",
+          "Wh-what's that all of a sudden?"
+        ],
+        [
+          "yomi",
+          "Your muscle is in your thighs more than your calves. That's not a sprinter's body. It's a body made for pulling something heavy for a long time. And inside your happi, a letter in a child's handwriting."
+        ],
+        [
+          "guest",
+          "…Once I gave a lost kid a ride back to his folks. He laughed and said, \"You can go slow.\""
+        ],
+        [
+          "yomi",
+          "Your passengers aren't paying for speed. They're paying for the view and your stories. Teach that to the new guy."
+        ],
+        [
+          "guest",
+          "…Me, the one teaching?"
+        ],
+        [
+          "yomi",
+          "Show him your back before he passes you."
+        ],
+        [
+          "confess",
+          "The truth is, I always hated how slow I was. …It burned me up that I couldn't win on speed."
+        ],
+        [
+          "narr",
+          "After Riki leaves, Yomi listens to his footsteps fade down the late-night alley."
+        ],
+        [
+          "yomi",
+          "Pulling something heavy for a long time. …I had a stretch like that, too."
+        ],
+        [
+          "yomi",
+          "After I left the print shop, I worked at a warehouse by day and a construction site by night. The interest on my debt ate my whole paycheck."
+        ],
+        [
+          "yomi",
+          "Nights when no matter how hard I ran, I didn't move forward. Back then, I had no room left to listen to anyone."
+        ]
+      ],
+      "note": "Days of nothing but paying off debt. The harder I worked, the more my grudge against Haijima piled up somewhere inside me."
+    },
+    "kyoto": {
+      "title": "I Laugh at the Wrong Times",
+      "intro": [
+        [
+          "narr",
+          "Smoothing her kimono hem, a maiko slips into the shop without a sound."
+        ],
+        [
+          "guest",
+          "Ookoshiyasu… oh, I mean, pardon the intrusion. I'm Mamegiku. I'm a maiko."
+        ],
+        [
+          "yomi",
+          "All the way from Kyoto."
+        ],
+        [
+          "guest",
+          "My elder sister told me, \"Your laugh has no grace.\" How might I learn to laugh properly?"
+        ],
+        [
+          "yomi",
+          "Before learning to laugh properly, let's find what you really want to laugh at. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Mamegiku, your grace slips when someone at a banquet says something funny, doesn't it?"
+        ],
+        [
+          "guest",
+          "Well… when a guest tells a joke, I just can't help it."
+        ],
+        [
+          "yomi",
+          "Tucked in your obi, a ticket stub. Not a Kyoto theater, an Osaka one. A comedy theater."
+        ],
+        [
+          "guest",
+          "…You found me out. I sneak off there on my days off."
+        ],
+        [
+          "yomi",
+          "You can hear the timing in how people talk. The timing of a dance and the timing of a comedy duo. You hear both with the same ear."
+        ],
+        [
+          "guest",
+          "No one's ever said that to me before."
+        ],
+        [
+          "yomi",
+          "Instead of holding back your laugh, learn to make others laugh. Your laughter will brighten any banquet."
+        ],
+        [
+          "confess",
+          "The truth is, I'd rather make people laugh than laugh myself. …I thought a maiko mustn't say such a thing."
+        ],
+        [
+          "narr",
+          "After Mamegiku leaves, Yomi quietly quietly murmurs their conversation again."
+        ],
+        [
+          "yomi",
+          "Hearing the timing in how people talk. …I sharpened that ear for the worst possible use."
+        ],
+        [
+          "yomi",
+          "After many nights of debt, I began to remember Haijima's tricks. Repeat their words a beat late. Say what they want to say before they say it."
+        ],
+        [
+          "yomi",
+          "Once I understood, it was surprisingly easy. …That was the scariest part."
+        ]
+      ],
+      "note": "I took Haijima's tricks apart one by one. I meant it as revenge. By the time I noticed, I was holding the same tools in my own hands."
+    },
+    "eng": {
+      "title": "I Can't Turn On My Camera",
+      "intro": [
+        [
+          "narr",
+          "A young man with his hoodie pulled low comes in without meeting anyone's eyes."
+        ],
+        [
+          "guest",
+          "…I'm Kenji. I'm an engineer. Um, they keep asking me to turn my camera on in online meetings."
+        ],
+        [
+          "yomi",
+          "And you'd rather not."
+        ],
+        [
+          "guest",
+          "I can't. …Well, I could. But when people see my face, I can't talk."
+        ],
+        [
+          "yomi",
+          "Then let's talk without looking at each other. In exchange, let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Kenji, it's not talking to people you struggle with. It's having your face seen."
+        ],
+        [
+          "guest",
+          "…What do you mean?"
+        ],
+        [
+          "yomi",
+          "Your phone's lock screen is a game you made. The hero has no mouth drawn on. Every line comes out in a speech bubble."
+        ],
+        [
+          "guest",
+          "…You saw that?"
+        ],
+        [
+          "yomi",
+          "You can talk all day about games. When you talked with your team about the game you're making, I bet you didn't think about your face at all."
+        ],
+        [
+          "guest",
+          "…I didn't. I talked a ton."
+        ],
+        [
+          "yomi",
+          "For your first meeting, share your screen and show them the game. Let them see what you made before they see your face."
+        ],
+        [
+          "confess",
+          "The truth is, I have so much I want to say. …I just feel like they'll be disappointed when they see my face."
+        ],
+        [
+          "narr",
+          "After Kenji leaves, Yomi quietly opens the very last page of the ledger."
+        ],
+        [
+          "yomi",
+          "I once wrote down the way a man talks."
+        ],
+        [
+          "yomi",
+          "Haijima's pet phrases, his pauses, what he said next when someone went quiet. I wrote it all in a notebook. Like a manual."
+        ],
+        [
+          "yomi",
+          "Hearts move by procedure, too. …Maybe when I believed that, I stopped being human for a while."
+        ]
+      ],
+      "note": "The notebook of Haijima's speech. I burned it long ago. But I haven't forgotten a single word."
+    },
+    "luna": {
+      "title": "I'm Thinking of Quitting Fortune-Telling",
+      "intro": [
+        [
+          "narr",
+          "The scent of incense enters the shop first. Then a veiled woman."
+        ],
+        [
+          "guest",
+          "The stars have guided you to my shop… or rather, me to yours. Fufu, long time no see, Listener."
+        ],
+        [
+          "yomi",
+          "Luna. It's rare for you to come for advice."
+        ],
+        [
+          "guest",
+          "I'm thinking of giving up fortune-telling. I feel like I'm lying to my customers."
+        ],
+        [
+          "yomi",
+          "Your polite face has always been the hardest to see past. …Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Luna, your readings don't come from the stars."
+        ],
+        [
+          "guest",
+          "My, how rude."
+        ],
+        [
+          "yomi",
+          "There's not one fingerprint on your crystal ball. You're not looking at the ball. You're watching your customers' fingertips and eyes."
+        ],
+        [
+          "guest",
+          "…It's mostly instinct. The stars are just the reason I give afterward."
+        ],
+        [
+          "yomi",
+          "If you call that lying, my shop is the same. But there are people your words gave a reason to try living one more day."
+        ],
+        [
+          "guest",
+          "…Since when do you say things like that?"
+        ],
+        [
+          "yomi",
+          "You taught me. Words can be poison or medicine, depending on who uses them."
+        ],
+        [
+          "confess",
+          "The truth is, I don't want to quit. …I just got scared of touching people's lives with nothing but instinct."
+        ],
+        [
+          "narr",
+          "After Luna leaves, Yomi looks up at the shop's sign."
+        ],
+        [
+          "yomi",
+          "She and I did bad things together."
+        ],
+        [
+          "yomi",
+          "When I started running cons, I had no sign. Luna lent me her fortune-teller's sign, and I sat beside her listening to the customers. I listened, and Luna told."
+        ],
+        [
+          "yomi",
+          "How many did we fool? Luna never stopped me. Only once, she said, \"You don't look like you're having fun.\""
+        ]
+      ],
+      "note": "Luna. My partner from my con-artist days. One of the few people who knows everything I did. We still split the bar tab right down the middle."
+    },
+    "hokkaido": {
+      "title": "Told Not to Name My Cows",
+      "intro": [
+        [
+          "narr",
+          "A big man with mud still on his boots lumbers into the shop."
+        ],
+        [
+          "guest",
+          "Real sorry, came straight from the ranch. I'm Daichi. Raise cows up in Hokkaido."
+        ],
+        [
+          "yomi",
+          "You came a long way. What's wrong?"
+        ],
+        [
+          "guest",
+          "The young vet who just started told me, \"Better not name your cows, it hurts when you have to part.\" But I've already named all hundred and twenty."
+        ],
+        [
+          "yomi",
+          "Let's find out why you name them. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Daichi, you have no intention of stopping, do you?"
+        ],
+        [
+          "guest",
+          "…You can tell?"
+        ],
+        [
+          "yomi",
+          "A well-worn notebook in your chest pocket, packed with cow names and how each one was that day. And a collar peeking out from under your jacket, with \"Hanako\" stitched on it."
+        ],
+        [
+          "guest",
+          "Hanako's the granddaughter of my very first cow. Real big softie."
+        ],
+        [
+          "yomi",
+          "By calling them by name, you can tell each one's voice apart. Show the vet your notebook. Names aren't sentiment. They're a tool of your trade."
+        ],
+        [
+          "guest",
+          "…A tool, huh. Put that way, maybe the kid'll understand."
+        ],
+        [
+          "yomi",
+          "It hurts to part because you truly faced each one."
+        ],
+        [
+          "confess",
+          "The truth is, I'm real scared of goodbyes. …Even so, I don't want a single cow of mine to go without a name."
+        ],
+        [
+          "narr",
+          "After Daichi leaves, Yomi traces the letters on the shop's sign with a fingertip."
+        ],
+        [
+          "yomi",
+          "Names, huh."
+        ],
+        [
+          "yomi",
+          "In the con world, nobody uses their real name. At some point, people started calling me \"the Listener.\" All I did was listen quietly, and people opened their wallets."
+        ],
+        [
+          "yomi",
+          "It wasn't a name I chose. …Even so, I painted it on this shop's sign just as it was."
+        ]
+      ],
+      "note": "\"The Listener.\" A name given to me as an infamy. Instead of throwing it away to forget, I decided to use it to change what it means."
+    },
+    "baa": {
+      "title": "My Pickled Plums Taste Different",
+      "intro": [
+        [
+          "narr",
+          "An old woman with a cane, holding a cloth-wrapped bundle, slowly sits down."
+        ],
+        [
+          "guest",
+          "I'm Ume. Seventy-eight. …This year's pickled plums just won't come out the way Grandpa liked them."
+        ],
+        [
+          "yomi",
+          "And your husband…"
+        ],
+        [
+          "guest",
+          "Ten years ago. So there's no way to check. Hoho, it's a silly thing to ask about, isn't it?"
+        ],
+        [
+          "yomi",
+          "Not at all. Let's look for the feeling behind the flavor together. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Ume, the flavor hasn't changed. You have fewer people to talk to."
+        ],
+        [
+          "guest",
+          "Oh my."
+        ],
+        [
+          "yomi",
+          "That bundle is a pickled plum jar. Only the rim of the lid is polished smooth by hands. It's the jar of someone who opens it every night to talk."
+        ],
+        [
+          "guest",
+          "…I tell Grandpa about my day. What happened, you know."
+        ],
+        [
+          "yomi",
+          "This year you had less to tell him, didn't you? You've been going out less."
+        ],
+        [
+          "guest",
+          "Well, my legs aren't what they were. …Come to think of it, my grandson's been peeking into the kitchen lately."
+        ],
+        [
+          "yomi",
+          "Teach him how to make them. With more people to talk to, the flavor will come back."
+        ],
+        [
+          "confess",
+          "The truth is, I was scared of forgetting Grandpa's taste."
+        ],
+        [
+          "narr",
+          "After Granny Ume leaves, Yomi leaves one teacup unwashed for a long time."
+        ],
+        [
+          "yomi",
+          "There was one person I couldn't fool all the way."
+        ],
+        [
+          "yomi",
+          "Back when I was a con artist, I targeted an old woman who lived alone. I visited her house again and again, listened to her talk, and finally took her money. She knew everything from the very start."
+        ],
+        [
+          "yomi",
+          "\"Because you listened to me, and it was fun.\" That's what she said as she handed me the envelope. …On the way home, I quit being a con artist."
+        ]
+      ],
+      "note": "My last \"customer.\" She pretended to be fooled and taught me the most important thing. I'll never forget the weight of that envelope."
+    },
+    "osaka": {
+      "title": "They Called Me Stingy",
+      "intro": [
+        [
+          "narr",
+          "A woman in a leopard-print jacket walks in, handing out candy."
+        ],
+        [
+          "guest",
+          "Howdy! It's Yoshiko. Here, have a candy. …So listen, a neighbor said to me, \"Yoshiko, you're such a cheapskate.\""
+        ],
+        [
+          "yomi",
+          "How did that make you feel?"
+        ],
+        [
+          "guest",
+          "Didn't bother me one bit! Haggling's Osaka culture! …But, y'know, it stung. Just a little."
+        ],
+        [
+          "yomi",
+          "That \"just a little\" sounds like where the truth is. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Yoshiko, the money you save by haggling, you don't spend it on yourself."
+        ],
+        [
+          "guest",
+          "Wh-what are you on about?"
+        ],
+        [
+          "yomi",
+          "Your leopard wallet is new, but the coin purse inside is worn through. You're setting the savings aside. And there's a letter in a child's handwriting peeking out of your bag."
+        ],
+        [
+          "guest",
+          "…Darn, you saw. It's a thank-you letter from the kids at the children's home."
+        ],
+        [
+          "yomi",
+          "You don't give your name, do you? So your neighbors only see a cheapskate."
+        ],
+        [
+          "guest",
+          "If I said anything, I'd look like a show-off. How embarrassing."
+        ],
+        [
+          "yomi",
+          "You don't have to say anything. If they call you stingy, just laugh. The people who understand, understand."
+        ],
+        [
+          "confess",
+          "Truth is, I wanted at least one person to know. …Getting caught by you was kind of a relief."
+        ],
+        [
+          "narr",
+          "After Yoshiko leaves, three candies remain on the counter."
+        ],
+        [
+          "yomi",
+          "Delivering money without giving a name. …I've been doing that for a long time, too."
+        ],
+        [
+          "yomi",
+          "From the night I quit, I recalled the homes of the people I'd fooled one by one and slipped envelopes into their mailboxes. No name. How could I write one?"
+        ],
+        [
+          "yomi",
+          "The day I've paid it all back will probably never come. But if I stop paying, I'm nothing but a con artist."
+        ]
+      ],
+      "note": "Envelopes with no name. I've stopped counting how many. Counting is for people who want to be forgiven."
+    },
+    "tetsu": {
+      "title": "Fifty Letters in a Pillar",
+      "intro": [
+        [
+          "narr",
+          "An old man with a pencil tucked behind his ear knocks on the shop's pillar before coming in."
+        ],
+        [
+          "guest",
+          "Name's Tetsu. Used to be a carpenter. …Good pillar, this. Build it yourself?"
+        ],
+        [
+          "yomi",
+          "A little. So, what brings you here?"
+        ],
+        [
+          "guest",
+          "We're rebuilding the house. One old pillar has to come down. …Thing is, that pillar has a bit of a…"
+        ],
+        [
+          "yomi",
+          "A bit of something hidden in it. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Tetsu, you've put letters inside that pillar, haven't you?"
+        ],
+        [
+          "guest",
+          "…How'd you know?"
+        ],
+        [
+          "yomi",
+          "The pencil behind your ear isn't a flat carpenter's pencil. It's an ordinary round one. A pencil for writing words, not plans. And when you knocked on my pillar, you were checking if it was hollow."
+        ],
+        [
+          "guest",
+          "Can't beat you. Every year since we married, I've slipped a love letter to my wife into a gap in that pillar. Fifty of them now."
+        ],
+        [
+          "yomi",
+          "And your wife doesn't know."
+        ],
+        [
+          "guest",
+          "Like I'd let her. But tear down the pillar, and out they come."
+        ],
+        [
+          "yomi",
+          "Make a gap in a pillar of the new house, too. And let your wife move the fifty old letters with her own hands."
+        ],
+        [
+          "confess",
+          "The truth is, I wanted her to read them. …I'll never be able to say it to her face."
+        ],
+        [
+          "narr",
+          "After Grandpa Tetsu leaves, Yomi gently lays a hand on the shop's own pillar."
+        ],
+        [
+          "yomi",
+          "I built this shop myself. Rented an old warehouse, laid the floor, carved the counter."
+        ],
+        [
+          "yomi",
+          "I don't take money. Only thank-you gifts. I feel like if I took money, I'd go back to who I used to be."
+        ],
+        [
+          "yomi",
+          "…With a gift, I can keep the feelings inside it, too."
+        ]
+      ],
+      "note": "This shop's rule. I write a fee on the bill, but I never take the money. That bill is a tab I make myself pay."
+    },
+    "rei": {
+      "title": "The Culprit of the Final Chapter",
+      "intro": [
+        [
+          "narr",
+          "A figure in a black coat slowly looks around the shop, notebook open."
+        ],
+        [
+          "guest",
+          "I'm Rei. I write mysteries. I'm not really here for advice… I came to test you."
+        ],
+        [
+          "yomi",
+          "Test me how?"
+        ],
+        [
+          "guest",
+          "I can't write my new book's final chapter. I can't decide the culprit. If you can really read people's true feelings, you should be able to name mine."
+        ],
+        [
+          "yomi",
+          "Interesting. Then let's start with your polite face. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "You've already decided the culprit of the final chapter. You're just afraid to write it."
+        ],
+        [
+          "guest",
+          "…Go on."
+        ],
+        [
+          "yomi",
+          "Fountain pen ink on your fingertips. The hand of someone who writes and erases. And you've been looking past me, at the empty seats behind me."
+        ],
+        [
+          "guest",
+          "The seats behind you?"
+        ],
+        [
+          "yomi",
+          "The culprit is the reader. The one who reads to the very end, trying to expose the truth. …In other words, someone in the same position as you right now."
+        ],
+        [
+          "guest",
+          "Heh. …You really are interesting."
+        ],
+        [
+          "yomi",
+          "Write it. Only someone who trusts their readers can make the reader the culprit."
+        ],
+        [
+          "confess",
+          "The truth is, I was afraid readers would hate me. …But what I always want to expose most is the heart of the one reading."
+        ],
+        [
+          "narr",
+          "On the way out, Rei tears a page from the notebook and leaves it on the counter."
+        ],
+        [
+          "yomi",
+          "\"Do you know a con artist called the Listener?\" …Huh."
+        ],
+        [
+          "yomi",
+          "Rei keeps coming here, calling it research. Gathering my past, piece by piece."
+        ],
+        [
+          "yomi",
+          "Someday it'll all be written down. …When that day comes, I'll read it without running."
+        ]
+      ],
+      "note": "Rei. The person closest to my true identity. Maybe I'll be in the final chapter of that book."
+    },
+    "shizue": {
+      "title": "I Just Can't Dance the Waltz",
+      "intro": [
+        [
+          "narr",
+          "A woman in bright red lipstick walks in with perfect posture. Her steps seem to keep a three-beat rhythm."
+        ],
+        [
+          "guest",
+          "My name is Shizue. Seventy-two. I've started going to ballroom dance class again."
+        ],
+        [
+          "yomi",
+          "How lovely."
+        ],
+        [
+          "guest",
+          "But the waltz is the one dance I can't do. Even when my teacher asks, my feet just stop."
+        ],
+        [
+          "yomi",
+          "Let's find out why your feet stop. Let me ask you a few questions."
+        ]
+      ],
+      "truth": [
+        [
+          "yomi",
+          "Shizue, you can't waltz because you already know who you want to waltz with."
+        ],
+        [
+          "guest",
+          "…My."
+        ],
+        [
+          "yomi",
+          "In the inner pocket of your bag, a photo with worn corners. You and your husband, waltzing. And a cruise ship brochure. You'd promised to go together."
+        ],
+        [
+          "guest",
+          "He said we'd waltz on the deck of a ship. In the end, we never went."
+        ],
+        [
+          "yomi",
+          "Then board the ship. Bring the photo. Dance with your teacher. If you talk about your husband as you dance, your feet won't stop."
+        ],
+        [
+          "guest",
+          "Talk while I dance?"
+        ],
+        [
+          "yomi",
+          "A waltz is three beats. Remember on one, talk on two, smile on three."
+        ],
+        [
+          "confess",
+          "The truth is, I felt if I danced with anyone else, I'd forget him."
+        ],
+        [
+          "narr",
+          "After Shizue leaves, a man is standing in front of the shop. Without a word, he walks off toward the corner of the shopping street."
+        ],
+        [
+          "yomi",
+          "Under his arm… a sketchbook."
+        ],
+        [
+          "yomi",
+          "It can't be. …But someday, that man will sit here, too. As a visitor."
+        ],
+        [
+          "yomi",
+          "When that day comes, will I be able to really listen?"
+        ]
+      ],
+      "note": "The man outside the shop. I couldn't see his face. But he carried his sketchbook under his left arm, the same way he used to."
     }
   }
 }
