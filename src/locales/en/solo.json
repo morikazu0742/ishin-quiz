@@ -2947,5 +2947,12 @@
     ],
     "sealed": "???",
     "hint": "Get MIND READER with both Rei and Luna"
+  },
+  "book": {
+    "start": "Begin",
+    "count": "{{n}} Qs",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "{{n}} / {{total}}"
   }
 }
